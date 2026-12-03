@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>AgentsTown Docs — Multi-Agent Workspace, Bot Orchestrator, Mission Board &amp; Enixera-DB</title>
+  <meta name="description" content="Official documentation for AgentsTown: Multi-Agent Desktop & Web Command Center, Bot Main Orchestrator, A2A Swarm, Mission Board, Dynamic Port-Synced MCP Plugins, and Embedded Enixera-DB."/>
+  <link rel="stylesheet" href="./assets/docs.css"/>
+</head>
+<body>
+
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <div class="nav-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a class="brand-link" href="#welcome" data-nav="welcome">
+        <svg class="brand-svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="atg" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#ffa657"/>
+              <stop offset="55%" stop-color="#58a6ff"/>
+              <stop offset="100%" stop-color="#3ecf8e"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="4" width="26" height="24" rx="7" stroke="url(#atg)" stroke-width="2.2" fill="rgba(88,166,255,0.1)"/>
+          <path d="M9 21V13l7-5 7 5v8" stroke="url(#atg)" stroke-width="2.2" stroke-linejoin="round"/>
+          <rect x="13.5" y="15.5" width="5" height="5.5" rx="1" fill="#3ecf8e"/>
+        </svg>
+        <span>AGENTSTOWN</span>
+      </a>
+      <nav class="top-links" aria-label="Primary">
+        <a href="#welcome" data-nav="welcome">Learn</a>
+        <a href="#bot-main" data-nav="bot-main">Bot &amp; Swarm</a>
+        <a href="#mission-board" data-nav="mission-board">Mission Board</a>
+        <a href="#mcp-plugins" data-nav="mcp-plugins">MCP &amp; Plugins</a>
+        <a href="#deploy" data-nav="deploy">Deploy</a>
+        <a href="https://nattsukun.github.io/enixera-db-docs/" target="_blank" rel="noopener">Enixera-DB ↗</a>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <button class="search-trigger" id="searchTriggerBtn" type="button">
+        <span>Search...</span>
+        <span class="search-keycap">/</span>
+      </button>
+      <div class="nav-divider"></div>
+      <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Toggle theme"></button>
+      <a class="icon-btn" href="#releases" data-nav="releases" title="Release Version">
+        <span class="mono" style="font-size:12px">v0.3.6</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="docs-shell">
+  <!-- LEFT SIDEBAR -->
+  <aside class="left-rail" id="leftRail">
+    <div class="version-wrap">
+      <button class="version-btn" id="versionBtn" type="button">
+        <span class="version-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>
+        </span>
+        <span class="version-meta">
+          <strong>Using Stable Version</strong>
+          <span>0.3.6</span>
+        </span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--fg-muted)"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+      </button>
+      <div class="version-menu" id="versionMenu"></div>
+    </div>
+
+    <nav class="sidebar-nav styled-scroll" id="sidebarNav" aria-label="Documentation Sections"></nav>
+  </aside>
+
+  <!-- CENTER ARTICLE -->
+  <main class="article-col">
+    <div class="breadcrumbs" id="breadcrumbs"></div>
+    <article class="md-body" id="articleBody"></article>
+    <footer class="pager" id="articlePager"></footer>
+  </main>
+
+  <!-- RIGHT TOC -->
+  <aside class="right-rail styled-scroll" aria-label="On This Page">
+    <div class="toc-title">On This Page</div>
+    <div class="toc-list" id="tocList"></div>
+    <div class="toc-divider"></div>
+    <div class="toc-actions">
+      <button class="toc-act" id="copyMdBtn" type="button">
+        <span>Copy as Markdown</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+      <a class="toc-act" href="./llms.txt" target="_blank" rel="noopener">
+        <span>Raw Markdown (llms.txt) ↗</span>
+      </a>
+      <a class="toc-act" id="editPageLink" href="#welcome" data-nav="welcome">
+        <span>Product Overview</span>
+      </a>
+    </div>
+  </aside>
+</div>
+
+<!-- SEARCH MODAL -->
+<div class="modal-bg" id="searchModalBg" role="dialog" aria-modal="true" aria-label="Search docs">
+  <div class="search-modal">
+    <div class="search-input-row">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--fg-muted)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" placeholder="Search AgentsTown docs (Bot Main, Swarm, Mission Board, MCP, Enixera-DB...)" autocomplete="off"/>
+      <span class="search-keycap">Esc</span>
+    </div>
+    <div class="search-results styled-scroll" id="searchResults"></div>
+    <div class="search-foot">
+      <span>↑↓ Navigate · Enter Open · Esc Close</span>
+      <span class="mono">AgentsTown v0.3.6</span>
+    </div>
+  </div>
+</div>
+
+<div class="docs-toast" id="docsToast"></div>
+
+<script src="./content/pages.js"></script>
+<script src="./assets/docs-engine.js"></script>
+</body>
+</html>

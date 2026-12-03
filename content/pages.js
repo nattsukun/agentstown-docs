@@ -1,0 +1,227 @@
+/*
+ * AgentsTown v0.3.4 — Public User & Operator Guide
+ * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
+ */
+window.DOCS_CONFIG = {
+  productName: 'AgentsTown',
+  version: '0.3.4',
+  repoUrl: null,
+  versions: [
+    { label: '0.3.4 — Enixera-DB Studio + MCP Plugins', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.3 — Embedded DB Studio', tag: 'prev', pageId: 'enixera-studio' },
+    { label: '0.3.2 — Bot v2 + Swarm + Avatars', tag: 'prev', pageId: 'bot-main' },
+    { label: '0.3.0 — Desktop Installer + Voice', tag: 'prev', pageId: 'quickstart' },
+  ],
+  sections: [
+    {
+      title: 'Introduction',
+      pages: [
+        {
+          id: 'welcome',
+          title: 'Welcome to AgentsTown',
+          lead: 'AgentsTown is an all-in-one Multi-Agent Desktop & Web Workspace for orchestrating AI assistants, visual Mission Boards, parallel agent swarms, voice chat, and Enixera-DB.',
+          blocks: [
+            {
+              type: 'callout',
+              tone: 'tip',
+              title: 'From Solo Prompts to Coordinated AI Teams',
+              text: 'Manage multiple specialized AI bots, track every deliverable on a structured Kanban Mission Board, attach reusable Skills, and inspect data visually with built-in Enixera-DB Studio.',
+            },
+            { type: 'h2', text: 'Explore Key Workspaces' },
+            {
+              type: 'cards',
+              items: [
+                { title: 'Quick Start →', desc: 'Install the Windows Desktop app and set up your first AI workspace in minutes.', pageId: 'quickstart' },
+                { title: 'Bot Main & Swarm →', desc: 'Pin multiple orchestrator bots, lock models per chat, and delegate with /spawn & /swarm.', pageId: 'bot-main' },
+                { title: 'Mission Board →', desc: 'Plan tasks across Todo, Doing, Review, and Done with clear ownership and priorities.', pageId: 'mission-board' },
+                { title: 'MCP & Custom Plugins →', desc: 'Connect external tools or manage custom MCP plugins right from the chat bar.', pageId: 'mcp-plugins' },
+              ],
+            },
+            { type: 'h2', text: 'Core Product Capabilities' },
+            {
+              type: 'table',
+              headers: ['Workspace', 'What You Can Do'],
+              rows: [
+                ['**AgentsTown Bot**', 'Multi-session AI chat with pinned Bot Mains, per-chat model lock, image paste, voice dictation, and side browser/terminal.'],
+                ['**A2A Swarm**', 'Fan out complex tasks to specialized sub-agents in parallel and review automated quality scores.'],
+                ['**Mission Board**', 'Kanban task planning, sprint tracking, standup summaries, and team/organization views.'],
+                ['**Pixel World**', 'Interactive 2D visual office displaying live agent rooms and activity status.'],
+                ['**Enixera-DB Studio**', 'Built-in visual database admin for browsing tables, running SQL queries, and managing KV caches.'],
+              ],
+            },
+          ],
+        },
+        {
+          id: 'quickstart',
+          title: 'Getting Started',
+          lead: 'Install AgentsTown on Windows and start collaborating with your AI agents in three steps.',
+          blocks: [
+            { type: 'h2', text: '1. Install & Launch' },
+            {
+              type: 'ol',
+              items: [
+                'Run the **`AgentsTown-Setup-x64.exe`** installer on Windows 10/11 (64-bit).',
+                'Launch **AgentsTown** from the Desktop or Start Menu shortcut — all local services start automatically.',
+                'Complete the optional **Onboarding Interview** in Bot Settings (`⚙`) to personalize your assistant profile and workspace preferences.',
+              ],
+            },
+            { type: 'h2', text: '2. Navigate Main Views' },
+            {
+              type: 'ul',
+              items: [
+                '**Pixel World**: Visual 2D command floor showing active agents and rooms.',
+                '**Bot Workspace**: Your daily AI chat, voice call, skill picker (`/`), and side preview panel.',
+                '**Manage Console**: Mission Board Kanban, Organization chart, Memory Palace, Terminals, and **Enixera-DB Studio**.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Bot & Multi-Agent',
+      pages: [
+        {
+          id: 'bot-main',
+          title: 'Bot Main & Multi-Session',
+          lead: 'Run multiple dedicated orchestrator bots side-by-side — each with its own persona, workspace folder, avatar, and model lock.',
+          blocks: [
+            { type: 'h2', text: 'Key Chat Features' },
+            {
+              type: 'ul',
+              items: [
+                '**Pinned Bot Mains (`+ New Bot`)**: Create separate orchestrators for coding, content production, research, or operations.',
+                '**Per-Session Model Lock (`🔒`)**: Lock a specific model per thread while automatic quota failover keeps work uninterrupted.',
+                '**Per-Chat Workspace Picker (`📁`)**: Bind each conversation to its own project directory.',
+                '**Custom Avatars**: Choose Kawaii character presets or customize shapes and palettes per bot.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'a2a-swarm',
+          title: 'A2A Swarm Commands',
+          lead: 'Delegate research, coding, and review work to parallel sub-agents directly from the chat composer.',
+          blocks: [
+            { type: 'h2', text: 'Slash Commands' },
+            {
+              type: 'code',
+              file: 'chat-commands.txt',
+              lang: 'bash',
+              code: `# Delegate a focused task to one specialist agent
+/spawn Builder Create a clean responsive pricing table in dark mode
+
+# Launch a coordinated multi-agent swarm and receive a synthesized summary
+/swarm Research competitors, draft landing copy, and prepare a launch checklist`,
+            },
+            { type: 'h2', text: 'Quality Evaluation' },
+            {
+              type: 'p',
+              text: 'Every swarm run displays an expandable summary card with execution time, links to each worker session, and an automated **Relevance / Completeness / Actionability** score.',
+            },
+          ],
+        },
+        {
+          id: 'voice-skills',
+          title: 'Voice Chat & Skills',
+          lead: 'Talk hands-free in Thai or English and attach domain-specific Skills on demand.',
+          blocks: [
+            { type: 'h2', text: 'Voice & Multimodal Input' },
+            {
+              type: 'ul',
+              items: [
+                '**🎙 Voice Dictation & Live Voice Call**: Dictate prompts in Thai/English or start an interactive voice session.',
+                '**Image & File Paste (`Ctrl+V`)**: Paste screenshots or attach documents directly into the chat box.',
+                '**`✨ / Skills` Picker**: Type `/` or click the Skills chip to attach specialized workflow playbooks to the current turn.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Mission & Data',
+      pages: [
+        {
+          id: 'mission-board',
+          title: 'Mission Board & Sprints',
+          lead: 'Keep human operators and AI agents aligned on a single Kanban board (`Todo → Doing → Review → Done` + `Blocked`).',
+          blocks: [
+            { type: 'h2', text: 'Best Practices' },
+            {
+              type: 'ol',
+              items: [
+                '**Plan First**: Break work into clear cards with owner, priority, and due date before execution.',
+                '**Track Progress Live**: Move cards across stages as work advances so standup reports stay accurate.',
+                '**Ask Your Bot**: With `⚡ MCP: AgentsTown ON`, ask any Bot Main *"สรุปงานบน Mission Board วันนี้"* to review active and blocked items immediately.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'enixera-studio',
+          title: 'Enixera-DB Studio',
+          badge: 'v0.4.0',
+          lead: 'Inspect application tables, run SQL queries, and manage TTL caches directly inside the Manage Console.',
+          blocks: [
+            { type: 'h2', text: 'Opening Studio Inside AgentsTown' },
+            {
+              type: 'p',
+              text: 'Open **Manage Console** and select **Enixera-DB Studio** in the left navigation bar to browse collections, execute SQL queries, inspect ER diagrams, or export JSON backups. For full SDK & standalone database docs, visit [Enixera-DB Docs](https://nattsukun.github.io/enixera-db-docs/).',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'MCP & Plugins',
+      pages: [
+        {
+          id: 'mcp-plugins',
+          title: 'MCP Sync & Custom Plugins',
+          badge: 'NEW',
+          lead: 'Automatically sync MCP tools to your active AgentsTown instance and add or edit custom MCP plugins right from the Bot UI.',
+          blocks: [
+            { type: 'h2', text: 'Using the MCP Plugins Manager (`⚙ MCP Plugins`)' },
+            {
+              type: 'p',
+              text: 'Click **`⚙ MCP Plugins`** on the toolbar above the chat input to open the visual plugin manager:',
+            },
+            {
+              type: 'ul',
+              items: [
+                '**Automatic Port Sync**: AgentsTown automatically syncs its built-in Mission Board, Memory, and Enixera-DB MCP connections to your active app port — click **ทดสอบเชื่อมต่อ** anytime to verify live status.',
+                '**Add / Edit Custom Plugins (`+ เพิ่ม MCP Plugin`)**:',
+                '  - **`http-context`**: Pull live JSON/text from an internal or external REST URL whenever a keyword regex matches your message.',
+                '  - **`mcp-stdio`**: Register external CLI MCP servers (`command`, `args`, `env`) and 1-click **คัดลอก JSON** to paste into Claude Desktop, Cursor, Codex, or Antigravity.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      title: 'Reference',
+      pages: [
+        {
+          id: 'releases',
+          title: 'Release Notes',
+          lead: 'Recent feature highlights across AgentsTown releases.',
+          blocks: [
+            { type: 'h2', text: 'Version History' },
+            {
+              type: 'ul',
+              items: [
+                '**v0.3.4** — Integrated **Enixera-DB v0.4.0** high-speed primary data layer, automatic MCP port synchronization, visual **`⚙ MCP Plugins`** editor, and updated documentation portal.',
+                '**v0.3.3** — Embedded database Studio Admin inside Manage Console.',
+                '**v0.3.2** — Added Kawaii bot avatars, per-session workspace binding, A2A Swarm quality scoring, and privacy email masking in Quota Monitor.',
+                '**v0.3.1** — Added automatic model quota failover and portable desktop packaging.',
+                '**v0.3.0** — Windows x64 Desktop Setup installer + Thai/English voice chat.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};

@@ -1,0 +1,14 @@
+# AgentsTown Documentation (llms.txt)
+> Public User & Operator Guide for AgentsTown v0.3.4 — Multi-Agent Workspace, Bot Main Orchestrator, A2A Swarm, Mission Board, MCP Plugins Manager, and Enixera-DB Studio.
+> Docs URL: https://nattsukun.github.io/agentstown-docs/
+
+## Workspaces
+- **Pixel World**: Interactive 2D visual floor displaying active agents and rooms.
+- **AgentsTown Bot**: Multi-session AI chat with pinned Bot Mains, per-chat model lock, voice dictation/call, `/` Skills picker, A2A `/spawn` & `/swarm` commands, and `⚙ MCP Plugins`.
+- **Manage Console**: Kanban Mission Board (`Todo -> Doing -> Review -> Done`), Sprints, Memory Palace, Terminals, and built-in **Enixera-DB Studio**.
+
+## MCP & Custom Plugins
+Click `⚙ MCP Plugins` above the Bot chat composer to:
+1. Test live Mission Board & Enixera-DB MCP connection (auto-synced to the running app port).
+2. Add, edit, toggle, or remove custom `http-context` or `mcp-stdio` MCP plugins.
+3. Copy ready-to-paste `mcpServers` JSON for external AI clients.
