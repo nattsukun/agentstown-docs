@@ -1,5 +1,5 @@
 # AgentsTown Documentation (llms.txt)
-> Public User & Operator Guide for AgentsTown v0.3.8 — Multi-Agent Workspace, Bot Main Orchestrator (AutoLLM · OmniRoute · LM Studio :1234 + 17 Native Tools), A2A Swarm, Mission Board (`?metaOnly=1` + 32MB MCP), Library, MCP Plugins Manager, and Enixera-DB Studio v0.4.1.
+> Public User & Operator Guide for AgentsTown v0.3.9 — Multi-Agent Workspace, Bot Main Orchestrator (AutoLLM · OmniRoute · LM Studio :1234 + 17 Native Tools), A2A Swarm, Mission Board (`Today` default `?range=` + `?metaOnly=1` + 32MB MCP), Library, MCP Plugins Manager, and Enixera-DB Studio v0.4.1.
 > Docs URL: https://nattsukun.github.io/agentstown-docs/
 
 ## Workspaces
