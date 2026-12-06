@@ -1,13 +1,15 @@
 /*
- * AgentsTown v0.3.4 — Public User & Operator Guide
+ * AgentsTown v0.3.7 — Public User & Operator Guide
  * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
  */
 window.DOCS_CONFIG = {
   productName: 'AgentsTown',
-  version: '0.3.4',
+  version: '0.3.7',
   repoUrl: null,
   versions: [
-    { label: '0.3.4 — Enixera-DB Studio + MCP Plugins', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.7 — Desktop Capybara Icon & Packaged Routes', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.6 — Obsidian Vault Bridge + Wave 4 + Library', tag: 'prev', pageId: 'releases' },
+    { label: '0.3.4 — Enixera-DB Studio + MCP Plugins', tag: 'prev', pageId: 'releases' },
     { label: '0.3.3 — Embedded DB Studio', tag: 'prev', pageId: 'enixera-studio' },
     { label: '0.3.2 — Bot v2 + Swarm + Avatars', tag: 'prev', pageId: 'bot-main' },
     { label: '0.3.0 — Desktop Installer + Voice', tag: 'prev', pageId: 'quickstart' },
@@ -212,6 +214,8 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.7** — Embedded Capybara app/window icon on Windows desktop executable, fixed packaged static routing for `/bot`, `Library`, `/voice`, ERP tabs, and `/docs-site/*`, and eliminated initial Bot store 404 console noise.',
+                '**v0.3.6** — Wave 4 Mission Board primary Enixera-DB storage, Obsidian Vault Memory Bridge, Library view, macOS CI workflow, and packaged Playwright bundle fix.',
                 '**v0.3.4** — Integrated **Enixera-DB v0.4.0** high-speed primary data layer, automatic MCP port synchronization, visual **`⚙ MCP Plugins`** editor, and updated documentation portal.',
                 '**v0.3.3** — Embedded database Studio Admin inside Manage Console.',
                 '**v0.3.2** — Added Kawaii bot avatars, per-session workspace binding, A2A Swarm quality scoring, and privacy email masking in Quota Monitor.',
