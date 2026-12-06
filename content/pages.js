@@ -73,7 +73,8 @@ window.DOCS_CONFIG = {
               items: [
                 '**Pixel World**: Visual 2D command floor showing active agents and rooms.',
                 '**Bot Workspace**: Your daily AI chat, voice call, skill picker (`/`), and side preview panel.',
-                '**Manage Console**: Mission Board Kanban, Organization chart, Memory Palace, Terminals, and **Enixera-DB Studio**.',
+                '**Manage Console (`/manage/`)**: Default lightweight Desktop startup view with Mission Board (`Today` default), Organization chart, Memory Palace, Terminals, and **Enixera-DB Studio**.',
+                '**Quick Gate & Eco Modal (`🛡 Gate · ⚡ Eco`)**: Click the status pill in the topbar/header of `/manage/`, `/bot`, `/`, or `/?engine=legacy` to toggle External Token Protection (`External Only` vs `Strict Mode`), copy `?token=` links, preview login lockouts (`Logout / Test Lock`), switch startup pages, or toggle Idle Eco Mode.',
               ],
             },
           ],
@@ -214,6 +215,9 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.10** — Added OpenClaw-style External Access & Token Gate (with fail-closed proxy/tunnel & WebSocket detection), universal **`🛡 Gate · ⚡ Eco` Quick Modal** across `/manage/`, `/bot`, `/`, and `/?engine=legacy`, Desktop Idle Eco Mode + lightweight `/manage/` default startup, and `@agentstown/bot-sdk v2.2.0` (`agentsTownAuthToken`).',
+                '**v0.3.9** — Defaulted Mission Board to `Today` with server-side `?range=` filtering (`5.35 MB → 21 KB`).',
+                '**v0.3.8** — Added zero-CORS **LM Studio (:1234)** connector with live `● Loaded` model listing, 17 Native Bot Chat Tools, and compact `?metaOnly=1` MCP preflight (`32 MB / 30s` HTTP cap).',
                 '**v0.3.7** — Embedded Capybara app/window icon on Windows desktop executable, fixed packaged static routing for `/bot`, `Library`, `/voice`, ERP tabs, and `/docs-site/*`, and eliminated initial Bot store 404 console noise.',
                 '**v0.3.6** — Wave 4 Mission Board primary Enixera-DB storage, Obsidian Vault Memory Bridge, Library view, macOS CI workflow, and packaged Playwright bundle fix.',
                 '**v0.3.4** — Integrated **Enixera-DB v0.4.0** high-speed primary data layer, automatic MCP port synchronization, visual **`⚙ MCP Plugins`** editor, and updated documentation portal.',

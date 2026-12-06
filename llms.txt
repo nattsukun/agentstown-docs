@@ -1,14 +1,13 @@
 # AgentsTown Documentation (llms.txt)
-> Public User & Operator Guide for AgentsTown v0.3.9 — Multi-Agent Workspace, Bot Main Orchestrator (AutoLLM · OmniRoute · LM Studio :1234 + 17 Native Tools), A2A Swarm, Mission Board (`Today` default `?range=` + `?metaOnly=1` + 32MB MCP), Library, MCP Plugins Manager, and Enixera-DB Studio v0.4.1.
+> Public User & Operator Guide for AgentsTown v0.3.10 — Multi-Agent Workspace, External Token Gate & Universal Quick Modal (🛡 Gate · ⚡ Eco), Desktop Idle Eco Mode + Lightweight /manage/ Startup, Bot Main Orchestrator (AutoLLM · OmniRoute · LM Studio :1234 + 17 Native Tools), A2A Swarm, Mission Board (Today default ?range= + ?metaOnly=1 + 32MB MCP), Bot SDK v2.2.0, and Enixera-DB Studio v0.4.1.
 > Docs URL: https://nattsukun.github.io/agentstown-docs/
 
-## Workspaces
-- **Pixel World**: Interactive 2D visual floor displaying active agents and rooms.
-- **AgentsTown Bot**: Multi-session AI chat with pinned Bot Mains, per-chat model lock, voice dictation/call, `/` Skills picker, A2A `/spawn` & `/swarm` commands, and `⚙ MCP Plugins`.
-- **Manage Console**: Kanban Mission Board (`Todo -> Doing -> Review -> Done`), Sprints, Memory Palace, Terminals, and built-in **Enixera-DB Studio**.
+## Workspaces & Quick Controls
+- **🛡 Token Gate & ⚡ Eco Modal**: Available directly from the topbar/header across /manage/, /bot, /, and /?engine=legacy to toggle external token protection (External Only vs Strict Mode), copy ?token= links, test login lockouts, switch Desktop startup route (/manage/, /bot, /), and toggle Idle Eco Mode.
+- **Manage Console (/manage/)**: Default lightweight Desktop startup view featuring Mission Board (Today default ?range=), Organization chart, Memory Palace, Terminals, Settings, and **Enixera-DB Studio**.
+- **AgentsTown Bot (/bot)**: Multi-session AI chat with pinned Bot Mains, per-chat model lock, voice dictation/call, `/` Skills picker, A2A `/spawn` & `/swarm` commands, and `⚙ MCP Plugins`.
+- **World Views (/ & /?engine=legacy)**: Interactive 3D/2D visual floor displaying active agents and rooms with Eco sleep when hidden.
 
-## MCP & Custom Plugins
-Click `⚙ MCP Plugins` above the Bot chat composer to:
-1. Test live Mission Board & Enixera-DB MCP connection (auto-synced to the running app port).
-2. Add, edit, toggle, or remove custom `http-context` or `mcp-stdio` MCP plugins.
-3. Copy ready-to-paste `mcpServers` JSON for external AI clients.
+## SDK & MCP Auth
+- **@agentstown/bot-sdk v2.2.0**: Supports `agentsTownAuthToken` (Bearer header) and `bot.host.getDesktopPrefs() / setDesktopPrefs()`.
+- **AgentsTown MCP**: Set `AGENTSTOWN_AUTH_TOKEN` alongside `AGENTSTOWN_BASE_URL` when connecting to a token-gated host.
