@@ -1,18 +1,21 @@
 /*
- * AgentsTown v0.3.7 — Public User & Operator Guide
+ * AgentsTown v0.3.15 — Public User & Operator Guide
  * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
  */
 window.DOCS_CONFIG = {
   productName: 'AgentsTown',
-  version: '0.3.7',
+  version: '0.3.15',
   repoUrl: null,
   versions: [
-    { label: '0.3.7 — Desktop Capybara Icon & Packaged Routes', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.15 — Lighter Build (-140MB) + 10-Menu Video & Full EN/TH Manual', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.14 — Hermes OAuth 2.1 PKCE + 6 Google Workspace Live Actions', tag: 'prev', pageId: 'releases' },
+    { label: '0.3.13 — Connectors Marketplace (25 Apps) + Bot SDK + Unified Telemetry', tag: 'prev', pageId: 'releases' },
+    { label: '0.3.12 — Unified Bot Model Router + QA Unit Tests', tag: 'prev', pageId: 'releases' },
+    { label: '0.3.11 — Live Activity Log + Changed Files Webview + Clipy Review', tag: 'prev', pageId: 'releases' },
+    { label: '0.3.10 — Gate & Eco Quick Modal + LM Studio + Enixera-DB v0.4.1', tag: 'prev', pageId: 'releases' },
+    { label: '0.3.7 — Desktop Capybara Icon & Packaged Routes', tag: 'prev', pageId: 'releases' },
     { label: '0.3.6 — Obsidian Vault Bridge + Wave 4 + Library', tag: 'prev', pageId: 'releases' },
     { label: '0.3.4 — Enixera-DB Studio + MCP Plugins', tag: 'prev', pageId: 'releases' },
-    { label: '0.3.3 — Embedded DB Studio', tag: 'prev', pageId: 'enixera-studio' },
-    { label: '0.3.2 — Bot v2 + Swarm + Avatars', tag: 'prev', pageId: 'bot-main' },
-    { label: '0.3.0 — Desktop Installer + Voice', tag: 'prev', pageId: 'quickstart' },
   ],
   sections: [
     {
@@ -214,6 +217,12 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.15** — Removed Legacy Pixel/Phaser Old World (`/?engine=legacy`, `-140 MB` `phaser` dependency and `-12,186` legacy lines) keeping AI Guild Town 3D / Tillmap (`/`), embedded 10-menu interactive walkthrough MP4 (`HTTP 206` streaming) + 100% English & Thai manuals with top-left Global Translator (`🌐 TH/EN`), synced live to GitHub Pages (`nattsukun.github.io/agentstown-docs`).',
+                '**v0.3.14** — Added **Hermes-Style Official OAuth 2.1 PKCE (S256)** for Google Workspace (anti-ban, uses your own Google Cloud Client ID with auto-refresh), 6 live Google Workspace actions (Gmail, Drive, Calendar, Sheets, Docs, Slides), strict live token verification on connect, and `/api/connectors/action` server-side bridge.',
+                '**v0.3.13** — Launched **Connectors Marketplace (25 connectors / 5 shelves)** in `/manage/?view=integrations`, in-chat **`🔌 Connectors`** shortcut in `/bot`, `@agentstown/bot-sdk` `bot.connectors`, unified `/bot` Timeline ↔ Run Inspector ↔ Usage/Token USD Monitor ↔ Org ROI telemetry, clickable local file pills (`📄 เปิดดู ↗`), 12 MB screenshot paste limit, and Library docs search.',
+                '**v0.3.12** — Unified `/bot` Model Router & Quick Auth (connected OAuth providers appear cleanly in selector) with 6-case QA unit test suite.',
+                '**v0.3.11** — Real-time Live Activity Log, Changed Files Pill + Diff/Webview Modal, zero-lag composer, loop-free Enixera-DB SSE sync, smart scroll pinning, and Clipy local visual review.',
+                '**v0.3.10** — Universal **`🛡 Gate · ⚡ Eco`** Quick Modal on every topbar, LM Studio (`:1234`) gateway support, and Enixera-DB v0.4.1.',
                 '**v0.3.7** — Embedded Capybara app/window icon on Windows desktop executable, fixed packaged static routing for `/bot`, `Library`, `/voice`, ERP tabs, and `/docs-site/*`, and eliminated initial Bot store 404 console noise.',
                 '**v0.3.6** — Wave 4 Mission Board primary Enixera-DB storage, Obsidian Vault Memory Bridge, Library view, macOS CI workflow, and packaged Playwright bundle fix.',
                 '**v0.3.4** — Integrated **Enixera-DB v0.4.0** high-speed primary data layer, automatic MCP port synchronization, visual **`⚙ MCP Plugins`** editor, and updated documentation portal.',
