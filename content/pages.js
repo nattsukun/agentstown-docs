@@ -1,13 +1,14 @@
 /*
- * AgentsTown v0.3.16 — Public User & Operator Guide
+ * AgentsTown v0.3.17 — Public User & Operator Guide
  * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
  */
 window.DOCS_CONFIG = {
   productName: 'AgentsTown',
-  version: '0.3.16',
+  version: '0.3.17',
   repoUrl: null,
   versions: [
-    { label: '0.3.16 — 1-Email-1-License Hard Gate + Machine-ID Lock + Online Sync', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.17 — Manual Custom LLM Providers (OpenAI & Anthropic-Compatible)', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.16 — 1-Email-1-License Hard Gate + Machine-ID Lock + Online Sync', tag: 'prev', pageId: 'releases' },
     { label: '0.3.15 — Lighter Build (-140MB) + 10-Menu Video & Full EN/TH Manual', tag: 'prev', pageId: 'releases' },
     { label: '0.3.14 — Hermes OAuth 2.1 PKCE + 6 Google Workspace Live Actions', tag: 'prev', pageId: 'releases' },
     { label: '0.3.13 — Connectors Marketplace (25 Apps) + Bot SDK + Unified Telemetry', tag: 'prev', pageId: 'releases' },
@@ -228,6 +229,7 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.17** — Added **Manual Custom LLM Provider Manager** in `/bot` Settings (`⚙ ตั้งค่า` → `➕ เพิ่ม LLM Provider เอง`): register any OpenAI-compatible (`/v1/chat/completions`) or Anthropic-compatible (`/v1/messages`) endpoint (DeepSeek, OpenRouter, Together, Groq, Ollama, vLLM, Zhipu, or enterprise gateways) with live connection test & model discovery, masked secret storage in Enixera-DB (`bot_custom_llm_providers`), loopback server proxy (`/api/custom-llm/*`, zero CORS / zero plaintext key leakage), and instant selection right inside `/bot` Adapter & Model Router.',
                 '**v0.3.16** — Added **1-Email-1-License Hard Activation Gate** for packaged Desktop `.exe` (`402 license_required` API block + full-screen Activation Wall), hardware **Machine-ID Seat Lock** (`403 seat_limit_reached`), online central license & revocation check (`enixera.com/api/agentstown-licenses`, 7-day offline grace), and **`✉ Allow Email (1:1)`** panel in `/admin.html` with 1-click Mint, Reset Device & Revoke.',
                 '**v0.3.15** — Removed Legacy Pixel/Phaser Old World (`/?engine=legacy`, `-140 MB` `phaser` dependency and `-12,186` legacy lines) keeping AI Guild Town 3D / Tillmap (`/`), embedded 10-menu interactive walkthrough MP4 (`HTTP 206` streaming) + 100% English & Thai manuals with top-left Global Translator (`🌐 TH/EN`), synced live to GitHub Pages (`nattsukun.github.io/agentstown-docs`).',
                 '**v0.3.14** — Added **Hermes-Style Official OAuth 2.1 PKCE (S256)** for Google Workspace (anti-ban, uses your own Google Cloud Client ID with auto-refresh), 6 live Google Workspace actions (Gmail, Drive, Calendar, Sheets, Docs, Slides), strict live token verification on connect, and `/api/connectors/action` server-side bridge.',
