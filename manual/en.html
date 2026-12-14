@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AgentsTown — Complete User Manual (EN)</title>
+<style>
+  :root{
+    --bg:#0e1315; --panel:#161d20; --panel2:#1b2427; --ink:#e7eef0; --ink2:#c3d0cf;
+    --muted:#8ba09d; --faint:#5f716f; --accent:#5fd0b0; --accent2:#7fb2ff;
+    --line:#223230; --line2:#2c3d3a; --danger:#f87171; --warn:#f0b866; --ok:#5fff9a;
+    --mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:15px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.88em;color:var(--ink2)}
+  pre{background:#0a0e10;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}
+  pre code{background:none;border:none;padding:0;color:#cfe3df;font-size:13px;line-height:1.55}
+  .wrap{display:grid;grid-template-columns:280px 1fr;max-width:1200px;margin:0 auto}
+  aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:22px 18px 40px;background:var(--panel)}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .logo{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#2f8f78);display:grid;place-items:center;color:#08120f;font-weight:800;font-family:var(--mono)}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:10px;color:var(--faint);letter-spacing:1.5px;text-transform:uppercase}
+  .global-lang-box{margin:12px 0 6px;padding:5px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line2);display:flex;align-items:center;gap:4px}
+  .global-lang-ico{font-size:13px;padding:0 4px 0 6px;opacity:.85}
+  .global-lang-btn{flex:1;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:6px 8px;border-radius:8px;cursor:pointer;transition:all .14s ease}
+  .global-lang-btn:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .global-lang-btn.active{background:linear-gradient(135deg,#f6c453,#d99b26);color:#12100a;box-shadow:0 2px 8px rgba(246,196,83,.25)}
+  nav{margin-top:16px}
+  nav a{display:block;color:var(--ink2);padding:6px 10px;border-radius:7px;font-size:13.5px;border-left:2px solid transparent}
+  nav a:hover{background:var(--panel2);text-decoration:none;color:var(--ink)}
+  nav .navhead{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--faint);margin:14px 10px 4px}
+  main{padding:40px 48px 120px;min-width:0}
+  h1{font-size:30px;margin:0 0 8px;letter-spacing:-.4px}
+  h2{font-size:22px;margin:40px 0 12px;padding-top:14px;border-top:1px solid var(--line)}
+  h3{font-size:16.5px;margin:24px 0 8px;color:var(--accent)}
+  p{margin:10px 0}
+  ul,ol{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line2);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--ink);font-weight:600}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+  .bg-lang-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px;padding:10px 14px;border-radius:12px;background:rgba(246,196,83,.08);border:1px solid rgba(246,196,83,.28)}
+  .bg-badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(52,211,153,.35)}
+  .manual-shot{margin:18px 0 26px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.38)}
+  .manual-shot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .manual-shot-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
+  .manual-shot-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:rgba(95,208,176,.18);color:var(--accent);font-family:var(--mono);font-size:12px;font-weight:800}
+  .manual-shot-link{font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(127,178,255,.12);border:1px solid rgba(127,178,255,.32);color:var(--accent2)}
+  .manual-shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+  .manual-shot figcaption{padding:12px 16px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+  .manual-video-card{margin:16px 0 28px;border-radius:16px;border:1px solid rgba(95,208,176,.34);background:linear-gradient(180deg,rgba(22,29,32,.96),rgba(14,19,21,.98));overflow:hidden;box-shadow:0 18px 46px rgba(0,0,0,.45)}
+  .manual-video-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(95,208,176,.08);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .manual-video-wrap video{display:block;width:100%;max-height:540px;background:#05080a}
+  .manual-chapters{display:flex;flex-wrap:wrap;gap:7px;padding:14px 16px;background:var(--panel)}
+  .manual-ch-btn{border:1px solid var(--line2);background:var(--panel2);color:var(--ink2);font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+  .manual-ch-btn:hover,.manual-ch-btn.active{border-color:var(--accent);background:rgba(95,208,176,.16);color:#fff}
+  .manual-ch-ts{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  .foot{color:var(--faint);font-size:12.5px;margin-top:40px}
+  @media(max-width:860px){.wrap{grid-template-columns:1fr}aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}main{padding:28px 20px 80px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="brand">
+    <div class="logo">AT</div>
+    <div><b>AgentsTown</b><span>Complete Manual</span></div>
+  </div>
+  <div class="global-lang-box" role="tablist" aria-label="Global Language Translator">
+    <span class="global-lang-ico" aria-hidden="true">🌐</span>
+    <button type="button" class="global-lang-btn" data-switch-lang="th">🇹🇭 ไทย</button>
+    <button type="button" class="global-lang-btn active" data-switch-lang="en">🇺🇸 EN</button>
+  </div>
+  <nav>
+    <div class="navhead">Quick Guides (v0.3.14)</div>
+    <a href="#visual-menu-guide">🎬 Video &amp; 10 Screens Guide</a>
+    <a href="#connectors-marketplace">🔌 Connectors Marketplace &amp; SDK</a>
+    <a href="#agents-town-full-manual-install-connect-use">★ Bot v2.3 &amp; Overview</a>
+    <div class="navhead">Setup &amp; Connect</div>
+    <a href="#s1">1. Before You Start</a>
+    <a href="#s2">2. Install &amp; Run</a>
+    <a href="#s3">3. Base Config</a>
+    <a href="#s4">4. Connect Runtimes</a>
+    <a href="#s5">5. Connect Providers</a>
+    <div class="navhead">Use &amp; Reference</div>
+    <a href="#s6">6. Screen-by-Screen Guide</a>
+    <a href="#s7">7. Security &amp; Safety</a>
+    <a href="#s8">8. Troubleshooting</a>
+    <a href="#s9">9. Testing / QA</a>
+    <a href="#s10">10. Full Installation</a>
+    <a href="#s11">11. Key Features &amp; Usage</a>
+    <a href="#s12">12. All Screens</a>
+    <a href="#s13">13. Physical World</a>
+  </nav>
+</aside>
+<main>
+  <div class="bg-lang-bar">
+    <div><span class="bg-badge">AgentsTown v0.3.14 · Live on :4718</span> <strong style="margin-left:8px;">100% English Manual · Updated 14 Dec 2026</strong></div>
+    <div style="font-size:12px;color:#94a3b8">🌐 Switch TH / EN anytime at top-left</div>
+  </div>
+
+  <h2 id="visual-menu-guide" style="margin-top:0;border-top:none">🎬 Visual Menu-by-Menu Guide (Walkthrough Video + 10 Live Screens)</h2>
+  <p>Watch the interactive walkthrough across all 10 core menus in <b>AgentsTown v0.3.14</b> using the chapter jump pills below, or browse each live screenshot and guide.</p>
+
+  <div class="manual-video-card" id="manual-video-walkthrough">
+    <div class="manual-video-head">
+      <strong>🎬 Interactive Walkthrough — AgentsTown v0.3.14 (All 10 Core Menus · Click Chapters Below)</strong>
+      <a class="manual-shot-link" href="../assets/manual/agentstown-all-menus-walkthrough_v1.mp4" download>⬇ Download MP4</a>
+    </div>
+    <div class="manual-video-wrap">
+      <video id="atn-manual-video" controls preload="metadata" poster="../assets/manual/05-connectors-marketplace.png">
+        <source src="../assets/manual/agentstown-all-menus-walkthrough_v1.mp4" type="video/mp4"/>
+        <track kind="subtitles" srclang="en" label="Chapters" src="../assets/manual/agentstown-all-menus-walkthrough_v1.vtt" default/>
+      </video>
+    </div>
+    <div class="manual-chapters" id="atn-manual-chapters">
+      <button type="button" class="manual-ch-btn active" onclick="atnJumpManualVideo(2,this)"><span class="manual-ch-ts">00:02</span> 01 · Bot Chat</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(5,this)"><span class="manual-ch-ts">00:05</span> 02 · Bot Connectors</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(10,this)"><span class="manual-ch-ts">00:10</span> 03 · Library</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(27,this)"><span class="manual-ch-ts">00:27</span> 04 · Mission Board</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(32,this)"><span class="manual-ch-ts">00:32</span> 05 · Connectors 25+</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(38,this)"><span class="manual-ch-ts">00:38</span> 06 · Usage &amp; Cost</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(43,this)"><span class="manual-ch-ts">00:43</span> 07 · Run Inspector</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(48,this)"><span class="manual-ch-ts">00:48</span> 08 · Org &amp; ROI</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(53,this)"><span class="manual-ch-ts">00:53</span> 09 · Memory Palace</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(59,this)"><span class="manual-ch-ts">00:59</span> 10 · Enixera-DB Studio</button>
+    </div>
+  </div>
+
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">01</span> AgentsTown Bot — Primary AI Command Chat</span><a class="manual-shot-link" href="/bot" target="_top">/bot ↗</a></div><img src="../assets/manual/01-bot-chat.png" alt="AgentsTown Bot Chat" loading="lazy"/><figcaption><strong>What it does:</strong> Run multi-session AI chats, paste high-res screenshots up to 12 MB, switch between <strong>Chat ↔ Timeline</strong>, inspect live activity logs, open edited files in <strong>Webview / Diff / Source</strong>, and monitor live Context / Token / USD cost.</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">02</span> Bot Connectors Shortcut — Connect Apps Right from Chat</span><a class="manual-shot-link" href="/bot" target="_top">/bot → 🔌 Connectors ↗</a></div><img src="../assets/manual/02-bot-connectors.png" alt="Bot Connectors Modal" loading="lazy"/><figcaption><strong>What it does:</strong> Click <strong>🔌 Connectors</strong> right in the chat toolbar to browse and connect 25+ apps (Google Workspace, LINE OA, Telegram, Discord, Shopify, BigQuery, GitHub, Cloudflare) without leaving <code>/bot</code>.</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">03</span> Library — Files, Media, Projects &amp; Apps Hub</span><a class="manual-shot-link" href="/bot" target="_top">/bot → Library ↗</a></div><img src="../assets/manual/03-bot-library.png" alt="Bot Library" loading="lazy"/><figcaption><strong>What it does:</strong> Browse uploaded assets, workspace projects, and docs across <code>docs/</code> and <code>AgensTown-v2-data/docs/</code> with instant search, native OS reveal, and 1-click chat attach.</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">04</span> Mission Board — Planning Kanban &amp; Agent Queue</span><a class="manual-shot-link" href="/manage/?view=board" target="_top">/manage/?view=board ↗</a></div><img src="../assets/manual/04-mission-board.png" alt="Mission Board" loading="lazy"/><figcaption><strong>What it does:</strong> Plan parent tasks &amp; subtasks, view Board / Timeline / Links / Graph / Tree, track stages (<code>todo → doing → review → done</code>), and auto-sync Markdown notes to Obsidian Second Brain.</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">05</span> Connectors Marketplace — 25 Connectors Across 5 Shelves</span><a class="manual-shot-link" href="/manage/?view=integrations" target="_top">/manage/?view=integrations ↗</a></div><img src="../assets/manual/05-connectors-marketplace.png" alt="Connectors Marketplace" loading="lazy"/><figcaption><strong>What it does:</strong> 2-column Marketplace with <strong>Official OAuth 2.1 PKCE (S256)</strong> for Google Workspace (anti-ban, uses your own Google Cloud Client ID), strict live token verification, and full sync with <code>@agentstown/bot-sdk</code> (<code>bot.connectors</code>).</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">06</span> Usage / Token Monitor — Real-Time Tokens &amp; USD Cost</span><a class="manual-shot-link" href="/manage/?view=usage" target="_top">/manage/?view=usage ↗</a></div><img src="../assets/manual/06-usage-monitor.png" alt="Usage Monitor" loading="lazy"/><figcaption><strong>What it does:</strong> Track Input / Output / Total tokens and estimated USD cost per task, bot, and session — synced live from <code>bot_usage_ledger</code>.</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">07</span> Harness Run Inspector — Unified Logs &amp; Event Timeline</span><a class="manual-shot-link" href="/manage/?view=runs" target="_top">/manage/?view=runs ↗</a></div><img src="../assets/manual/07-run-inspector.png" alt="Run Inspector" loading="lazy"/><figcaption><strong>What it does:</strong> Inspect canonical projected Harness events (<code>run_created → status_changed → usage_reported</code>) matching every step in <code>/bot</code>.</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">08</span> Organization &amp; ROI — Agent Org Chart &amp; ROI Outcomes</span><a class="manual-shot-link" href="/manage/?view=org" target="_top">/manage/?view=org ↗</a></div><img src="../assets/manual/08-organization-roi.png" alt="Organization & ROI" loading="lazy"/><figcaption><strong>What it does:</strong> Manage agent roles, budgets, and receipt-backed Token Usage &amp; ROI outcomes across your workspace.</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">09</span> Memory Palace — Long-Term Memory &amp; Obsidian Sync</span><a class="manual-shot-link" href="/manage/?view=memory" target="_top">/manage/?view=memory ↗</a></div><img src="../assets/manual/09-memory-palace.png" alt="Memory Palace" loading="lazy"/><figcaption><strong>What it does:</strong> Versioned long-term memory with snapshots, branching, rollback, and 2-way Markdown sync with Obsidian (<code>mem/</code>).</figcaption></figure>
+  <figure class="manual-shot"><div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">10</span> Enixera-DB Studio — Embedded NoSQL / SQL / KV Workbench</span><a class="manual-shot-link" href="/api/enixera-db/studio" target="_top">/api/enixera-db/studio ↗</a></div><img src="../assets/manual/10-enixera-db-studio.png" alt="Enixera-DB Studio" loading="lazy"/><figcaption><strong>What it does:</strong> Local Supabase-style database studio for inspecting collections (<code>bot_mcp_plugins</code>, <code>bot_usage_ledger</code>, <code>library_items</code>), running SQL queries, and viewing KV cache.</figcaption></figure>
+
+  <h2 id="connectors-marketplace">🔌 Connectors Marketplace, Official OAuth 2.1 PKCE &amp; SDK (<code>bot.connectors</code>)</h2>
+  <p>Connect 25+ external apps from <code>/manage/?view=integrations</code>, the <strong>🔌 Connectors</strong> shortcut in <code>/bot</code>, or programmatically via <code>@agentstown/bot-sdk</code>:</p>
+  <pre><code>import { createAgentsTownBot } from '@agentstown/bot-sdk';
+const bot = createAgentsTownBot({ agentsTownUrl: 'http://127.0.0.1:4718' });
+
+await bot.connectors.catalog();
+await bot.connectors.connect('telegram', { TELEGRAM_BOT_TOKEN: '123456:...' });
+await bot.connectors.test('telegram');
+await bot.connectors.action('gmail', 'list_messages', { maxResults: 10 });</code></pre>
+  <ul>
+    <li><strong>Google Workspace (Official OAuth 2.1 PKCE · S256):</strong> Drive, Docs, Sheets, Gmail, Slides, Calendar — uses your own Google Cloud OAuth Client ID with loopback callback and automatic token refresh (zero third-party CLI spoofing).</li>
+    <li><strong>Build &amp; Dev Tools:</strong> GitHub, Cloudflare, Chrome DevTools, Gemini API, Clipy CLI &amp; MCP, Custom MCP Server.</li>
+    <li><strong>AgentsTown &amp; Enixera Core:</strong> Mission Board MCP, Enixera-DB NoSQL, SecGuard Security, Obsidian Second Brain.</li>
+    <li><strong>Productivity, Messaging, Commerce &amp; Data:</strong> Notion, n8n, Facebook Page (Official Graph API), Canva, LINE OA, Telegram Bot, Discord, Shopify, Google BigQuery.</li>
+  </ul>
+
+  <hr/>
+  <h1 id="agentstown-full-manual-install-connect-use">AgentsTown Full Manual (Install, Connect, Use)</h1>
+<h2 id="agentstown-bot-v2-3-http-127-0-0-1-4718-bot-upda">AgentsTown Bot v2.3 (<code>http://127.0.0.1:4718/bot</code>) — Updated 13 Dec 2026 (Build v0.3.11)</h2>
+<ul><li><strong>⚡ Real-Time Live Activity Log &amp; Elapsed Timer:</strong> While a turn runs, <code>.thinking-bubble</code> updates in-place with an elapsed timer (<code>00:XX</code>) and collapsible <strong><code>▾ Log (N)</code></strong> feed showing LLM rounds, workspace/shell tool calls, and live Harness CLI events (Codex/Claude/OpenClaw/Hermes/OpenCode), plus a post-turn <strong><code>⚡ Activity Log</code></strong> summary on completed messages.</li><li><strong>📝 Post-Turn Changed Files Pill (<code>N file changed +X -Y &gt; [Review]</code>) + Diff &amp; Sandboxed Webview Modal:</strong> Snapshots the active workspace before/after each turn via loopback-only endpoints (<code>/api/bot-workspace/changes</code>, <code>/api/bot-workspace/file-diff</code> with <code>403 path_outside_workspace</code> containment). Click <strong>Review</strong> to inspect changed files across 3 tabs: <strong>🌐 Webview</strong> (sandboxed <code>&lt;iframe sandbox=&quot;allow-scripts&quot;&gt;</code> for <code>.html</code>, rendered <code>.md</code>, images, code preview), <strong>± Diff</strong> (color-coded unified diff), and <strong>〈/〉 Source</strong>.</li><li><strong>🚀 Zero-Lag Composer + Loop-Free Enixera-DB SSE Sync + Smart Scroll Pinning:</strong> Debounced <code>persistDraft()</code> (<code>350ms</code>) with in-place <code>#composer-menus</code> updates, eliminated the <code>atnDbStore.ts</code> SSE write/hydrate feedback loop (self-echo suppression, <code>650ms</code> debounce, change-gated re-render), added <code>userPinnedToBottom</code> + <code>overflow-anchor: none</code> to stop scroll snap-back, and stabilized <code>Edit</code>/<code>Copy</code> controls (<code>data-no-i18n=&quot;1&quot;</code>).</li><li><strong>🧠 Rich Obsidian Second Brain 2-Way Sync + Windows PTY CLI:</strong> Syncs full Mission Board card details (summary, checklists, comments, backlinks) into <code>mem/vault/</code> for Obsidian, plus Windows PTY CLI auto-detection and version checks.</li><li><strong>🎬 Clipy Local Visual Review (<code>@clipy/cli</code> · <code>--local</code> · <code>.arec</code>):</strong> Generate 100% local visual QA/review bundles (<code>recording.mp4</code> + <code>recording.arec</code> v1.4 with keyframes &amp; timestamped narration, nothing uploaded) — live example at <code>docs/clipy-review-v1/recording.arec</code> (<code>npx @clipy/cli proof --local --frame &lt;img&gt; --caption &quot;...&quot; --out &lt;dir&gt;</code>), aligned with the <strong>Enixera Editorial Key Visual</strong> standard (<code>enixera-x-boo</code> skill).</li><li><strong>🛡 External Token Gate + Quick Modal + Eco Mode (<code>v0.3.10+</code>):</strong> Click <strong><code>🛡 Gate · ⚡ Eco</code></strong> on any topbar/header to toggle External Token Gate / Strict Mode / LAN bind / Logout Test Lock and Desktop Idle Eco Mode (<code>/manage/</code> startup), switch Local AI Gateways (<code>AutoLLM :8317</code>, <code>OmniRoute :20128</code>, <code>LM Studio :1234</code>), and connect <code>@agentstown/bot-sdk v2.2.0</code> + <code>agentstown-mcp</code>.</li></ul>
+<h2 id="mission-board-menu-guide-http-127-0-0-1-4718-man">Mission Board Menu Guide (<code>http://127.0.0.1:4718/manage/</code>)</h2>
+<p><figure class="manual-shot"><img src="../assets/agentstown-3step-workflow-bot-board-obsidian.jpg" alt="AgentsTown 3-Step Real Workflow: Bot → Mission Board → Obsidian Second Brain" loading="lazy"/><figcaption>AgentsTown 3-Step Real Workflow: Bot → Mission Board → Obsidian Second Brain</figcaption></figure></p>
+<table><thead><tr><th>Menu Group</th><th>Controls</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Topbar</strong></td><td><code>🛡 Gate · ⚡ Eco</code> · Branch Pill · <code>+ New Issue</code></td><td>Open the Universal Quick Modal (Token Gate + Eco Mode), view active workspace branch, and create new task cards</td></tr><tr><td><strong>5 Views</strong></td><td><code>Board</code> · <code>Timeline</code> · <code>Links</code> · <code>Graph</code> · <code>Tree</code></td><td>Switch between Kanban columns, chronological timeline, parent/child links, dependency graph, and hierarchy tree</td></tr><tr><td><strong>Filters</strong></td><td><code>Search agents...</code> · <code>Search projects...</code> · <code>All stages</code> · <code>All Sprints</code> · <code>Manage</code> · <code>× clear</code></td><td>Filter cards by owner agent, project, stage, or sprint, and reset filters in one click</td></tr><tr><td><strong>Date Range</strong></td><td><code>All</code> · <code>Today</code> <em>(default ~21 KB)</em> · <code>Yesterday</code> · <code>7d</code> · <code>30d</code> · <code>Range</code></td><td>Defaults to <code>Today</code> for instant loading; switch to <code>All</code> or custom date range anytime</td></tr><tr><td><strong>Agile &amp; Sync</strong></td><td><code>⚙ Stages</code> · <code>🚩 Impediments</code> · <code>⚡ WIP / DoD</code> · <code>📅 Sprint / Retro</code> · <code>⇄ Google</code> · <code>↑ Push</code> · <code>↓ Import</code> · <code>↻ Auto</code></td><td>Configure stages, blocked impediments, WIP limits/DoD, sprints, Google Sheets sync, and automatic 2-way Obsidian Vault sync (<code>mem/vault/tasks/ATN-*.md</code>)</td></tr></tbody></table>
+<h2 id="connecting-ai-models-gateways">Connecting AI Models &amp; Gateways</h2>
+<p>Open <code>/bot</code> (<code>http://127.0.0.1:4718/bot</code>) → click <strong><code>⚙ Settings</code></strong> to connect via any of 5 paths:</p>
+<ol><li><strong>AutoLLM Local (<code>:8317</code>)</strong> — Local OpenAI-compatible <code>/v1</code> proxy wrapping Google Antigravity OAuth with full 17 Bot Tools support.</li><li><strong>OmniRoute Gateway (<code>:20128</code>)</strong> — Unified gateway across 199+ providers (Codex, Claude, Gemini, DeepSeek, Qwen) with automatic 429 fallback.</li><li><strong>LM Studio (<code>:1234</code>)</strong> — 100% offline local GPU models; lists live <code>● Loaded</code> models separately from <code>JIT</code> with zero CORS configuration required.</li><li><strong>CLI / Harness Runtimes</strong> — Auto-detects <code>codex</code>, <code>claude</code>, <code>opencode</code>, <code>hermes</code>, <code>gemini</code>, and <code>ollama</code> on PATH with Windows PTY + Live Activity Log.</li><li><strong>Direct OAuth &amp; OpenRouter</strong> — 1-click OAuth (<code>Google</code>, <code>OpenAI / Codex</code>, <code>GitHub Copilot</code>) or paste an OpenRouter API key (<code>sk-or-v1-...</code>).</li></ol>
+<ul><li><strong>Tip:</strong> Use <strong><code>🔒 Lock Model</code></strong> on any chat header to pin a model per room, and enable <strong>Auto-Fallback</strong> to automatically route around <code>429 / cooldown</code> limits.</li></ul>
+<p>This manual covers the full local setup: the web app, runtime CLIs, OpenClaw plugins, the AgentsTown MCP server, provider connection, hooks, optional launchers, and the main screens in <code>/manage/</code>.</p>
+<p>It also covers the Agent Organization Board rollout described in <code>docs/agent-organization-board-plan.md</code>. When this manual mentions Organization Board screens or MCP tools that are still landing, treat them as build-slice guidance for this roadmap branch rather than as a promise that every stable install already exposes them.</p>
+<h2 id="contents">Contents</h2>
+<ol><li>[Requirements](#1-requirements)</li><li>[Install And Run](#2-install-and-run)</li><li>[Configuration](#3-configuration)</li><li>[Install Runtime CLIs](#4-install-runtime-clis)</li><li>[Install Plugins, MCP, Hooks, And Other Components](#5-install-plugins-mcp-hooks-and-other-components)</li><li>[Connect Providers](#6-connect-providers)</li><li>[Use The Control Deck](#7-use-the-control-deck)</li><li>[Security And Local-First Notes](#8-security-and-local-first-notes)</li><li>[Troubleshooting](#9-troubleshooting)</li><li>[QA And Verification](#10-qa-and-verification)</li><li>[Feature Workflows](#11-feature-workflows)</li><li>[Screen Reference (19 Screens)](#12-screen-reference-19-screens)</li></ol>
+<h2 id="s1">1. Requirements</h2>
+<p>Required:</p>
+<ul><li>Node.js 20 or newer</li><li>npm</li><li>Git</li><li>A terminal that can run PowerShell, bash, or cmd</li></ul>
+<p>Optional:</p>
+<ul><li>OpenClaw CLI for dashboard, gateway, agent runs, and plugins</li><li>Runtime CLIs such as Claude Code, Codex, OpenCode, Hermes, Grok, Gemini, Copilot, Aider, Goose, Cursor, and Ollama</li><li>Bun 1.3.6+ for the separate <code>agentstown-bun</code> launcher</li><li>Playwright support in OpenClaw if you want browser-control plugin click/navigation tools</li></ul>
+<p>AgentsTown degrades gracefully when a runtime is missing. You can install one runtime at a time.</p>
+<h2 id="s2">2. Install And Run</h2>
+<pre><code>git clone https://github.com/AgentTown/AgentsTown AgentsTown
+cd AgentsTown
+npm install
+npm run validate
+npm run dev</code></pre>
+<p>Open:</p>
+<table><thead><tr><th>URL</th><th>Purpose</th></tr></thead><tbody><tr><td><code>http://127.0.0.1:4717/</code></td><td>Pixel World v1; Pixel World v2 is the Tillmap 2.5D roadmap</td></tr><tr><td><code>http://127.0.0.1:4717/manage/</code></td><td>Main Control Deck</td></tr><tr><td><code>http://127.0.0.1:4717/landing.html</code></td><td>Landing page draft</td></tr><tr><td><code>http://127.0.0.1:4717/dashboard/</code></td><td>OpenClaw Control-UI proxy, when OpenClaw is installed</td></tr></tbody></table>
+<h3 id="2-1-pixel-world-v2-tillmap-roadmap">2.1 Pixel World v2 / Tillmap Roadmap</h3>
+<p>Pixel World v2 is planned as <strong>Pixel World powered by Tillmap</strong>: a pure TypeScript + Canvas 2D isometric 2.5D engine. The current Phaser Pixel World remains the default during migration; Tillmap should ship behind <code>?engine=tillmap</code> until visual, movement, telemetry, export, and MCP parity pass.</p>
+<p>Tillmap adds multi-tileset art packs, sparse voxel terrain, seeded procedural ecology world generation, physics-aware actors, dynamic 2D lighting, and exporters for <code>tillmap.json</code>, Godot, Unity, and future adapters. Every edit should go through the same command layer so the UI, Prompt Studio, MCP clients, and AI agents can generate, mutate, inspect, and export worlds consistently.</p>
+<p>See <code>docs/pixel-world-v2-tillmap-plan.md</code> for the detailed architecture and backlog.</p>
+<p>Common commands:</p>
+<pre><code>npm run typecheck
+npm run build
+npm run preview</code></pre>
+<h2 id="s3">3. Configuration</h2>
+<p>AgentsTown reads configuration in this order:</p>
+<ol><li><code>agentstown.config.json</code></li><li><code>agentstown.config.local.json</code> if present</li><li><code>.env</code> and <code>.env.local</code></li><li>process environment variables</li></ol>
+<p>Use <code>agentstown.config.local.json</code> and <code>.env.local</code> for machine-specific settings. Do not commit local secrets or local machine paths.</p>
+<p>Example <code>agentstown.config.local.json</code>:</p>
+<pre><code>{
+  &quot;openclaw&quot;: {
+    &quot;command&quot;: &quot;C:\\path\\to\\openclaw.exe&quot;,
+    &quot;home&quot;: &quot;C:\\Users\\you\\.openclaw&quot;,
+    &quot;workspace&quot;: &quot;C:\\Users\\you\\.openclaw\\workspace&quot;
+  },
+  &quot;server&quot;: {
+    &quot;host&quot;: &quot;127.0.0.1&quot;,
+    &quot;port&quot;: 4717
+  }
+}</code></pre>
+<p>Example <code>.env.local</code>:</p>
+<pre><code>OPENCLAW_HOME=C:/Users/you/.openclaw
+OPENCLAW_WORKSPACE=C:/Users/you/.openclaw/workspace
+OPENCLAW_COMMAND=C:/path/to/openclaw
+CLAUDE_COMMAND=C:/path/to/claude
+CODEX_COMMAND=C:/path/to/codex
+OPENCODE_COMMAND=C:/path/to/opencode
+OLLAMA_COMMAND=C:/path/to/ollama
+HERMES_COMMAND=C:/path/to/hermes
+ACP_COMMAND=C:/path/to/AgentsTown/scripts/mock-runtime/acp.cmd</code></pre>
+<p>Restart <code>npm run dev</code> after changing config or env files.</p>
+<h3 id="3-1-local-data-paths-for-mission-board-and-organ">3.1 Local Data Paths For Mission Board And Organization Board</h3>
+<p>Current local-first board state lives in the repo <code>mem/</code> folder:</p>
+<ul><li><code>mem/mission-board.json</code> - current Mission Board source of truth</li><li><code>mem/mission-board.backup-latest.json</code> - last rolling backup</li><li><code>mem/mission-board.backup-&lt;label&gt;-YYYY-MM-DD-HHMMSS.json</code> - timestamped restore points</li></ul>
+<p>Board snapshots taken before every write live under <code>mem/board/snapshots/</code>; list, verify and restore them with <code>npm run board:list</code>, <code>npm run board:verify</code>, and <code>node scripts/board-backup.mjs restore &lt;id&gt; --yes</code>. This is what recovers the board if a client ever writes something destructive, so it is worth knowing before you need it.</p>
+<p>When vault sync is enabled, one markdown note per task is written under the configured <code>notesDir</code> (default <code>mem/vault/tasks/</code>). See section 3.2.</p>
+<p>The Organization Board rollout adds company-scoped files under <code>mem/companies/&lt;companyId&gt;/</code>:</p>
+<ul><li><code>company.json</code> - company profile, mission, and metadata</li><li><code>mission-board.json</code> - company-scoped tickets when a non-personal company is selected</li><li><code>goals.json</code> - goal tree and status</li><li><code>org-chart.json</code> - org nodes, reporting lines, runtime adapters, heartbeat settings</li><li><code>budgets.json</code> - budget policies and thresholds</li><li><code>activity.jsonl</code> - append-only governance and activity audit trail</li></ul>
+<p>Migration rule for the first build slice:</p>
+<ul><li>Keep the existing <code>mem/mission-board.json</code> as the default <code>personal</code> company board.</li><li>Add <code>companyId: &quot;personal&quot;</code> during normalization or migration instead of moving/deleting the legacy file on day one.</li><li>Only create <code>mem/companies/&lt;companyId&gt;/...</code> for additional companies or after your branch lands the scoped storage helpers.</li></ul>
+<h3 id="3-2-obsidian-vault-sync-for-task-notes">3.2 Obsidian Vault Sync For Task Notes</h3>
+<p>Every Mission Board write can emit one markdown note per task, so an Obsidian vault's graph view shows the real shape of the work - tasks joined to their parent, their owner, and their project.</p>
+<p><strong>It is off by default.</strong> Writing files into someone's vault is a side effect they did not ask for. Turn it on in <code>agentstown.config.json</code>:</p>
+<pre><code>&quot;vault&quot;: {
+  &quot;enabled&quot;: true,
+  &quot;notesDir&quot;: &quot;&quot;
+}</code></pre>
+<p><code>notesDir</code> defaults to <code>mem/vault/tasks</code> and accepts an absolute path, so it can point straight at a real Obsidian vault outside the repo.</p>
+<p>Each note carries YAML frontmatter - <code>parent</code>, <code>owner</code>, <code>project</code>, <code>stage</code>, <code>tags</code> - with <code>owner</code> and <code>project</code> written as wikilinks (<code>[[owner/grok]]</code>, <code>[[project/agentstown-platform]]</code>) so Obsidian draws a graph edge for each. Those targets are namespaced deliberately: <code>main</code> is a real owner name here and would otherwise be indistinguishable from the orchestrator's <code>main -&gt; sub -&gt; sub</code> vocabulary. Project names match case-insensitively, so <code>EnixeraComp</code> and <code>enixeracomp</code> resolve to one node instead of silently forking into two.</p>
+<p>Properties worth relying on:</p>
+<ul><li><strong>Only changed tasks are rewritten.</strong> A board write does not churn the whole vault.</li><li><strong>Your own writing survives.</strong> Sync replaces only its own managed envelope; body text you author</li></ul>
+<p>outside that block is preserved byte for byte, and a second sync is a no-op.</p>
+<ul><li><strong>A sync failure never fails the board write.</strong> The board is the source of truth; losing a task to</li></ul>
+<p>a note-writing error would be far worse than a stale note. Failures are logged instead.</p>
+<ul><li><strong>Every client benefits.</strong> Sync sits on the server write path, so the MCP server, the OpenClaw</li></ul>
+<p>plugin, and the control deck all inherit it without any change of their own.</p>
+<p>Gates: <code>npm run qa:vault-note-sync-unit</code> and <code>npm run qa:vault-sync-runner</code>.</p>
+<h2 id="s4">4. Install Runtime CLIs</h2>
+<p>General pattern:</p>
+<ol><li>Install the upstream CLI using the vendor's official installer.</li><li>Log in or configure credentials using that CLI.</li><li>Confirm the CLI works in a normal terminal.</li><li>Restart AgentsTown so it can detect the runtime from <code>PATH</code>.</li><li>If detection fails, set the matching <code>&lt;RUNTIME&gt;_COMMAND</code> in <code>.env.local</code>.</li></ol>
+<table><thead><tr><th>Runtime</th><th>Install/login checklist</th><th>Verify</th><th>Override</th></tr></thead><tbody><tr><td>OpenClaw</td><td>Install OpenClaw, then configure home/workspace if custom</td><td><code>openclaw --version</code></td><td><code>OPENCLAW_COMMAND</code></td></tr><tr><td>Claude Code</td><td>Install Claude Code, then run <code>claude login</code></td><td><code>claude -p &quot;PING&quot;</code></td><td><code>CLAUDE_COMMAND</code></td></tr><tr><td>Codex CLI</td><td>Install Codex and complete its auth flow</td><td><code>codex --help</code></td><td><code>CODEX_COMMAND</code></td></tr><tr><td>OpenCode</td><td>Install OpenCode, then run <code>opencode auth login</code> or use Settings provider connect</td><td><code>opencode --help</code></td><td><code>OPENCODE_COMMAND</code></td></tr><tr><td>Ollama</td><td>Install Ollama app/service, then pull models</td><td><code>ollama list</code></td><td><code>OLLAMA_COMMAND</code></td></tr><tr><td>Grok</td><td>Install/login to Grok CLI</td><td><code>grok -p &quot;PING&quot; --output-format plain</code></td><td><code>GROK_COMMAND</code></td></tr><tr><td>Gemini</td><td>Install/login to Gemini CLI</td><td><code>gemini --help</code></td><td><code>GEMINI_COMMAND</code></td></tr><tr><td>Copilot</td><td>Install Copilot CLI and run <code>copilot login</code>, or set a GitHub token env var</td><td><code>copilot -p &quot;PING&quot;</code></td><td>PATH plus <code>GITHUB_TOKEN</code> / <code>GH_TOKEN</code> / <code>COPILOT_GITHUB_TOKEN</code> if needed</td></tr><tr><td>Hermes</td><td>Install Hermes and configure <code>~/.hermes/config.yaml</code></td><td><code>hermes -z &quot;Reply with exactly: HERMES_OK&quot;</code></td><td><code>HERMES_COMMAND</code></td></tr><tr><td>Aider</td><td>Install Aider with a supported Python version</td><td><code>aider --help</code></td><td><code>AIDER_COMMAND</code></td></tr><tr><td>Goose</td><td>Install Goose from the official installer</td><td><code>goose --help</code></td><td><code>GOOSE_COMMAND</code></td></tr><tr><td>Cursor</td><td>Install the real Cursor CLI, <code>cursor-agent</code></td><td><code>cursor-agent --help</code></td><td><code>CURSOR_COMMAND</code></td></tr><tr><td>ACP</td><td>Use a real ACP client or the repo mock shim</td><td><code>scripts/mock-runtime/acp.cmd -z &quot;PING&quot;</code></td><td><code>ACP_COMMAND</code></td></tr><tr><td>NotebookLM</td><td>Configure the NotebookLM MCP route/wrapper</td><td>client-specific</td><td><code>NOTEBOOKLM_COMMAND</code> if using wrapper</td></tr></tbody></table>
+<p>OpenClaw chat and task runs need a gateway:</p>
+<pre><code>npm run openclaw:gateway
+openclaw gateway health</code></pre>
+<p>Claude Code note: AgentsTown intentionally strips inherited <code>ANTHROPIC_API_KEY</code> and <code>ANTHROPIC_BASE_URL</code> when launching Claude Code so <code>claude login</code> OAuth is not accidentally overridden by a custom gateway.</p>
+<h2 id="s5">5. Install Plugins, MCP, Hooks, And Other Components</h2>
+<h3 id="packaged-extension-delivery">Packaged extension delivery</h3>
+<p>The current Windows installer builds and embeds eight versioned packs: three OpenClaw plugins, one AgentsTown MCP connector, and four Agent Skills. First launch automatically verifies and stages them in user data. It must not register the internal Skill source, modify another application's MCP config, or install/enable executable plugin code until the user confirms the Setup preview. <code>/downloads.html</code> exposes the same digest-labelled catalog for offline transfer. Skills are reusable guidance; MCP remains the connector required by external systems that need Mission Board tools.</p>
+<p>The Runtimes and Terminals surfaces also provide an eight-runtime checklist for Claude Code, Codex, OpenClaw, Hermes, Grok, OpenCode, Gemini, and Ollama. Green means ready, red means missing, and amber means checking/installing. Each install uses a server-owned official allowlist and a retained PTY after explicit confirmation; the browser cannot supply a command, URL, or path. Other runtimes remain manual/detection-only as documented below.</p>
+<h3 id="5-1-openclaw-mission-plugin">5.1 OpenClaw Mission Plugin</h3>
+<p>Install this when you want OpenClaw tools to list, create, update, move, delete, or run Mission Board cards.</p>
+<pre><code>cd .\plugins\agenttown-mission
+npm install
+npm run build
+npm run plugin:build
+openclaw plugins install .
+openclaw plugins list --enabled --verbose
+openclaw gateway restart</code></pre>
+<p>Tools exposed:</p>
+<ul><li><code>mission_board_list</code></li><li><code>mission_board_run</code></li><li><code>mission_board_run_hermes</code></li><li><code>mission_board_move_stage</code></li><li><code>mission_board_create_task</code></li><li><code>mission_board_delete_task</code></li><li><code>mission_board_update_task</code></li><li><code>mission_board_upsert_tasks</code></li></ul>
+<p>Keep plugin <code>baseUrl</code> pointed at the app URL, usually <code>http://127.0.0.1:4717</code>.</p>
+<h3 id="5-2-browser-control-plugin">5.2 Browser Control Plugin</h3>
+<p>Install this when you want OpenClaw tools for browser tabs, snapshots, navigation, and clicks.</p>
+<pre><code>cd .\plugins\agenttown-browser-control
+npm install
+npm run build
+npm run plugin:build
+openclaw plugins install .
+openclaw plugins list --enabled --verbose</code></pre>
+<p>Verify the underlying browser control path:</p>
+<pre><code>openclaw browser status --browser-profile openclaw --json</code></pre>
+<p>Tools exposed:</p>
+<ul><li><code>browser_status</code></li><li><code>browser_tabs</code></li><li><code>browser_open_url</code></li><li><code>browser_snapshot</code></li><li><code>browser_navigate_url</code></li><li><code>browser_click_ref</code></li></ul>
+<h3 id="5-3-agentstown-mcp-server">5.3 AgentsTown MCP Server</h3>
+<p>The MCP server is a zero-dependency stdio server at:</p>
+<pre><code>mcps/agentstown-mcp/agentstown-mcp.mjs</code></pre>
+<p>Start AgentsTown first, then smoke-test:</p>
+<pre><code>node mcps/agentstown-mcp/test-mcp.mjs http://127.0.0.1:4717</code></pre>
+<p>Recommended one-command connector install:</p>
+<pre><code>npm run mcp:install:dry
+npm run mcp:install</code></pre>
+<p>This installer registers the <code>agentstown</code> MCP connector in Claude Desktop, Claude Code, Codex, Hermes, and OpenClaw. It preserves other MCP servers and only replaces/removes the <code>agentstown</code> entry. To install only selected clients:</p>
+<pre><code>node scripts/install-mcp-connectors.mjs --targets codex,claude-desktop
+node scripts/install-mcp-connectors.mjs --targets claude
+node scripts/install-mcp-connectors.mjs --targets files</code></pre>
+<p>Remove later:</p>
+<pre><code>npm run mcp:uninstall</code></pre>
+<p>Claude Code:</p>
+<pre><code>claude mcp add agentstown -e AGENTSTOWN_BASE_URL=http://127.0.0.1:4717 -- node C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs</code></pre>
+<p>OpenClaw:</p>
+<pre><code>openclaw mcp add agentstown --command node --arg &quot;C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs&quot; --env AGENTSTOWN_BASE_URL=http://127.0.0.1:4717 --no-probe
+openclaw mcp reload
+openclaw mcp probe agentstown</code></pre>
+<p>Hermes:</p>
+<pre><code>hermes mcp add agentstown --command node --args C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs --env AGENTSTOWN_BASE_URL=http://127.0.0.1:4717
+hermes mcp test agentstown</code></pre>
+<p>Codex <code>~/.codex/config.toml</code>:</p>
+<pre><code>[mcp_servers.agentstown]
+command = &quot;node&quot;
+args = [&quot;C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs&quot;]
+
+[mcp_servers.agentstown.env]
+AGENTSTOWN_BASE_URL = &quot;http://127.0.0.1:4717&quot;</code></pre>
+<p>Claude Desktop <code>claude_desktop_config.json</code>:</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;agentstown&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs&quot;],
+      &quot;env&quot;: {
+        &quot;AGENTSTOWN_BASE_URL&quot;: &quot;http://127.0.0.1:4717&quot;
+      }
+    }
+  }
+}</code></pre>
+<p>Full MCP reference:</p>
+<ul><li><code>docs/connect-mcp.md</code></li><li><code>mcps/agentstown-mcp/README.md</code></li></ul>
+<h3 id="5-4-organization-board-seeds-data-paths-and-migr">5.4 Organization Board Seeds, Data Paths, And Migration</h3>
+<p>Use these commands while building or reviewing the Organization Board rollout:</p>
+<pre><code>node .\scripts\backup-mission-board.mjs --label before-org-board --keep 20
+node .\scripts\seed-agent-organization-board-backlog.mjs</code></pre>
+<p>What they do:</p>
+<ul><li><code>backup-mission-board.mjs</code> creates a timestamped backup plus <code>mem/mission-board.backup-latest.json</code> before risky seed/import work.</li><li><code>seed-agent-organization-board-backlog.mjs</code> adds the Organization Board roadmap cards to the Mission Board backlog with subagent ownership tags such as <code>subagent:docs-agent</code>, <code>subagent:backend-agent</code>, and <code>subagent:frontend-agent</code>.</li></ul>
+<p>Recommended order:</p>
+<ol><li>Back up the board.</li><li>Seed the roadmap backlog.</li><li>Review cards in Mission Board before assigning work.</li><li>Add company-scoped files only after your storage/API slice is ready.</li></ol>
+<p>Planned follow-up seed:</p>
+<ul><li><code>node scripts/seed-agent-organization-demo.mjs</code> is the roadmap demo-company seed described in <code>docs/agent-organization-board-plan.md</code>. Document it as available only after the script lands in your branch.</li></ul>
+<h3 id="5-5-chrome-and-obsidian-extensions">5.5 Chrome And Obsidian Extensions</h3>
+<p>Use these when you want to capture web pages, browser selections, Obsidian notes, or selected note text into the Mission Board.</p>
+<pre><code>npm run qa:extensions</code></pre>
+<p>Install docs:</p>
+<ul><li><code>docs/extensions.md</code></li><li><code>extensions/chrome-agentstown-capture/README.md</code></li><li><code>extensions/chrome-agentstown-facebook-capture/README.md</code></li><li><code>extensions/obsidian-agentstown/README.md</code></li></ul>
+<h3 id="5-6-agent-hooks">5.6 Agent Hooks</h3>
+<p>Install hooks once when you want Claude Code and Codex to participate in Run Lanes and approval-gate workflows.</p>
+<pre><code>npm run hooks:install
+npm run hooks:uninstall</code></pre>
+<h3 id="5-7-bun-launcher">5.7 Bun Launcher</h3>
+<p>The Bun launcher is a separate package under <code>packages/agentstown-bun</code>. It keeps a managed workspace outside your normal checkout and uses the dedicated default <code>http://127.0.0.1:4717/</code>.</p>
+<pre><code>npm run bun:doctor
+bun .\packages\agentstown-bun\bin\agentstown-bun.mjs doctor
+bun .\packages\agentstown-bun\bin\agentstown-bun.mjs start --workspace &quot;C:\path\to\AgentsTown&quot; --no-update --no-install --rebuild</code></pre>
+<p>When published:</p>
+<pre><code>bunx --bun agentstown-bun</code></pre>
+<h3 id="5-8-desktop-build">5.8 Desktop Build</h3>
+<pre><code>npm install
+npm run desktop:pack</code></pre>
+<p>Output:</p>
+<pre><code>desktop-dist/&lt;version+stamp&gt;/AgentsTown-Portable-&lt;version+stamp&gt;-x64.exe</code></pre>
+<p>For an OTA payload, build a ZIP from the same <code>win-unpacked</code> tree that passed packaged smoke testing:</p>
+<pre><code>npm run desktop:ota:artifact</code></pre>
+<p>The Updates screen installs only a newer, signed <code>.zip</code> manifest after explicit <strong>Install and restart</strong> confirmation. It verifies the signed size and SHA-256, extracts with path/protected-data guards, swaps the inactive A/B slot, and keeps the previous slot for rollback until the new renderer reports ready. Dev/web, dirty, same-version, unsigned, private-host, and executable-artifact candidates fail closed. See <code>docs/release-and-updates.md</code> for the publication gates.</p>
+<h2 id="s6">6. Connect Providers</h2>
+<p>Open <code>/manage/</code>, then go to Settings &gt; OpenCode Providers.</p>
+<p>Provider types:</p>
+<ul><li>API-key providers write to <code>~/.local/share/opencode/auth.json</code> with atomic merge, not truncation.</li><li>OAuth providers open a terminal login flow such as <code>opencode auth login</code>.</li><li>Environment/local providers show the required environment variables.</li></ul>
+<p>Secrets are masked in UI/API responses. Raw keys should never be logged or returned.</p>
+<p>Useful test:</p>
+<pre><code>npm run test:provider-connect</code></pre>
+<h2 id="s7">7. Use The Control Deck</h2>
+<p>Open:</p>
+<pre><code>http://127.0.0.1:4717/manage/</code></pre>
+<p>Main screens:</p>
+<ul><li>Mission Board: local task board, stages, owners, Google Tasks sync, run output, worktrees, terminals, handoff.</li><li>Organization: company operating board for org chart, goals, budgets, governance queue, and recent activity as the roadmap lands.</li><li>Team Chat: durable route-keyed conversations across OpenClaw, Claude Code, Codex, OpenCode, Hermes, Grok, Ollama, NotebookLM, and agent personas. Its governed composer exposes only catalog-confirmed runtime, model, and agent IDs; unsupported or unavailable choices block Direct Send rather than falling back. Tools, skills, and knowledge are off on every turn. A picker never executes an effectful tool (Harness approval is required), and a skill remains discovery-only until an explicit execution contract exists. MOE Auto remains text-only routing. Private threads persist locally in IndexedDB: this is local retention, not zero retention or public sharing/export. This composer makes no reconnect/removal lifecycle claim for connectors.</li><li>Agents: create and manage filesystem-backed agents.</li><li>Skills: aggregate <code>SKILL.md</code> folders across Claude, Codex, Hermes, OpenClaw, and workspace sources.</li><li>Templates: build agents and todo cards from reusable prompt templates.</li><li>Workflow: design node workflows, persist resizable/movable groups, navigate</li></ul>
+<p>large graphs with 0.25–3x zoom, Hand/Space/middle-button pan, snap/Alt and Fit, then export a Skill or run plan-mode orchestration.</p>
+<ul><li>Integration Center: inspect redacted MCP/plugin/connector inventory, including disabled/degraded records; search/filter, open details, and refresh an allowlisted status without sending browser-supplied commands. Only the gateway performs its existing health check; mutation and OAuth lifecycle actions remain disabled until the safe plan/backup/rollback contract lands.</li><li>Dashboard: run lanes, active jobs, token summary, logs, approval gates.</li><li>Operations: guarded CLI command deck for OpenClaw and Hermes operations.</li><li>Codebox: local JS/Python/PowerShell snippets and HTML preview.</li><li>Memory Palace: graph/card/vault views plus versioned memory branch/snapshot/diff/search.</li><li>Runtimes: readiness matrix and Ollama model controls.</li><li>Terminals: server-side PTY cockpit with persistent sessions and split panes.</li><li>Automations: disabled-by-default lifecycle scripts plus cron command, orchestrator-tick, and workflow-rerun actions.</li><li>Settings: provider connect, gateway config, backups, managed OpenClaw versions.</li></ul>
+<h3 id="7-1-organization-board-build-status">7.1 Organization Board Build Status</h3>
+<p>The Organization Board is an extension of Mission Board, not a separate product. The rollout order is:</p>
+<ol><li>Seed and document the backlog.</li><li>Add company-scoped JSON storage and REST/MCP read APIs.</li><li>Add the <code>/manage/</code> Organization view.</li><li>Make tickets goal-aware and budget-aware.</li><li>Add governance approvals, heartbeats, and multi-company isolation.</li></ol>
+<p>If your branch only shows Mission Board today, use this section as the operator manual for the feature as it lands.</p>
+<h3 id="7-2-organization-home">7.2 Organization Home</h3>
+<p>The Organization home screen is the top-level summary for one company. It should answer five questions quickly:</p>
+<ul><li>Which company am I operating right now?</li><li>What mission and quarterly goals matter most?</li><li>Which agents are available, paused, or over budget?</li><li>Which tickets need human attention?</li><li>What changed recently?</li></ul>
+<p>Expected widgets:</p>
+<ul><li>Company switcher</li><li>Mission summary</li><li>Quarterly goal status</li><li>Budget warning cards</li><li>Open tickets by stage</li><li>Governance queue</li><li>Recent activity feed</li></ul>
+<p>Use this page first each day before drilling into a single agent or ticket.</p>
+<h3 id="7-3-company-switcher-and-multi-company-isolation">7.3 Company Switcher And Multi-Company Isolation</h3>
+<p>The company switcher selects the active namespace for:</p>
+<ul><li>goals</li><li>org chart</li><li>budgets</li><li>tickets</li><li>activity</li><li>future company-scoped memory and extension captures</li></ul>
+<p>Isolation rules:</p>
+<ul><li><code>personal</code> is the migration-safe default company.</li><li>New company records should live under <code>mem/companies/&lt;companyId&gt;/</code>.</li><li>A company should never read or mutate another company's <code>mission-board.json</code>, <code>goals.json</code>, <code>org-chart.json</code>, <code>budgets.json</code>, or <code>activity.jsonl</code>.</li><li>Export/import should scrub secrets and absolute local paths before sharing data between machines.</li></ul>
+<h3 id="7-4-org-chart-screen">7.4 Org Chart Screen</h3>
+<p>The Org Chart screen treats agents like employees with explicit runtime and governance context. Each node should show:</p>
+<ul><li>title and role</li><li>reporting line</li><li>runtime adapter such as Claude Code, Codex, OpenClaw, or Hermes</li><li>permissions</li><li>latest heartbeat</li><li>monthly budget</li><li>open-ticket count</li><li>status: <code>active</code>, <code>paused</code>, or <code>terminated</code></li></ul>
+<p>Daily workflow:</p>
+<ol><li>Hire or register an agent.</li><li>Place it under a manager with <code>reportsToAgentId</code>.</li><li>Attach the runtime you trust for that role.</li><li>Set permissions and a monthly budget.</li><li>Review heartbeat health before assigning critical tickets.</li></ol>
+<p>Use pause/terminate actions for safety-sensitive roles instead of silently removing an agent from the board.</p>
+<h3 id="7-5-goals-screen">7.5 Goals Screen</h3>
+<p>The Goals screen connects company mission to daily work. A useful goal tree looks like:</p>
+<p><code>company mission -&gt; quarterly goal -&gt; project -&gt; ticket</code></p>
+<p>Each goal should include:</p>
+<ul><li>title</li><li>short summary</li><li>optional metric and target</li><li>parent goal if it rolls up to a larger initiative</li><li>status: <code>planned</code>, <code>active</code>, <code>at-risk</code>, or <code>done</code></li></ul>
+<p>Use the Goals screen to find:</p>
+<ul><li>tickets with no goal link</li><li>goals that have no active ticket coverage</li><li>at-risk work that needs escalation or scope changes</li></ul>
+<h3 id="7-6-budget-and-cost-control-screen">7.6 Budget And Cost Control Screen</h3>
+<p>Budget policies are where Organization Board becomes an operating system instead of a plain task board. The MVP rollout tracks cost by:</p>
+<ul><li>company</li><li>project</li><li>goal</li><li>agent</li></ul>
+<p>Recommended warning thresholds:</p>
+<ul><li>70%: warn and review burn rate</li><li>90%: require a human check before adding more optional work</li><li>100%: hard stop new runs when <code>hardStop</code> is enabled</li></ul>
+<p>Emergency work should go through a governance override so the reason is captured in the audit log instead of being handled off-record.</p>
+<h3 id="7-7-ticket-system-and-goal-aware-assignment">7.7 Ticket System And Goal-Aware Assignment</h3>
+<p>Organization tickets extend Mission Board cards with company, goal, assignee, blocker, approval, and lock metadata.</p>
+<p>Useful ticket fields:</p>
+<ul><li><code>companyId</code></li><li><code>goalId</code></li><li><code>assignedAgentId</code></li><li><code>blockerTaskIds</code></li><li><code>approvalState</code></li><li><code>executionLock</code></li></ul>
+<p>Expected assignment flow:</p>
+<ol><li>Create or select a ticket in Mission Board.</li><li>Link it to the active company and goal.</li><li>Assign the ticket to an org node or runtime route.</li><li>Check blockers and approval state.</li><li>Start the run from Mission Board, Team Chat, or MCP.</li><li>Release the lock when the run completes, fails, or is canceled.</li></ol>
+<p>Goal-aware prompts should include mission ancestry so the runtime knows why the task matters, not just what text to edit.</p>
+<h3 id="7-8-governance-queue-and-audit-trail">7.8 Governance Queue And Audit Trail</h3>
+<p>Use the Governance screen for actions that should never be silent:</p>
+<ul><li>hiring a new agent</li><li>changing budget policy</li><li>approving destructive file or shell work</li><li>crossing a hard-stop budget</li><li>pausing, resuming, or terminating an agent</li></ul>
+<p>Every approval or denial should write an immutable activity event with:</p>
+<ul><li>actor</li><li>action</li><li>target</li><li>reason</li><li>timestamp</li></ul>
+<p>Run Lanes is the natural place to reuse existing approval UX while the dedicated Organization governance queue is landing.</p>
+<h3 id="7-9-runtime-connections-for-organization-work">7.9 Runtime Connections For Organization Work</h3>
+<p>Use Organization Board with runtimes in three layers:</p>
+<ul><li>Mission Board and Team Chat for human-driven assignment and review</li><li>MCP for external clients such as Claude Code, Codex, Hermes, and OpenClaw</li><li>runtime CLIs for direct intervention when a run needs manual recovery</li></ul>
+<p>Recommended patterns:</p>
+<ul><li>Claude Code or Codex: inspect companies, goals, budgets, and tickets through MCP, then draft changes in a worktree.</li><li>OpenClaw: use it for dashboard visibility, plugins, and governance-friendly run orchestration.</li><li>Hermes or Ollama: reserve for specialized roles or lower-cost assistants in the org chart.</li></ul>
+<p>Until organization-specific MCP tools land everywhere, use current Mission Board MCP tools plus project/tag conventions such as <code>project: Agent Organization Board</code> and <code>subagent:*</code> tags to coordinate rollout work.</p>
+<h2 id="s8">8. Security And Local-First Notes</h2>
+<ul><li>The app binds to <code>127.0.0.1</code> by default.</li><li>Local config and generated state stay out of tracked source when placed in gitignored files.</li><li>Provider credentials are merged atomically and returned only as masked hints.</li><li>Operations and automations flag dangerous commands.</li><li>Git worktree removal is guarded against dirty/main worktrees.</li><li>OpenClaw, provider, and runtime integrations degrade when unavailable rather than blocking the UI.</li></ul>
+<h2 id="s9">9. Troubleshooting</h2>
+<table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody><tr><td>Runtime does not appear</td><td>Confirm it works on <code>PATH</code>, or set <code>&lt;RUNTIME&gt;_COMMAND</code> in <code>.env.local</code>, then restart <code>npm run dev</code></td></tr><tr><td>OpenClaw chat fails</td><td>Start gateway with <code>npm run openclaw:gateway</code>, then check <code>openclaw gateway health</code></td></tr><tr><td>Claude Code returns auth errors</td><td>Run <code>claude login</code>; remove custom <code>ANTHROPIC_API_KEY</code> / <code>ANTHROPIC_BASE_URL</code> for this route</td></tr><tr><td>OpenCode cannot call provider</td><td>Connect provider in Settings or run <code>opencode auth login</code></td></tr><tr><td>Browser plugin navigation fails</td><td>Verify Playwright support in the OpenClaw browser-control build</td></tr><tr><td>Mission plugin cannot reach board</td><td>Make sure <code>baseUrl</code> matches the running AgentsTown URL</td></tr><tr><td>Organization screen shows no company data</td><td>Confirm your branch seeded <code>personal</code> or another company namespace, and verify the expected <code>mem/companies/&lt;companyId&gt;/</code> files exist</td></tr><tr><td>Organization MCP examples do not work</td><td>Check whether your branch includes the organization MCP tools yet; if not, use Mission Board MCP tools and backlog tags until that slice lands</td></tr><tr><td>New runs stop unexpectedly at budget review</td><td>Inspect the active budget policy and governance queue; a <code>hardStop</code> budget should block work until approved or raised</td></tr><tr><td>Tickets appear unassigned after migration</td><td>Verify legacy tasks were normalized to <code>companyId: &quot;personal&quot;</code> and that <code>assignedAgentId</code> matches an org node, not only a free-text owner</td></tr><tr><td>Config changes do not apply</td><td>Restart <code>npm run dev</code></td></tr></tbody></table>
+<h2 id="s10">10. QA And Verification</h2>
+<pre><code>npm run test:distribution-packs
+npm test
+npm run typecheck
+npm run build
+npm run desktop:installer
+npm run qa:desktop-packaged
+npm run test:desktop-installer
+npm run qa:e2e
+npm run qa:mcp
+npm run test:agent-sync
+npm run test:skill-sync
+npm run test:run-lanes
+npm run test:workflow-plan
+npm run test:provider-connect</code></pre>
+<p>Useful focused checks:</p>
+<pre><code>node .\scripts\qa-manage-board.cjs http://127.0.0.1:4717
+npm run qa:visual
+npm run qa:tpl-regression</code></pre>
+<p>Some proof scripts depend on local private state, such as real OpenClaw auth/session files. Those scripts may skip when the local machine does not have the required assets.</p>
+<h2 id="s11">11. Feature Workflows</h2>
+<p>Twelve verified hero flows. Each one pairs an infographic with numbered how-to steps.</p>
+<h3 id="11-1-orchestration-from-mission-board-to-dashboa">11.1 Orchestration — From Mission Board To Dashboard</h3>
+<p>A Mission Board task flows through the orchestrator into sub-jobs that run on real CLI runtimes, and results bubble back up to the Dashboard.</p>
+<pre><code>┌───────────────┐    ┌────────────────┐    ┌─────────────────┐    ┌───────────────────┐    ┌────────────────┐    ┌───────────┐
+│ Mission Board │ ─▶ │ orchestrator/  │ ─▶ │ tick decomposes │ ─▶ │ each sub-job runs │ ─▶ │ results bubble │ ─▶ │ Dashboard │
+│ task          │    │ spawn root job │    │ sub-jobs        │    │ a CLI runtime     │    │ up to parent   │    │ reflects  │
+└───────────────┘    └────────────────┘    └─────────────────┘    └───────────────────┘    └────────────────┘    └───────────┘</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Create or select a task in Mission Board.</li><li>Call <code>orchestrator/spawn</code> to create a root job from that task.</li><li>The orchestrator tick decomposes the root job into sub-jobs.</li><li>Each sub-job runs through its assigned CLI runtime.</li><li>Results bubble back up to the parent job.</li><li>Open Dashboard to watch status/results live.</li></ol>
+<h3 id="11-2-memory-engine-git-for-memory">11.2 Memory Engine (Git-for-memory)</h3>
+<p>A git-like memory system — content-hashed commits, branches, auto-merge when disjoint, and always-reversible history.</p>
+<pre><code>add records
+     │
+     ▼
+commit (content-hashed)
+     │
+     ▼
+branch
+     │
+     ▼
+checkout (isolated)
+     │
+     ▼
+merge ── auto if disjoint, else conflict
+     │
+     ├──▶ rollback
+     ├──▶ diff
+     └──▶ BM25 search
+
+(all of this lives in Memory Palace -&gt; Versions view)</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Add a memory record.</li><li>Commit it (content-hashed automatically).</li><li>Create a branch to try a separate line of work.</li><li>Checkout that branch to work in isolation.</li><li>Merge back — auto if the content is disjoint, otherwise resolve the conflict yourself.</li><li>Use rollback to revert, diff to compare versions, or BM25 search to find records.</li><li>All of this lives under Memory Palace -&gt; the <strong>Versions</strong> tab.</li></ol>
+<h3 id="11-3-workflow-canvas">11.3 Workflow Canvas</h3>
+<p>Build a node graph on the canvas, then either export it as a skill or run it for real through the orchestrator.</p>
+<pre><code>┌──────────────────┐    ┌────────────────┐
+│ build node graph │ ─▶ │ validate graph │
+└──────────────────┘    └────────────────┘
+                              │
+                ┌─────────────┴──────────────┐
+                ▼                             ▼
+      Export as Skill                 Run as Plan
+      (SKILL.md)                (orchestrator job tree
+                                  w/ approval gates)</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Drag nodes onto the canvas and connect them into a graph.</li><li>Click validate to check the graph before using it.</li><li><strong>Export as Skill</strong> to produce a <code>SKILL.md</code> file usable from the Skills screen.</li><li>Or <strong>Run as Plan</strong> so the orchestrator builds a job tree from the graph, including approval gates at the nodes you marked.</li></ol>
+<p>To rerun a saved workflow on a schedule, open <strong>Automations</strong>, create a cron action of type <code>workflow-rerun</code>, select the workflow/runtime, and use dry-run before enabling it. Dry-run validates the workflow and prints the reproduce/spawn payload without creating a task. A live run creates a collision-safe Mission Board session; spawn failures retain the error, run log, reproduce instructions, and dry-run payload. Natural-language agent scheduling commands and webhooks remain backlog work.</p>
+<h3 id="11-4-run-lanes-approval-gate">11.4 Run Lanes + Approval Gate</h3>
+<p>When an orchestrator job reaches a point that needs sign-off, it stops and waits for a human — with a timeout so it never hangs forever.</p>
+<pre><code>orchestrator job
+     │
+     ▼
+hits a planGate ─▶ BLOCKED, gate registered
+                          │
+                          ▼
+              UI shows pending approval
+                    │           │
+                  allow        deny
+                    │           │
+                    ▼           ▼
+               continues      fails
+
+        (no reply before timeout ─▶ auto-resolved)</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>An orchestrator job reaches a <code>planGate</code> node.</li><li>The job stops (blocked) and the gate is registered.</li><li>Dashboard/Run Lanes shows the pending approval.</li><li>A human clicks allow or deny.</li><li>Allow continues the job; deny fails it.</li><li>If nobody responds before the timeout, it auto-resolves.</li></ol>
+<h3 id="11-5-skills-multi-vendor">11.5 Skills Multi-Vendor</h3>
+<p>Aggregate skills from every vendor (Claude, Codex, Hermes, OpenClaw, workspace) into one list, then push them back out to every vendor directory.</p>
+<pre><code>┌──────────────┐    ┌────────────────┐    ┌────────────────────┐
+│ source added │ ─▶ │ effective list │ ─▶ │ sync-to-all        │
+│              │    │                │    │ (every vendor dir) │
+└──────────────┘    └────────────────┘    └────────────────────┘
+                                                     │
+                            ┌────────────────────────┴────────────────────────┐
+                            ▼                                                 ▼
+          load into Team Chat composer                             add to Skill-Chain
+                                                                               │
+                                                                               ▼
+                                                            chain ─▶ Workflow spec ─▶ run</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Add a skill source (import from a local path or GitHub).</li><li>Review the effective list — the skills actually usable once every vendor is merged.</li><li>Click sync-to-all to push the skill into every vendor's directory.</li><li>Load its bounded content into the Team Chat composer for review and an explicit Send, or add it to a <strong>Skill-Chain</strong> (a→b→c). This is separate from the governed per-turn picker, whose skill IDs remain discovery-only until an execution contract exists.</li><li>A chain compiles into a Workflow spec that can be run.</li></ol>
+<h3 id="11-6-terminals-cockpit">11.6 Terminals Cockpit</h3>
+<p>Real terminals run server-side (ConPTY), not a browser-only mock — sessions are held on the server.</p>
+<pre><code>┌──────────┐    ┌────────────────┐    ┌────────────────┐    ┌──────────────┐    ┌────────────────────┐
+│ + New    │ ─▶ │ server spawns  │ ─▶ │ output streams │ ─▶ │ refresh page │ ─▶ │ client re-fetches  │
+│ terminal │    │ ConPTY session │    │ to pane        │    │              │    │ sessions           │
+│          │    │                │    │                │    │              │    │ (server-persisted) │
+└──────────┘    └────────────────┘    └────────────────┘    └──────────────┘    └────────────────────┘</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Click <code>+ New terminal</code>.</li><li>The server spawns a real ConPTY session server-side (not in the browser).</li><li>Output streams into the pane on screen.</li><li>Refresh the page — the client re-fetches the session list that the <strong>server persisted</strong>.</li></ol>
+<p>&gt; Server-persisted means sessions are not tied to a single browser tab. This manual does not claim every refresh scenario has been exhaustively tested — treat this description as the accurate baseline.</p>
+<h3 id="11-7-provider-connect">11.7 Provider Connect</h3>
+<p>Connect an LLM provider so opencode can use it immediately, by writing <code>auth.json</code> safely (full detail in section 6).</p>
+<pre><code>┌─────────────────┐    ┌───────────────┐
+│ load catalog    │ ─▶ │ pick provider │
+│ (150 providers) │    │               │
+└─────────────────┘    └───────────────┘
+                              │
+             ┌────────────────┴─────────────────┐
+             ▼                                    ▼
+      API-key field                &quot;Login in Terminal&quot; (OAuth)
+             │                                    │
+             └────────────────┬───────────────────┘
+                               ▼
+┌──────────────────────┐    ┌─────────────────┐
+│ writes OpenCode      │ ─▶ │ Connected badge │
+│ auth.json            │    │                 │
+│ (atomic, serialized) │    │                 │
+└──────────────────────┘    └─────────────────┘</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Open <strong>Settings</strong> and load the catalog (150 providers).</li><li>Pick the provider you want.</li><li>Fill in the <strong>API-key</strong> field and save, or click <strong>&quot;Login in Terminal&quot;</strong> for OAuth providers.</li><li>The app writes to OpenCode's <code>auth.json</code> atomically and serialized (no write races, no overwriting existing credentials).</li><li>A <strong>Connected</strong> badge appears on success.</li></ol>
+<h3 id="11-8-worktree-diff-at-gate-superset">11.8 Worktree + Diff-At-Gate (Superset)</h3>
+<p>Every task can get its own isolated git worktree/branch, and the diff from that worktree surfaces right at the approval gate.</p>
+<pre><code>┌──────┐    ┌───────────────┐    ┌───────────────────────┐    ┌──────────────────┐    ┌───────────────┐    ┌─────────────────┐
+│ task │ ─▶ │ worktree POST │ ─▶ │ isolated git worktree │ ─▶ │ git-status /     │ ─▶ │ reviewable at │ ─▶ │ worktree DELETE │
+│      │    │               │    │ + branch              │    │ git-diff surface │    │ approval gate │    │ cleans up       │
+│      │    │               │    │ agentstown/task-&lt;id&gt;  │    │ the diff         │    │               │    │                 │
+└──────┘    └───────────────┘    └───────────────────────┘    └──────────────────┘    └───────────────┘    └─────────────────┘</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>From a task, trigger worktree creation (<code>worktree POST</code>).</li><li>The app creates an isolated git worktree plus a branch named <code>agentstown/task-&lt;id&gt;</code>.</li><li><code>git-status</code> / <code>git-diff</code> surface the diff for that worktree.</li><li>That diff is reviewable directly at the approval gate.</li><li>When done, call <code>worktree DELETE</code> to clean it up.</li></ol>
+<h3 id="11-9-automations">11.9 Automations</h3>
+<p>A script tied to a lifecycle event or a cron schedule — saved <strong>disabled by default</strong>, it only runs once you turn it on. Cron actions support <code>command</code>, <code>orchestrator-tick</code>, and <code>workflow-rerun</code>.</p>
+<pre><code>lifecycle script                    cron expression
+(event e.g. worktree.create)   OR   (schedule)
+        │                                │
+        └────────────────┬───────────────┘
+                          ▼
+                     validated
+                          │
+                          ▼
+             stored (default-off)
+                          │
+        ┌─────────────────┼──────────────────┐
+        ▼                 ▼                  ▼
+   fires on event   fires on cron       fires on manual
+                      schedule               run</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Create an automation as a lifecycle script (tied to an event such as <code>worktree.create</code>) or as a cron expression.</li><li>For <code>workflow-rerun</code>, provide a workflow ID and runtime; select dry-run for the first check.</li><li>The app validates it before saving and stores it <strong>default-off</strong>.</li><li>Dry-run loads the workflow and prints its reproduce/spawn payload without creating a task.</li><li>A live run creates a unique Mission Board task and sends the workflow to the orchestrator.</li><li>A spawn failure leaves a failed/blocked audit record with its error, run log, reproduce steps, and dry-run payload.</li></ol>
+<h3 id="11-10-team-chat-cowork">11.10 Team Chat Cowork</h3>
+<p>The <code>/</code> menu is a separate explicit action surface alongside image attachments and media-generation requests. A skill choice loads bounded skill content into the composer for review; it does not silently execute a tool. A workflow choice requires confirmation before starting its real plan-run. The governed per-turn picker remains discovery-only for skill IDs until an execution contract exists.</p>
+<pre><code>type &quot;/&quot; ─▶ menu of skills + workflows
+                    │
+   ┌────────────────┼──────────────────────┐
+   ▼                ▼                      ▼
+workflow        attach image         request media
+confirmed       to the chat          generation
+plan-run                             (chat-generate)
+   │                │                      │
+   └────────────────┴──────────┬───────────┘
+                                ▼
+                          result bubble</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Type <code>/</code> in the chat box.</li><li>Pick a skill to load its bounded content into the composer, then review/edit it and press Send explicitly.</li><li>Pick a workflow and confirm to start its plan-run; this is distinct from selecting a discovery-only skill ID in the governed picker.</li><li>Attach an image or request media generation (chat-generate) on a supported surface; the result comes back as a chat bubble.</li></ol>
+<p>Ollama and LM Studio model IDs are shown exactly and are never substituted silently. A corrupt legacy chat source is quarantined byte-for-byte before a fresh writable durable thread is created. Stop uses the accepted Harness turn and observed run revision; if cancellation cannot be confirmed, Team Chat says so and directs the operator to Run Inspector instead of claiming “Stopped”.</p>
+<p>Rich content is inert by default: message and inline HTML stays escaped, remote previews use an empty iframe sandbox with no referrer, and script URLs, active SVG data URLs, and unowned blob URLs are not inserted into media elements.</p>
+<h4 id="governed-local-delivery-and-recovery">Governed local delivery and recovery</h4>
+<p>The hosted-turn path reserves a specific private Harness run before it enters the durable per-session queue. After the host acknowledges an enqueue request, the same request can replay its receipt after a reconnect; it is not sent to a runtime a second time. A running lease whose final state is ambiguous is not redispatched. Revision checks reject stale queue/session state instead of guessing which turn should run next.</p>
+<p>The hosted UI receives newline-delimited JSON in the order <code>accepted</code> -&gt; <code>snapshot</code> -&gt; <code>terminal</code>. Those frames are projections of the durable Harness run, so reconnect observes or replays the same reservation rather than dispatching a second run. This is durable progress delivery; it is not a promise that every selected provider natively streams individual tokens.</p>
+<p>Branching creates a distinct private Harness session, so a branch does not continue by silently sharing the parent session. Compare runs accept only the explicitly reserved candidates supplied to the request; concurrency, output, and timeout limits are bounded. Neither flow chooses a different model or a mock runtime as fallback.</p>
+<p>The Team Chat record retains opaque Harness session and run identities, ordered events, and a usage summary only when it is correlated with that run. A <code>turn_output</code> citation is accepted without an attachment only after the host verifies the exact succeeded session/run, deterministic assistant-message identity, and <code>message_done</code> digest. Artifact citations still require retained host evidence; knowledge citations are not admitted by this route. This identifies what was recorded and does not imply that every runtime produces usage or citations.</p>
+<h4 id="local-ollama-and-voice-states">Local Ollama and voice states</h4>
+<p>Ollama pull, load, unload, and delete lifecycle feedback is Thai-first. Pull progress shows measured bytes and a percentage only when the total size is known. A cancel click is shown as pending until the host confirms it; it is not presented as completed merely because a request was made. Disk space can be unknown, sufficient, a warning, or an insufficient-space block. Missing Ollama service and missing model are distinct blocking states with recovery guidance. Success requires an explicit host completion receipt.</p>
+<p>Optional speech-to-text and text-to-speech use configured local microphones, local decoder/voice adapters, and locally persisted output receipts. A missing device/adapter, timeout, or cancellation remains an explicit unavailable or cancelled result. The path does not upload audio/text for a cloud fallback and does not substitute a mock provider.</p>
+<h4 id="privacy-boundary-and-limitations">Privacy boundary and limitations</h4>
+<p>Interactive Team Chat is private by default. Any public projection is rebuilt from an allowlist and excludes thread/message content, prompts, model details, paths, host configuration, and credentials. The sentinel checks intentionally fail closed if those values enter a public projection, private export, or connector diagnostic packet.</p>
+<p>These are local source-and-QA contracts, not proof of a signed desktop build, published release, OTA delivery, or customer-ready service. Inspect the visible state and Run Inspector before taking a recovery action; do not retry an ambiguous turn as though it had failed safely.</p>
+<h3 id="11-11-runtime-picture-which-clis-actually-connec">11.11 Runtime Picture (Which CLIs Actually Connect)</h3>
+<p>The honest, current status of each runtime — use this table to decide what to connect first.</p>
+<table><thead><tr><th>Status</th><th>Runtime</th></tr></thead><tbody><tr><td>Live</td><td><code>openclaw</code>, <code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>ollama</code>, <code>grok</code>, <code>hermes</code>, <code>notebooklm</code></td></tr><tr><td>Needs login</td><td><code>copilot</code></td></tr><tr><td>Mock</td><td><code>acp</code></td></tr><tr><td>Not wired for chat</td><td><code>gemini</code> (detection-level only)</td></tr><tr><td>Broken on some machines</td><td><code>aider</code> (Python 3.13 dropped <code>audioop</code>)</td></tr><tr><td>User-install</td><td><code>goose</code>, <code>cursor</code></td></tr></tbody></table>
+<h3 id="11-12-mcp-server">11.12 MCP Server</h3>
+<p>An external MCP client connects to AgentsTown MCP and calls tools that mutate the same state the UI reads — not a separate shadow state.</p>
+<pre><code>┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────────┐
+│ external MCP │ ─▶ │ tools/list = │ ─▶ │ calls        │ ─▶ │ mutates the same │
+│ client       │    │ 24 tools     │    │ agentstown_* │    │ JSON stores the  │
+│              │    │              │    │              │    │ UI reads         │
+└──────────────┘    └──────────────┘    └──────────────┘    └──────────────────┘</code></pre>
+<p><strong>How to:</strong></p>
+<ol><li>Connect an external MCP client (Claude Desktop/Code, Codex, etc.) to the agentstown MCP server.</li><li>Call <code>tools/list</code> — you will see <strong>24 tools</strong>.</li><li>Call the <code>agentstown_*</code> tool you need.</li><li>Those tools mutate the same JSON store the UI reads (for example <code>mission-board.json</code>) — changes show up in the UI immediately.</li></ol>
+<h3 id="11-13-media-mmm-marketing-mix-modeling">11.13 Media MMM (Marketing Mix Modeling)</h3>
+<p>Answers one question: <strong>how much revenue each ad channel actually moved, and where the next baht should go</strong>. Open <code>/mmm.html</code> (linked in the Control Deck under Market).</p>
+<p>Five tabs in usage order: <strong>Data</strong> (paste spend CSV + revenue auto-pulled from ERP) → <strong>Readiness</strong> (pre-fit gate — fail means no fit, no exceptions) → <strong>Model</strong> (ROAS + 90% intervals + saturation knees) → <strong>Recommend</strong> (3 budget scenarios + sliders that re-predict instantly) → <strong>Advisor</strong> (plain-language summary from fitted numbers only, never computes its own).</p>
+<p>CSV format: <code>date,channel,stage,spend</code> (e.g. <code>2026-01-06,facebook,awareness,28700.00</code>). Buddhist years accepted. Stage may be empty. Never use rates (CTR/CPC/ROAS) — only raw additive figures.</p>
+<p>The <strong>load 2-year mock</strong> button is for testing/demo (yellow badge always marks it non-real; touches neither ERP nor server data).</p>
+<p>Honesty rules of this page: halo (TikTok lifting Search) is off by default and opens only on holdout proof; with insufficient data the Advisor says untrustworthy instead of inventing numbers.</p>
+<pre><code>npm run qa:mmm        # engine: 47 checks incl. halo recovery + holdout gate
+npm run qa:mmm-ui     # page + endpoints
+npm run qa:mmm-e2e    # 2-year mock end-to-end
+npm run mmm:mock      # regenerate mock fixture (seeded)</code></pre>
+<h2 id="s12">12. Screen Reference (19 Screens)</h2>
+<p>The Control Deck has 19 screens total, grouped Workspace / Capability / System. This is the compact reference; full per-screen detail is in section 7.</p>
+<table><thead><tr><th>Screen</th><th>Purpose (one line)</th><th>Nav group</th></tr></thead><tbody><tr><td><strong>Mission Board</strong></td><td>Kanban / timeline / links / graph task board, Google Tasks + Obsidian note sync</td><td>Workspace</td></tr></tbody></table>
+<p><strong>Mission Board views.</strong> Four tabs share one set of filters (agent, project, date range, search):</p>
+<ul><li><code>▦ Board</code> - kanban columns, drag between stages</li><li><code>▤ Timeline</code> - tasks over time</li><li><code>⛓ Links</code> - task / subtask / file relationships</li><li><code>◉ Graph</code> - every task as a bubble: size by subtask count, colour by stage (the same colours the</li></ul>
+<p>kanban uses), edges for parent to subtask, click to open the card. Scroll to zoom, drag to pan, and the ⤢ button fits the whole board in view. The <strong>grouping</strong> control draws labelled circles <strong>by agent</strong> or <strong>by project</strong> so you can see which work sits with whom; tasks with no owner or no project get their own labelled circle rather than being hidden, and a long tail of small groups is pooled into one &quot;Other&quot; circle with its count shown. The layout is deterministic, so the same board draws the same picture every time you open it.</p>
+<p>While a filter is active each column header reads <code>matched (total)</code> - for example <code>47 (255)</code> - so a small number never reads as though the work disappeared. With no filter active only the total is shown. | <strong>Organization</strong> | Multi-company org chart, goals, budgets, governance | Workspace | | <strong>Team Chat</strong> | Multi-runtime chat with slash menu + image/media attach | Workspace | | <strong>Agents</strong> | Agent roster — view/create/manage | Workspace | | <strong>Skills</strong> | Cross-vendor skill aggregation + sync-to-all + skill-chain | Capability | | <strong>Templates</strong> | Build agents from reusable templates | Capability | | <strong>Workflow</strong> | Drag-and-drop node canvas -&gt; export skill or run as plan | Capability | | <strong>Integration Center</strong> | Read-only MCP/plugin/connector inventory + typed status refresh | Capability | | <strong>Dashboard</strong> | Orchestrator KPIs + job feed | System | | <strong>Operations</strong> | Preset one-shot CLI commands | System | | <strong>Codebox</strong> | Multi-runtime code sandbox with preview | System | | <strong>Updates</strong> | Consent-gated signed A/B desktop OTA plus a separate news/changelog feed | System | | <strong>Memory Palace</strong> | Git-for-memory with graph/cards/vault views | System | | <strong>Rooms</strong> | Resource-partition dashboard for the workspace | System | | <strong>Runtimes</strong> | CLI readiness matrix + Ollama model controls | System | | <strong>Terminals</strong> | Real ConPTY cockpit, server-persisted sessions | System | | <strong>Automations</strong> | Lifecycle scripts + cron command/tick/workflow-rerun, disabled by default | System | | <strong>Manual</strong> | This doc viewer, in-app | System | | <strong>Settings</strong> | Provider connect / OAuth / config | System |</p>
+<h2 id="related-docs">Related Docs</h2>
+<h3 id="cloud-workspace-v3-implementation-preview">Cloud Workspace v3 (implementation preview)</h3>
+<p>Open <strong>Cloud Workspace</strong> in the Control Deck, or <code>/cloud</code> on port 4718. Enter your Enixera backend origin (HTTPS, or localhost for development), then sign up or sign in. Create/select an organization and project, save versioned records, create a checkpoint, and confirm a restore when required. Tokens and passwords are not persisted in browser storage; reloading requires sign-in.</p>
+<p>The backend needs MongoDB transactions, current organization memberships and an explicit trial/entitlement policy. Checkout remains disabled until approved existing Stripe Price IDs are configured; no price is invented by this page. See <code>docs/cloud-workspace-operator-guide.md</code> for installation and test evidence.</p>
+<p>The approved direction for the hosted product is documented in <code>docs/agentstown-cloud-core-design-v3.md</code>. It reuses hardened Enixera identity and commerce foundations plus AgentsTown state/MCP contracts. The MVP covers tenant-safe projects, tasks, files, versioned Skills, checkpoints, handoffs, restore and scoped remote MCP.</p>
+<p>It does <strong>not</strong> include hosted model inference, browser automation, terminals or arbitrary code execution. Local Bot, Voice and Movie Unit remain separate and are not replaced. Do not treat this roadmap, a successful build, a connected MCP client or a Stripe checkout URL as production acceptance. See <code>docs/agentstown-international-sales-plan-v3.md</code> and the GSD plan under <code>docs/gsd/2026-10-05-agentstown-cloud-core-v3/</code>.</p>
+<p>See <code>docs/cloud-launch-real-e2e-use-flow.md</code> for the real customer journey, latest UI-controlled smoke evidence, and the launch checklist. It separates PASS, BLOCKED and NOT RUN and does not substitute fixtures for Google, Stripe or production acceptance.</p>
+<p>The owner explicitly authorized this implementation and the feature branch. Existing source/manual notices remain intact. Hosted-service terms and any redistributable package license must be explicit before a public paid release; they are not a reason to stop the authorized implementation.</p>
+<ul><li><strong>Manual:</strong> คู่มือฉบับเต็ม — setup, เชื่อม runtime ทุกตัว, วิธีใช้ทุกหน้าจอ.</li><li><code>README.md</code></li><li><code>docs/manual-th.md</code></li><li><code>docs/install-guide.md</code></li><li><code>docs/connect-mcp.md</code></li><li><code>docs/agent-organization-board-plan.md</code></li><li><code>docs/mission-board-setup.md</code></li><li><code>mcps/agentstown-mcp/README.md</code></li><li><code>plugins/agentstown-mission/README.md</code></li><li><code>plugins/agenttown-browser-control/README.md</code></li><li><code>packages/agentstown-bun/README.md</code></li></ul>
+<h2 id="s13">13. Movie Studio — Short-film Studio</h2>
+<p><strong>Where to open:</strong> in the Control Deck sidebar select <strong>Movie Studio</strong> (<code>/manage/?view=movie</code>), or use the <strong>Movie</strong> link in the front-page (<code>index.html</code>) menu — both land on the same view.</p>
+<p><strong>4 tabs (in usage order):</strong></p>
+<ol><li><strong>Plan</strong> — project/episode (EP) list, 3-act overview, the <strong>auto-design</strong> form (pick a length preset plus EP/scene-count/seconds-per-scene and the studio generates scenes and shots with setup/middle/climax+resolve beats), aspect ratio (<code>9:16</code> / <code>1:1</code> / <code>16:9</code>), and project status.</li><li><strong>Storyboard</strong> — add/remove scenes and shots, click a shot status to advance it (todo → shoot → edit → done), adjust shot length in seconds (number field or ± steppers).</li><li><strong>Timeline</strong> — shots in playback order with move up/down across scenes.</li><li><strong>Export</strong> — <strong>JSON</strong> and <strong>EDL</strong> previews with copy/download buttons (<code>.json</code> / <code>.edl</code>).</li></ol>
+<p><strong>Runtime picker + send-to-run flow:</strong> in the Plan tab under <strong>Runtime + Workflow + Harness</strong>, pick the producing runtime (the first option is manual mode — fill in results yourself without a runtime), then press <strong>send to Workflow + Harness</strong>. The studio creates a pipeline job (<code>grok-movie-unit</code>, skill <code>movie-unit</code>), starts it, and links the workflow/harness/mission back onto the project — the link box (job/workflow/mission/harness run) appears under the button. If the runtime is unavailable you get a warning and nothing is sent.</p>
+<p><strong>EDL/JSON export:</strong> the EDL has one line per shot (<code>001 AX V C …</code>) — paste it into a Mission Board card where each line maps to one checklist item. The JSON is a full snapshot of the project.</p>
+<p><strong>Persistence note:</strong> everything autosaves to browser <strong>localStorage</strong> (key <code>agentstown.movieStudio.v1</code>) on every edit — a first run with no saved data seeds the <code>ร้านชำยามเช้า</code> demo project.</p>
+<p>Verify with: <code>node scripts/qa-movie-studio-unit.mjs</code></p>
+
+  <p class="foot">AgentsTown — Built by nattsu · Course distribution &amp; personal use license.</p>
+</main>
+</div>
+<script>
+function atnJumpManualVideo(sec, btn) {
+  var v = document.getElementById('atn-manual-video');
+  if (v) { v.currentTime = Number(sec) || 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  document.querySelectorAll('#atn-manual-chapters .manual-ch-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+}
+document.querySelectorAll('[data-switch-lang]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var lang = btn.getAttribute('data-switch-lang');
+    try { localStorage.setItem('agentstown.manual.lang', lang); } catch(e) {}
+    if (lang === 'th') {
+      var isStatic = /en\.html$/i.test(location.pathname);
+      location.href = (isStatic ? './index.html' : '/manual?lang=th') + (location.hash || '');
+    }
+  });
+});
+</script>
+</body>
+</html>

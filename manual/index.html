@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<!--
+  AgentsTown — Source code นี้ผลิตโดย nattsu
+  จัดทำเพื่อใช้แจกนักเรียนคอร์สเท่านั้น
+  อนุญาตให้ใช้ส่วนตัว ห้ามนำไปแสวงหาผลประโยชน์หรือขายต่อ
+-->
+<html lang="th">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AgentsTown — คู่มือฉบับเต็ม</title>
+<style>
+  :root{
+    --bg:#0e1315; --panel:#161d20; --panel2:#1b2427; --ink:#e7eef0; --ink2:#c3d0cf;
+    --muted:#8ba09d; --faint:#5f716f; --accent:#5fd0b0; --accent2:#7fb2ff;
+    --line:#223230; --line2:#2c3d3a; --danger:#f87171; --warn:#f0b866; --ok:#5fff9a;
+    --mono:ui-monospace,"Cascadia Code","JetBrains Mono",Consolas,monospace;
+    --sans:"Segoe UI",system-ui,-apple-system,"Noto Sans Thai",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;font-size:15px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{font-family:var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;font-size:.88em;color:var(--ink2)}
+  pre{background:#0a0e10;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow:auto;margin:12px 0}
+  pre code{background:none;border:none;padding:0;color:#cfe3df;font-size:13px;line-height:1.55}
+  .wrap{display:grid;grid-template-columns:280px 1fr;max-width:1200px;margin:0 auto;gap:0}
+  /* sidebar */
+  aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;border-right:1px solid var(--line);padding:22px 18px 40px;background:var(--panel)}
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+  .logo{width:30px;height:30px;border-radius:7px;background:linear-gradient(135deg,var(--accent),#2f8f78);display:grid;place-items:center;color:#08120f;font-weight:800;font-family:var(--mono)}
+  .brand b{font-size:15px;letter-spacing:.2px}
+  .brand span{display:block;font-size:10px;color:var(--faint);letter-spacing:1.5px;text-transform:uppercase}
+  .global-lang-box{margin:12px 0 6px;padding:5px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line2);display:flex;align-items:center;gap:4px}
+  .global-lang-ico{font-size:13px;padding:0 4px 0 6px;opacity:.85}
+  .global-lang-btn{flex:1;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;padding:6px 8px;border-radius:8px;cursor:pointer;transition:all .14s ease}
+  .global-lang-btn:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+  .global-lang-btn.active{background:linear-gradient(135deg,#f6c453,#d99b26);color:#12100a;box-shadow:0 2px 8px rgba(246,196,83,.25)}
+  nav{margin-top:18px}
+  nav a{display:block;color:var(--ink2);padding:6px 10px;border-radius:7px;font-size:13.5px;border-left:2px solid transparent}
+  nav a:hover{background:var(--panel2);text-decoration:none;color:var(--ink)}
+  nav a.sub{padding-left:22px;font-size:12.5px;color:var(--muted)}
+  nav .navhead{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--faint);margin:14px 10px 4px}
+  /* main */
+  main{padding:40px 48px 120px;min-width:0}
+  h1{font-size:30px;margin:0 0 6px;letter-spacing:-.4px}
+  .lead{color:var(--muted);font-size:15px;margin:0 0 8px}
+  h2{font-size:22px;margin:44px 0 12px;padding-top:14px;border-top:1px solid var(--line);letter-spacing:-.2px}
+  h2:first-of-type{border-top:none}
+  h3{font-size:16.5px;margin:26px 0 8px;color:var(--accent)}
+  h4{font-size:14.5px;margin:18px 0 6px;color:var(--ink)}
+  p{margin:10px 0}
+  ul{margin:10px 0;padding-left:22px}
+  li{margin:5px 0}
+  table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line2);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--ink);font-weight:600}
+  td code{white-space:nowrap}
+  .note{background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--accent);border-radius:8px;padding:12px 15px;margin:16px 0;color:var(--ink2);font-size:14px}
+  .warn{border-left-color:var(--warn)}
+  .danger{border-left-color:var(--danger)}
+  .pill{display:inline-block;font-size:11px;font-family:var(--mono);padding:1px 7px;border-radius:20px;border:1px solid var(--line2);color:var(--muted)}
+  .ok{color:var(--ok);border-color:#2c5f3f}
+  .warnp{color:var(--warn);border-color:#5f4d2c}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px 18px;margin:12px 0}
+  pre.diagram{overflow-x:auto}
+  pre.diagram code{font-size:12px;line-height:1.5;white-space:pre}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+  .foot{color:var(--faint);font-size:12.5px;margin-top:40px}
+  .manual-shot{margin:18px 0 28px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.38)}
+  .manual-shot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:var(--panel2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .manual-shot-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
+  .manual-shot-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:rgba(95,208,176,.18);color:var(--accent);font-family:var(--mono);font-size:12px;font-weight:800}
+  .manual-shot-link{font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(127,178,255,.12);border:1px solid rgba(127,178,255,.32);color:var(--accent2);text-decoration:none}
+  .manual-shot-link:hover{background:rgba(127,178,255,.22);text-decoration:none}
+  .manual-shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+  .manual-shot figcaption{padding:12px 16px;font-size:13.5px;color:var(--ink2);line-height:1.6}
+  .manual-shot figcaption strong{color:var(--ink)}
+  .manual-video-card{margin:16px 0 28px;border-radius:16px;border:1px solid rgba(95,208,176,.34);background:linear-gradient(180deg,rgba(22,29,32,.96),rgba(14,19,21,.98));overflow:hidden;box-shadow:0 18px 46px rgba(0,0,0,.45)}
+  .manual-video-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:rgba(95,208,176,.08);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .manual-video-head strong{font-size:15px;color:var(--ink)}
+  .manual-video-wrap{background:#05080a;position:relative}
+  .manual-video-wrap video{display:block;width:100%;max-height:540px;background:#05080a}
+  .manual-chapters{display:flex;flex-wrap:wrap;gap:7px;padding:14px 16px;background:var(--panel)}
+  .manual-ch-btn{border:1px solid var(--line2);background:var(--panel2);color:var(--ink2);font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;transition:all .14s ease;display:inline-flex;align-items:center;gap:6px}
+  .manual-ch-btn:hover,.manual-ch-btn.active{border-color:var(--accent);background:rgba(95,208,176,.16);color:#fff}
+  .manual-ch-ts{font-family:var(--mono);font-size:11px;color:var(--accent)}
+  @media(max-width:860px){
+    .wrap{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:none;border-bottom:1px solid var(--line)}
+    main{padding:28px 20px 80px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside>
+  <div class="brand">
+    <div class="logo">AT</div>
+    <div><b>AgentsTown</b><span data-i18n-en="Complete Manual">คู่มือฉบับเต็ม</span></div>
+  </div>
+  <div class="global-lang-box" role="tablist" aria-label="Global Language Translator">
+    <span class="global-lang-ico" aria-hidden="true">🌐</span>
+    <button type="button" class="global-lang-btn active" data-global-lang="th">🇹🇭 ไทย</button>
+    <button type="button" class="global-lang-btn" data-global-lang="en">🇺🇸 EN</button>
+  </div>
+  <nav>
+    <div class="navhead">Quick Guides (v0.3.14)</div>
+    <a href="#bot-guide">★ AgentsTown Bot v2.3</a>
+    <a href="#visual-menu-guide">🖼 คู่มือทีละเมนู (10 หน้าจอ)</a>
+    <a href="#connectors-marketplace">🔌 Connectors Marketplace</a>
+    <a href="#mission-board-menu">📋 เมนู Mission Board</a>
+    <a href="#model-connect">⚡ วิธีเชื่อมต่อโมเดล</a>
+    <div class="navhead">Setup</div>
+    <a href="#s1">1. ก่อนเริ่ม</a>
+    <a href="#s2">2. ติดตั้งและรัน</a>
+    <a href="#s3">3. Base config</a>
+    <div class="navhead">Connect</div>
+    <a href="#s4">4. เชื่อม runtime</a>
+    <a class="sub" href="#s4">OpenClaw · Claude · Codex</a>
+    <a class="sub" href="#s4">OpenCode · Ollama · Grok</a>
+    <a class="sub" href="#s4">Gemini · Copilot · Hermes</a>
+    <a class="sub" href="#s4">ACP · Aider · Goose · Cursor</a>
+    <a href="#s5">5. เชื่อม provider</a>
+    <div class="navhead">Use</div>
+    <a href="#s6">6. วิธีใช้แต่ละหน้าจอ</a>
+    <a href="#s7">7. ความปลอดภัย</a>
+    <a href="#s8">8. แก้ปัญหา</a>
+    <a href="#s9">9. ทดสอบ / QA</a>
+    <a href="#s10">10. ติดตั้งครบชุด</a>
+    <div class="navhead">Features & Screens</div>
+    <a href="#s11">11. ฟีเจอร์เด่น + วิธีใช้</a>
+    <a class="sub" href="#s11-1">Orchestration</a>
+    <a class="sub" href="#s11-2">Memory Deed + Engine</a>
+    <a class="sub" href="#s11-3">Workflow Canvas</a>
+    <a class="sub" href="#s11-4">Run Lanes / gate</a>
+    <a class="sub" href="#s11-5">Skills multi-vendor</a>
+    <a class="sub" href="#s11-6">Terminals cockpit</a>
+    <a class="sub" href="#s11-7">Provider Connect</a>
+    <a class="sub" href="#s11-8">Worktree + diff</a>
+    <a class="sub" href="#s11-9">Automations</a>
+    <a class="sub" href="#s11-10">Team Chat cowork</a>
+    <a class="sub" href="#s11-11">Runtime picture</a>
+    <a class="sub" href="#s11-12">MCP server</a>
+    <a href="#s12">12. หน้าจอทั้งหมด (19)</a>
+    <a href="#s13">13. Physical World</a>
+    <a href="#cloud-core-v3">Cloud Core v3 (roadmap)</a>
+  </nav>
+</aside>
+<main>
+<section id="bot-guide">
+<style>
+  .bg-lang-bar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:14px; padding:10px 14px; border-radius:12px; background:rgba(246,196,83,0.08); border:1px solid rgba(246,196,83,0.28); }
+  .bg-lang-tabs { display:inline-flex; gap:6px; }
+  .bg-lang-btn { cursor:pointer; padding:6px 13px; border-radius:8px; border:1px solid rgba(148,163,184,0.32); background:#111626; color:#cbd5e1; font-weight:700; font-size:13px; }
+  .bg-lang-btn.active { background:linear-gradient(135deg,#f6c453,#d99b26); color:#12100a; border-color:transparent; }
+  .bg-badge { font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(52,211,153,0.35); }
+  .bg-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; margin:14px 0; }
+  .bg-card { padding:14px 16px; border-radius:12px; background:rgba(17,22,36,0.75); border:1px solid rgba(148,163,184,0.2); }
+  .bg-card h3 { margin:0 0 6px; font-size:15px; color:#f6c453; }
+  .bg-card p, .bg-card li { margin:0; font-size:13.5px; line-height:1.55; }
+  [data-bg-lang][hidden] { display:none !important; }
+</style>
+
+<div class="bg-lang-bar">
+  <div><span class="bg-badge">AgentsTown v0.3.14 · Live on :4718</span> <strong style="margin-left:8px;">Updated 14 Dec 2026 · Clean Path <code>/manual</code></strong></div>
+  <div style="font-size:12px;color:#94a3b8" data-i18n-en="🌐 Switch language anytime at top-left">🌐 สลับภาษาทั้งหน้าได้ที่มุมซ้ายบน</div>
+  <div class="bg-lang-tabs" role="tablist" aria-label="Manual Language" style="display:none">
+    <button type="button" class="bg-lang-btn active" data-set-bg-lang="th">🇹🇭 ภาษาไทย (TH)</button>
+    <button type="button" class="bg-lang-btn" data-set-bg-lang="en">🇺🇸 English (EN)</button>
+  </div>
+</div>
+
+<!-- THAI VERSION -->
+<div data-bg-lang="th">
+  <h1>AgentsTown Bot v2.3 · คู่มือการใช้งานฉบับสมบูรณ์ (TH)</h1>
+  <p>เปิดใช้งานได้ทันทีที่ <a href="http://127.0.0.1:4718/manage/" target="_top">/manage/</a> · <a href="http://127.0.0.1:4718/bot.html" target="_top">/bot.html</a> · <a href="http://127.0.0.1:4718/" target="_top">/</a> — มีปุ่ม <strong>🛡 Gate · ⚡ Eco Quick Modal</strong> บน Topbar/Header ทุกหน้าจอ (ครอบ Token เวลาเชื่อมจากนอกเครื่อง + สลับ Strict Mode / Logout Test Lock + ตั้งค่า Eco Mode และหน้าเปิดแอป Desktop เริ่มต้นเป็น <code>/manage/</code> เพื่อลด CPU/GPU/Disk), รองรับ Multi-Main, LM Studio (:1234), 17 Bot Chat Tools, และ Enixera-DB v0.4.1</p>
+
+  <div class="bg-grid">
+    <div class="bg-card">
+      <h3>1. เชื่อมต่อ Quick Auth (AutoLLM · OmniRoute · LM Studio)</h3>
+      <p>กด <strong>⚙ ตั้งค่า</strong> → แผง <strong>Local AI Gateways &amp; Quick Auth</strong>:<br>
+      • สลับใช้งาน <strong>AutoLLM Local (:8317)</strong>, <strong>OmniRoute (:20128)</strong> หรือ <strong>LM Studio (:1234)</strong> ใน 1 คลิก — การ์ด LM Studio แสดงชื่อโมเดลที่กำลังรันอยู่ (<code>● Loaded</code>) แยกจากโมเดลพร้อมโหลด (<code>JIT</code>) โดยไม่ต้องเปิด CORS<br>
+      • กด 1-Click OAuth: <code>Google OAuth</code>, <code>OpenAI / Codex</code>, <code>GitHub Copilot</code> หรือวาง API Key รองรับ 199+ Providers</p>
+    </div>
+    <div class="bg-card">
+      <h3>2. Multi-Main, Model Lock &amp; สลับแชตเบื้องหลัง</h3>
+      <p>• กด <strong>+ Main</strong> สร้างห้องหลักแยกตามโปรเจกต์ และกด <strong>🔒 Lock Model</strong> ล็อกโมเดลประจำห้อง<br>
+      • <strong>สลับช่องแชตได้อิสระระหว่างทำงาน:</strong> ห้องที่รันอยู่จะขึ้นจุดเขียวกระพริบ (<code>●</code>) และส่งคำตอบ + JSONL transcript กลับเข้าห้องต้นทางตรงเป๊ะ<br>
+      • รองรับ Rename (<code>✏</code>), Archive (<code>📦</code>), คลิกขวา <code>Copy ID / @Ref</code>, และคลิกข้างนอกเพื่อปิดพร้อมเซฟทุกแผง</p>
+    </div>
+    <div class="bg-card">
+      <h3>3. 17 Native Bot Chat Tools (Workspace File/Shell + Board + Memory)</h3>
+      <p>• เลือกโฟลเดอร์งานที่ปุ่ม <strong>📁 Workspace</strong> เหนือช่องพิมพ์<br>
+      • เรียกเครื่องมือได้โดยตรงจากโหมด <strong>Chat</strong> สูงสุด 12 รอบ/เทิร์น: <code>workspace_list/read/search/edit/write</code>, <code>shell_run</code> (รัน <code>go</code>/<code>npm</code>/<code>git</code>/PowerShell พร้อม loopback + path scope + safety denylist), <code>mission_board_create_task/update_task/add_comment</code>, <code>memory_search/store</code>, <code>skill_search/read</code> และ <code>web_search</code></p>
+    </div>
+    <div class="bg-card">
+      <h3>4. A2A ข้ามโมเดล + Mission Board 3 จังหวะ</h3>
+      <p>• สั่งงานข้ามห้อง/ข้ามโมเดลด้วย <code>/swarm</code>, <code>/spawn Role@model</code>, <code>/ask</code>, หรือ <code>@ชื่อห้อง</code> พร้อม <strong>LLM-as-a-Judge Eval (0–100)</strong><br>
+      • ซิงก์ <strong>Mission Board</strong> อัตโนมัติครบ 3 จังหวะ: <strong>ก่อนทำ (<code>todo</code>) → ขณะทำ (<code>doing</code>) → หลังทำ (<code>done</code>/<code>blocked</code>)</strong> พร้อมแถบการ์ด <code>ATN-xxxx</code> คลิกเปิดบอร์ดได้ทันที<br>
+      • ซิงก์ข้อมูลสดขึ้น <strong>Organization Canvas</strong>, <strong>Usage Monitor</strong>, <strong>Run Inspector</strong>, <strong>Obsidian Vault (<code>mem/vault/</code>)</strong> และเช็กเครื่องผ่าน <strong>🖥 Host Monitor</strong></p>
+    </div>
+    <div class="bg-card">
+      <h3>5. Live Activity Log + Changed Files Review &amp; Webview (ใหม่ 13 ธ.ค.)</h3>
+      <p>• แถบ <strong>Live Activity Log</strong> แสดงเวลา <code>00:XX</code> + รายการขั้นตอนสด (LLM rounds, <code>workspace_*</code>, <code>shell_run</code>, Harness events) โดยอัปเดตเฉพาะจุดไม่ค้างเวลาพิมพ์<br>
+      • หลังบอททำงานเสร็จจะขึ้นแถบ <code>N file changed +X -Y &gt; [Review]</code> — กดเปิด Modal ดูได้ครบ 3 แท็บ: <strong>🌐 Webview</strong> (sandboxed HTML iframe / Markdown / รูป), <strong>± Diff</strong> และ <strong>〈/〉 Source</strong><br>
+      • แก้ปัญหา SSE Storm + Scroll เด้งลงล่าง (<code>userPinnedToBottom</code> + <code>overflow-anchor: none</code>) และปุ่ม <code>✏ แก้ไข / คัดลอก</code> นิ่งไม่กระพริบ</p>
+    </div>
+    <div class="bg-card">
+      <h3>6. Clipy Visual Review (<code>@clipy/cli</code> · Local AREC)</h3>
+      <p>• สร้างวิดีโอรีวิวและไฟล์ <code>recording.arec</code> แบบ Local 100% (ไม่อัปโหลดขึ้นคลาวด์) เพื่อให้ AI Agent อ่านคีย์เฟรมและ timestamp ได้ทันที:<br>
+      <code>npx @clipy/cli proof --local --frame img1.png --caption "..." --out docs/clipy-review-v1</code><br>
+      • ดูชุดหลักฐานรีวิวล่าสุดได้ที่ <a href="./clipy-review-v1/recording.arec">docs/clipy-review-v1/recording.arec</a> (จับคู่กับมาตรฐานภาพ <strong>Enixera Editorial Key Visual</strong>)</p>
+    </div>
+  </div>
+
+  <h3>วิธีเริ่มต้นเร็ว (Quickstart 4 ขั้น)</h3>
+  <ol>
+    <li>เปิด <a href="http://127.0.0.1:4718/bot.html" target="_top">bot.html</a> → กด <strong>⚙ ตั้งค่า</strong> → เลือก <code>AutoLLM (:8317)</code> หรือ <code>OmniRoute (:20128)</code> (หรือเชื่อม OAuth / API Key)</li>
+    <li>เลือกโฟลเดอร์โปรเจกต์จากปุ่ม <strong>📁 Workspace</strong> เหนือช่องพิมพ์</li>
+    <li>พิมพ์คุยปกติ, เรียกทีมด้วย <code>/swarm ...</code>, หรือสั่งสร้าง/แก้ไฟล์และรันคำสั่งได้เลย (กด <code>Enter</code> ส่ง / <code>Shift+Enter</code> ขึ้นบรรทัดใหม่ / คลิกข้างนอกหรือ <code>Esc</code> เพื่อปิดแผง)</li>
+    <li>ตรวจสอบหลักฐานการทำงาน, การ์ดเทอร์มินัล, และการ์ด Mission Board ได้ที่แชตหรือปุ่ม <strong>Debug / Eval</strong> (รองรับครบทั้ง Desktop, Tablet และ Mobile)</li>
+  </ol>
+
+  <h2 id="bot-e2e">หลักฐานการทดสอบ E2E ล่าสุด (29 พ.ย. 2026)</h2>
+  <ul>
+    <li><strong>Native File &amp; Shell + Real Function Calling:</strong> ทดสอบ <code>files.create</code> → <code>files.append</code> → <code>files.edit</code> → <code>files.search</code> (รองรับ wildcard <code>*</code>) → <code>shell.run</code> บน <code>gemini-4-hydrogen-xhigh</code> ผ่านครบทุกขั้น (<code>0</code> errors, ไม่มี <code>MALFORMED_FUNCTION_CALL</code>, จบใน 2–4 ขั้นด้วย Anti-Loop Guard)</li>
+    <li><strong>Auto-Action + 3-Stage Mission Sync + Background Switching:</strong> ทดสอบในโหมด <code>Chat</code> → Auto-Action เด้ง Popup อนุมัติ → สลับไปห้องอื่นระหว่างรันจริง → กลับมาพบ <code>.shell-out-card</code> + การ์ด <code>ATN-xxxx (todo → doing → done)</code> ตรงกับ Mission Board API</li>
+    <li><strong>Quick Auth + OmniRoute + All-Responsive:</strong> ตรวจ Playwright ครบ 3 ขนาดจอ (<code>1366×860</code>, <code>820×1180</code>, <code>390×844</code>) ได้ <code>0</code> errors และ <code>0</code> horizontal overflow; OmniRoute proxy โหลด 41 models + 199 providers พร้อมใช้</li>
+    <li><strong>Token Gate, Eco Mode &amp; SDK Release:</strong> ครอบ Token Gate แบบเปิด-ปิดผ่าน Quick Modal ทุกหน้า (<code>/manage/</code>, <code>/bot</code>, <code>/</code>, <code>/?engine=legacy</code>) + Desktop Eco Mode ลด idle CPU/GPU/Disk + แพ็ก <code>@agentstown/bot-sdk v2.2.0</code> (รองรับ <code>agentsTownAuthToken</code>) และ Windows x64 NSIS Installer <code>AgentsTown v0.3.10</code></li>
+  </ul>
+</div>
+
+<!-- ENGLISH VERSION -->
+<div data-bg-lang="en" hidden>
+  <h1>AgentsTown Bot v2.3 · Complete User Guide (EN)</h1>
+  <p>Open <a href="http://127.0.0.1:4718/manage/" target="_top">/manage/</a> · <a href="http://127.0.0.1:4718/bot.html" target="_top">/bot.html</a> · <a href="http://127.0.0.1:4718/" target="_top">/</a> — featuring the universal topbar/header <strong>🛡 Gate · ⚡ Eco Quick Modal</strong> (toggle OpenClaw-style External Token Gate, Strict Mode &amp; Logout Preview, plus Desktop Idle Eco Mode &amp; lightweight <code>/manage/</code> startup route), alongside Multi-Main Orchestrators, LM Studio (:1234), 17 Bot Chat Tools, and Enixera-DB v0.4.1.</p>
+
+  <div class="bg-grid">
+    <div class="bg-card">
+      <h3>1. Quick Auth (AutoLLM · OmniRoute · LM Studio)</h3>
+      <p>Click <strong>⚙ Settings</strong> → <strong>Local AI Gateways &amp; Quick Auth</strong>:<br>
+      • 1-click switch between <strong>AutoLLM Local (:8317)</strong>, <strong>OmniRoute (:20128)</strong>, and <strong>LM Studio (:1234)</strong> — shows live <code>● Loaded</code> running models vs <code>JIT</code> models without requiring CORS<br>
+      • 1-Click OAuth: <code>Google OAuth</code>, <code>OpenAI / Codex</code>, <code>GitHub Copilot</code>, or API Keys across 199+ providers</p>
+    </div>
+    <div class="bg-card">
+      <h3>2. Multi-Main, Model Lock &amp; Background Switching</h3>
+      <p>• Click <strong>+ Main</strong> to pin dedicated project orchestrators and lock a specific model per room (<strong>🔒 Lock Model</strong>)<br>
+      • <strong>Free Chat Switching:</strong> Switch rooms anytime while background runs continue (pulsing green <code>●</code> dot); replies and JSONL transcripts route back to their origin session<br>
+      • Inline Rename (<code>✏</code>), Archive (<code>📦</code>), Right-Click <code>Copy ID / @Ref</code>, and Click-Outside / <code>Esc</code> auto-save close</p>
+    </div>
+    <div class="bg-card">
+      <h3>3. 17 Native Bot Chat Tools (Workspace File/Shell + Board + Memory)</h3>
+      <p>• Pick a per-session folder from the <strong>📁 Workspace</strong> chip above the composer<br>
+      • Invoke up to 12 tool rounds directly from <strong>Chat</strong> mode: <code>workspace_list/read/search/edit/write</code>, <code>shell_run</code> (loopback-only, workspace-scoped, destructive-command denylist), <code>mission_board_create_task/update_task/add_comment</code>, <code>memory_search/store</code>, <code>skill_search/read</code>, and <code>web_search</code></p>
+    </div>
+    <div class="bg-card">
+      <h3>4. Cross-Model A2A + 3-Stage Mission Board Sync</h3>
+      <p>• Orchestrate across models/sessions via <code>/swarm</code>, <code>/spawn Role@model</code>, <code>/ask</code>, or <code>@SessionName</code> with <strong>LLM-as-a-Judge Eval (0–100)</strong><br>
+      • Automatic 3-Stage <strong>Mission Board</strong> lifecycle: <strong>Start (<code>todo</code>) → Progress (<code>doing</code>) → Finish (<code>done</code>/<code>blocked</code>)</strong> with clickable <code>ATN-xxxx</code> badges<br>
+      • Live sync to <strong>Organization Canvas</strong>, <strong>Usage Monitor</strong>, <strong>Run Inspector</strong>, <strong>Obsidian Vault (<code>mem/vault/</code>)</strong>, and <strong>🖥 Host Monitor</strong></p>
+    </div>
+    <div class="bg-card">
+      <h3>5. Live Activity Log + Changed Files Review &amp; Webview (New 13 Dec)</h3>
+      <p>• In-place <strong>Live Activity Log</strong> with <code>00:XX</code> elapsed timer and expandable step feed (LLM rounds, <code>workspace_*</code>, <code>shell_run</code>, Harness events) plus zero-lag debounced composer<br>
+      • Post-turn <code>N file changed +X -Y &gt; [Review]</code> pill opens an in-app modal with <strong>🌐 Webview</strong> (sandboxed HTML iframe / Markdown / images), <strong>± Diff</strong>, and <strong>〈/〉 Source</strong><br>
+      • Loop-free Enixera-DB SSE sync + smart <code>userPinnedToBottom</code> scroll preservation + flicker-free Edit/Copy controls</p>
+    </div>
+    <div class="bg-card">
+      <h3>6. Clipy Visual Review (<code>@clipy/cli</code> · Local AREC)</h3>
+      <p>• Build 100% local visual proof bundles (<code>recording.mp4</code> + <code>recording.arec</code> v1.4, zero cloud upload) for AI-assisted UI reviews:<br>
+      <code>npx @clipy/cli proof --local --frame img1.png --caption "..." --out docs/clipy-review-v1</code><br>
+      • See the verified review bundle at <a href="./clipy-review-v1/recording.arec">docs/clipy-review-v1/recording.arec</a> (aligned with the <strong>Enixera Editorial Key Visual</strong> standard)</p>
+    </div>
+  </div>
+
+  <h3>4-Step Quickstart</h3>
+  <ol>
+    <li>Open <a href="http://127.0.0.1:4718/bot.html" target="_top">bot.html</a> → <strong>⚙ Settings</strong> → select <code>AutoLLM (:8317)</code> or <code>OmniRoute (:20128)</code> (or connect via OAuth / API Key).</li>
+    <li>Choose your target project directory from the <strong>📁 Workspace</strong> picker above the composer.</li>
+    <li>Chat normally, dispatch multi-model crews with <code>/swarm</code>, or ask the bot to create/edit files and run terminal commands (<code>Enter</code> sends, <code>Shift+Enter</code> newline, click outside or press <code>Esc</code> to auto-save &amp; close popups).</li>
+    <li>Review inline Terminal output cards, clickable Mission Board sync badges, and <strong>Debug / Eval</strong> logs across Desktop, Tablet, and Mobile layouts.</li>
+  </ol>
+
+  <h2>Latest E2E Verification Evidence (29 Nov 2026)</h2>
+  <ul>
+    <li><strong>Native File &amp; Shell + Real Function Calling:</strong> Verified <code>files.create</code> → <code>files.append</code> → <code>files.edit</code> → <code>files.search</code> (wildcard-safe) → <code>shell.run</code> on <code>gemini-4-hydrogen-xhigh</code> with <code>0</code> errors, zero <code>MALFORMED_FUNCTION_CALL</code>, and clean completion via Anti-Loop Guard.</li>
+    <li><strong>Auto-Action + 3-Stage Mission Sync + Background Switching:</strong> Verified in <code>Chat</code> mode: Auto-Action approval popup → switched sessions mid-run → returned to find <code>.shell-out-card</code> + <code>ATN-xxxx (todo → doing → done)</code> synced on the Mission Board API.</li>
+    <li><strong>Quick Auth + OmniRoute + All-Responsive:</strong> Playwright verified Desktop (<code>1366×860</code>), Tablet (<code>820×1180</code>), and Mobile (<code>390×844</code>) with <code>0</code> console errors and <code>0</code> horizontal overflow; OmniRoute proxy exposed 41 models + 199 providers.</li>
+    <li><strong>Token Gate, Eco Mode &amp; SDK Release:</strong> Shipped universal Quick Modal across <code>/manage/</code>, <code>/bot</code>, <code>/</code>, and <code>/?engine=legacy</code>, Desktop Idle Eco Mode + <code>/manage/</code> default startup, <code>@agentstown/bot-sdk v2.2.0</code> (with <code>agentsTownAuthToken</code>), and Windows x64 NSIS Installer <code>AgentsTown v0.3.10</code>.</li>
+  </ul>
+</div>
+
+<script>
+(function(){
+  var KEY = 'agentstown.manual.lang.v1';
+  function applyLang(lang){
+    var v = (lang === 'en') ? 'en' : 'th';
+    document.querySelectorAll('[data-bg-lang]').forEach(function(el){
+      el.hidden = el.getAttribute('data-bg-lang') !== v;
+    });
+    document.querySelectorAll('[data-set-bg-lang]').forEach(function(btn){
+      btn.classList.toggle('active', btn.getAttribute('data-set-bg-lang') === v);
+    });
+    try { localStorage.setItem(KEY, v); } catch(e) {}
+  }
+  document.querySelectorAll('[data-set-bg-lang]').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-set-bg-lang')); });
+  });
+  var qs = new URLSearchParams(window.location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch(e) {}
+  applyLang(qs || saved || 'th');
+})();
+</script>
+</section>
+
+<section id="mission-board-menu">
+  <h2>📋 คู่มือเมนู Mission Board (<code>http://127.0.0.1:4718/manage/</code>)</h2>
+  <p><strong>Mission Board</strong> คือศูนย์กลางวางแผนและติดตามงานของทั้งคนและ AI Agents ทุกตัว — เมื่อสั่งงานใน <code>/bot</code> หรือผ่าน <strong>AgentsTown MCP</strong> ระบบจะซิงก์สถานะการ์ดให้อัตโนมัติครบ 3 จังหวะ (<code>todo → doing → done / blocked</code>) พร้อมเขียนลง <strong>Obsidian Vault (<code>mem/vault/</code>)</strong> แบบ 2-Way</p>
+  <figure style="margin:18px 0;padding:12px;border-radius:14px;background:#0d1016;border:1px solid rgba(255,255,255,0.12);text-align:center;">
+    <img src="./assets/agentstown-3step-workflow-bot-board-obsidian.jpg" alt="AgentsTown 3-Step Real Workflow: จากแชต → งานบนบอร์ด → Obsidian Second Brain" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"/>
+    <figcaption style="margin-top:8px;font-size:12.5px;color:#94a3b8;">ภาพรวมระบบ 3 ขั้นตอนจริง: Step 01 AgentsTown Bot → Step 02 Mission Board → Step 03 Obsidian Second Brain (Local-first 100%)</figcaption>
+  </figure>
+
+  <h3>1. แถบด้านบน (Topbar &amp; Quick Actions)</h3>
+  <table>
+    <thead>
+      <tr><th>เมนู / ปุ่ม</th><th>หน้าที่และการใช้งาน</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>🛡 Gate · ⚡ Eco</code></td><td>เปิด <strong>Universal Quick Modal</strong> เพื่อเปิด/ปิด Token ครอบเซิร์ฟเวอร์ (External Only / Strict Mode), สุ่ม <code>atn_...</code> Token, เปิด LAN <code>0.0.0.0</code>, ทดสอบ <code>Logout / Test Lock</code> และตั้งค่า Desktop Idle Eco Mode</td></tr>
+      <tr><td><code>Model Pill</code> (เช่น <code>codex/cloud-core-v3</code>)</td><td>แสดง Branch / Runtime ปัจจุบันของ Workspace ที่กำลังเชื่อมอยู่</td></tr>
+      <tr><td><code>+ New Issue</code></td><td>สร้างการ์ดงานใหม่บน Mission Board (กำหนด Title, Stage, Owner, Priority, Due Date, Tags, Summary และ Checklist)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2. แถบสลับมุมมอง 5 แบบ (View Switcher)</h3>
+  <div class="bg-grid">
+    <div class="bg-card">
+      <h3>🗂 Board (Kanban)</h3>
+      <p>มุมมองคอลัมน์มาตรฐาน (<code>Todo</code> · <code>Doing</code> · <code>Review</code> · <code>Done</code> · <code>Blocked</code>) ลากวางเปลี่ยนสถานะการ์ดได้ทันที</p>
+    </div>
+    <div class="bg-card">
+      <h3>🕒 Timeline</h3>
+      <p>เรียงงานตามลำดับเวลา (เช่น Today / Yesterday) เห็นภาพรวมว่าบอทและทีมทำอะไรเสร็จไปบ้างในแต่ละช่วงเวลา</p>
+    </div>
+    <div class="bg-card">
+      <h3>🔗 Links &amp; 🕸 Graph</h3>
+      <p>ดูความสัมพันธ์ระหว่างงานแม่-งานลูก (Parent/Subtask), แท็กเชื่อมโยง และกราฟเครือข่ายงานทั้งโปรเจกต์</p>
+    </div>
+    <div class="bg-card">
+      <h3>🌳 Tree</h3>
+      <p>แสดงโครงสร้างงานแบบลำดับชั้น (Hierarchy) เหมาะสำหรับแตก Epic ใหญ่เป็น Subtasks ย่อยๆ</p>
+    </div>
+  </div>
+
+  <h3>3. แถบตัวกรอง ช่วงเวลา และเครื่องมือบริหารบอร์ด</h3>
+  <table>
+    <thead>
+      <tr><th>กลุ่มเมนู</th><th>ปุ่ม / ช่อง</th><th>การใช้งานจริง</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>ตัวกรอง (Filters)</strong></td><td><code>Search agents...</code> · <code>Search projects...</code> · <code>All stages</code> · <code>All Sprints</code> · <code>Manage</code> · <code>× clear</code></td><td>กรองการ์ดตามชื่อ Agent เจ้าของงาน, โปรเจกต์, สเตจ หรือ Sprint และกด <code>× clear</code> เพื่อล้างตัวกรองทั้งหมด</td></tr>
+      <tr><td><strong>ช่วงเวลา (Date Range)</strong></td><td><code>All</code> · <code>Today</code> · <code>Yesterday</code> · <code>7d</code> · <code>30d</code> · <code>Range (choose)</code></td><td>ค่าเริ่มต้นเปิดที่ <strong><code>Today</code></strong> เพื่อให้โหลดเร็วสุด (~21 KB แทน 5.35 MB) — กด <code>All</code> หรือเลือกช่วงวันที่เพื่อดูประวัติย้อนหลังทั้งหมด</td></tr>
+      <tr><td><strong>บริหาร Agile</strong></td><td><code>⚙ Stages</code> · <code>🚩 Impediments</code> · <code>⚡ WIP / DoD</code> · <code>📅 Sprint / Retro</code></td><td>ปรับชื่อ/ลำดับคอลัมน์, ดูงานที่ติด <code>Blocked</code>, ตั้งเพดาน WIP Limit / Definition of Done, และจัดการ Sprint + Retrospective</td></tr>
+      <tr><td><strong>ซิงก์ภายนอก</strong></td><td><code>⇄ Google</code> · <code>↑ Push</code> · <code>↓ Import</code> · <code>↻ Auto</code></td><td>เชื่อมต่อและ Push/Import รายการงานกับ Google Sheets / ไฟล์ภายนอก หรือเปิด Auto-Sync ตามรอบเวลา</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <strong>💡 เชื่อมกับ Obsidian Second Brain อัตโนมัติ:</strong> ทุกการ์ดบน Mission Board จะถูกซิงก์เป็นไฟล์ Markdown พร้อม Frontmatter, Summary, Checklist, Comments และ Backlinks ลงใน <code>mem/vault/tasks/ATN-*.md</code> เปิดใน Obsidian ดูเป็น Second Brain ได้ทันที
+  </div>
+</section>
+
+<section id="model-connect">
+  <h2>🔌 คู่มือวิธีเชื่อมต่อโมเดล AI ทุกแบบ (Model &amp; Gateway Guide)</h2>
+  <p>AgentsTown รองรับการเชื่อมโมเดลได้พร้อมกัน <strong>5 ช่องทาง</strong> ทั้งแบบรัน Local ฟรีบนเครื่อง, ผ่าน Gateway รวมโมเดล, ผ่าน CLI Agent ยอดนิยม, และ OAuth / API Key โดยสลับได้ทันทีในหน้า <a href="http://127.0.0.1:4718/bot" target="_top">/bot</a> → ปุ่ม <strong>⚙ ตั้งค่า</strong></p>
+
+  <h3>ตารางเลือกช่องทางเชื่อมต่อที่เหมาะกับงาน</h3>
+  <table>
+    <thead>
+      <tr><th>ช่องทาง</th><th>พอร์ต / คำสั่ง</th><th>จุดเด่น</th><th>เหมาะกับ</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. AutoLLM Local</strong></td><td><code>http://127.0.0.1:8317</code></td><td>หุ้ม Google Antigravity / OAuth เป็น OpenAI-compatible <code>/v1</code> ความเร็วสูง</td><td>งานประจำวัน, คุย + เรียก 17 Bot Tools ฟรี/เร็ว</td></tr>
+      <tr><td><strong>2. OmniRoute Gateway</strong></td><td><code>http://127.0.0.1:20128</code></td><td>รวม 199+ Providers (Codex, Claude, Gemini, DeepSeek, Qwen) พร้อมระบบ Auto-Fallback</td><td>งานหนักที่ต้องการสลับโมเดลอัตโนมัติเวลาติดโควตา 429</td></tr>
+      <tr><td><strong>3. LM Studio Local</strong></td><td><code>http://127.0.0.1:1234</code></td><td>รันโมเดล Offline 100% บน GPU เครื่องตัวเอง แสดงสถานะ <code>● Loaded</code> แยกจาก <code>JIT</code></td><td>งานเอกสารลับ/ออฟไลน์ ไม่ส่งข้อมูลออกนอกเครื่อง</td></tr>
+      <tr><td><strong>4. CLI / Harness Runtimes</strong></td><td><code>codex</code> · <code>claude</code> · <code>opencode</code> · <code>hermes</code> · <code>gemini</code> · <code>ollama</code></td><td>AgentsTown ตรวจจับอัตโนมัติบน PATH และรันผ่าน Windows PTY + Live Event Log</td><td>งานเขียนโค้ดจริงใน Repo ที่มี Agentic Loop ของ CLI เอง</td></tr>
+      <tr><td><strong>5. Direct OAuth &amp; OpenRouter</strong></td><td>ในแผง <code>⚙ ตั้งค่า</code> → <strong>Quick Auth</strong></td><td>กด 1-Click OAuth (Google / OpenAI Codex / GitHub Copilot) หรือวาง <code>sk-or-v1-...</code></td><td>เริ่มต้นเร็วโดยไม่ต้องเปิด Gateway เสริม</td></tr>
+    </tbody>
+  </table>
+
+  <h3>ขั้นตอนการเชื่อมต่อทีละวิธี</h3>
+  <div class="step">
+    <h4>วิธีที่ 1: เชื่อม AutoLLM Local (<code>:8317</code>) หรือ OmniRoute (<code>:20128</code>) (แนะนำ)</h4>
+    <ol>
+      <li>เปิดหน้า <a href="http://127.0.0.1:4718/bot" target="_top">/bot</a> แล้วคลิกไอคอน <strong>⚙ ตั้งค่า</strong> (มุมขวาบน)</li>
+      <li>ในส่วน <strong>Local AI Gateways &amp; Quick Auth</strong> เลือก Runtime เป็น <code>AutoLLM Local (:8317)</code> หรือ <code>OmniRoute (:20128)</code></li>
+      <li>กดปุ่ม <strong>↻ รีเฟรชโมเดล</strong> รายชื่อโมเดลทั้งหมดจะโหลดขึ้นมาให้เลือกในช่อง Dropdown ทันที</li>
+      <li><em>(ถ้าใช้ OmniRoute ที่มี API Key)</em> วางคีย์ในช่อง OmniRoute Key แล้วกดบันทึก — ระบบเก็บในเครื่องเท่านั้น</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h4>วิธีที่ 2: เชื่อม LM Studio (<code>:1234</code> · Offline 100%)</h4>
+    <ol>
+      <li>เปิดโปรแกรม <strong>LM Studio</strong> → แท็บ <strong>Developer / Local Server</strong> → กด <strong>Start Server</strong> (พอร์ต <code>1234</code>) และโหลดโมเดลที่ต้องการ (เช่น Qwen / Llama / Gemma)</li>
+      <li>กลับมาที่หน้า <code>/bot</code> → <strong>⚙ ตั้งค่า</strong> → เลือก Runtime เป็น <code>LM Studio (:1234)</code></li>
+      <li>โมเดลที่โหลดค้างไว้จะแสดงจุดเขียว <code>● Loaded</code> อยู่ด้านบนสุด ใช้งานได้ทันทีโดย <strong>ไม่ต้องตั้งค่า CORS</strong> (AgentsTown proxy ผ่าน backend ให้แล้ว)</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h4>วิธีที่ 3: เชื่อม CLI Runtimes (Codex · Claude · OpenCode · Hermes · Ollama)</h4>
+    <ol>
+      <li>ติดตั้ง CLI ที่ต้องการบนเครื่อง (เช่น <code>npm i -g @openai/codex</code>, <code>@anthropic-ai/claude-code</code>, <code>opencode-ai</code>) และล็อกอิน CLI นั้นให้เรียบร้อย</li>
+      <li>กดปุ่ม <strong>↻ ตรวจ runtime ใหม่</strong> ในหน้า <code>/bot</code> หรือดูสถานะที่มุมซ้ายล่าง (<code>● 6 runtimes ready</code>)</li>
+      <li>เลือก Runtime และ Model ที่ต้องการแล้วสั่งงานได้ทันที — ระหว่างทำงานจะแสดง <strong>Live Activity Log</strong> + จับเวลา <code>00:XX</code> สดๆ</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <h4>วิธีที่ 4: ล็อกโมเดลประจำห้อง (🔒 Lock Model) &amp; Auto-Fallback</h4>
+    <ul>
+      <li><strong>🔒 Lock Model:</strong> กดปุ่ม <strong>Lock Model</strong> บนแถบหัวแชตของแต่ละห้อง เพื่อล็อกโมเดลเฉพาะห้องนั้น (เช่น ห้องโค้ดล็อก Codex, ห้องคอนเทนต์ล็อก Gemini) สลับห้องไปมาโมเดลไม่ปนกัน</li>
+      <li><strong>⚡ Auto-Fallback (กันโควตา 429 เต็ม):</strong> เปิดใน <code>⚙ ตั้งค่า</code> — หากโมเดลหลักติด <code>429 / cooldown</code> ระบบจะบันทึก TTL ใน Enixera-DB KV แล้วสลับไปโมเดลสำรองหรือข้ามไป <code>OmniRoute (:20128)</code> ให้อัตโนมัติ</li>
+    </ul>
+  </div>
+
+  <div class="note warn">
+    <strong>🛠 แก้ปัญหาที่พบบ่อยเวลาเชื่อมโมเดล:</strong><br>
+    • <strong>ขึ้น <code>Gateway error (500)</code> หรือ <code>Failed to fetch</code>:</strong> เช็กว่า Gateway ปลายทาง (<code>:8317</code> / <code>:20128</code> / <code>:1234</code>) เปิดอยู่ หรือกดปลดล็อก <code>🔒</code> แล้วสลับไปใช้ OmniRoute / AutoLLM แทนได้ทันที<br>
+    • <strong>ขึ้น <code>502 Bad Gateway</code> บน LM Studio:</strong> แปลว่ายังไม่ได้กด Start Server ในแอป LM Studio (ไม่มีผลกระทบกับ Runtime อื่นที่พร้อมใช้งาน)
+  </div>
+</section>
+  <h1>AgentsTown — คู่มือฉบับเต็ม</h1>
+  <p class="lead">ติดตั้ง → เชื่อม runtime ทุกตัว → เชื่อม provider → วิธีใช้ทุกหน้าจอ → แก้ปัญหา</p>
+  <p>คู่มือนี้พาไปตั้งแต่ติดตั้ง, <b>เชื่อม runtime ทุกตัว</b> (OpenClaw, Hermes, Claude, Codex, OpenCode, Ollama, Grok, Gemini, Copilot, ACP, Aider, Goose, Cursor, NotebookLM), เชื่อม <b>provider</b> (Settings), จนถึงวิธีใช้ทุกหน้าจอ</p>
+
+  <h2 id="s1">1. ก่อนเริ่ม</h2>
+  <ul>
+    <li><b>Node 20+</b> และ <b>npm</b> (จำเป็น)</li>
+    <li>Windows / macOS / Linux ได้หมด (ออกแบบ cross-platform, พัฒนาหลักบน Windows)</li>
+    <li><b>OpenClaw = optional</b> — ไม่มีก็ใช้ได้ ระบบ degrade อย่างนุ่มนวล + มี mock CLI สำหรับ dev offline</li>
+    <li>runtime CLI แต่ละตัวติดตั้งแยก แล้ว AgentsTown <b>ตรวจเจอเองบน PATH</b></li>
+  </ul>
+
+  <h2 id="s2">2. ติดตั้งและรัน</h2>
+  <h3>2.1 ผู้ใช้ Windows: ติดตั้งด้วย Setup EXE (แนะนำ)</h3>
+  <ol>
+    <li>เปิด <code>AgentsTown-Setup-&lt;version&gt;-x64.exe</code> และติดตั้งตาม Wizard</li>
+    <li>เปิด AgentsTown ครั้งแรก แล้วใช้ <b>Setup Center</b> ตรวจ OpenClaw/Hermes ก่อนเลือกสิ่งที่จะติดตั้ง</li>
+    <li>Setup Center แยกสถานะ <b>พบ config</b> ออกจาก <b>พบ CLI</b> และให้เลือกโฟลเดอร์ OpenClaw/Hermes เองได้</li>
+    <li>ตรวจรายการและแหล่งดาวน์โหลดก่อนกดติดตั้ง ระหว่างทำงานมี live log และเปิดโฟลเดอร์ log ได้จากหน้าผลลัพธ์</li>
+    <li>เปิด Setup Center ซ้ำได้ที่ <code>AgentsTown → ตั้งค่าเครื่อง / Setup Center</code> หรือกด <code>Ctrl+,</code></li>
+  </ol>
+  <div class="note">ข้อมูลและ log ของ Setup Center อยู่ใต้โฟลเดอร์ข้อมูลผู้ใช้ของ AgentsTown ไม่ได้เขียนกลับเข้าไฟล์โปรแกรม และ Wizard ไม่ขอ API key หรือรหัสผ่าน</div>
+  <h3>2.2 สำหรับนักพัฒนา: รันจาก source</h3>
+  <pre><code>npm install
+npm run validate     # ตรวจ protocol ใน src/data/*.json (ควรได้ 0 error)
+npm run dev          # เปิด dev server (frontend + API) ที่ 127.0.0.1:4717</code></pre>
+  <table>
+    <tr><th>URL</th><th>คืออะไร</th></tr>
+    <tr><td><code>/</code></td><td><b>AI Guild Town 3D</b> — โลกเกมไอโซเมตริก Three.js ค่าเริ่มต้น</td></tr>
+    <tr><td><code>/?renderer=canvas</code></td><td><b>Terra Lite Canvas</b> — renderer สำรองที่เบากว่า</td></tr>
+    <tr><td><code>/?mode=create</code></td><td><b>Tillmap Creator</b> — สร้าง/แก้เมือง ตัวละคร plugin และ skill</td></tr>
+    <tr><td><code>/?engine=legacy</code></td><td>โลก Phaser เดิม (ทางย้อนกลับ)</td></tr>
+    <tr><td><code>/manage/</code></td><td><b>Control Deck</b> — ศูนย์คุมงานหลัก</td></tr>
+    <tr><td><code>/landing.html</code></td><td>หน้า marketing</td></tr>
+    <tr><td><code>/dashboard/</code></td><td>OpenClaw Control-UI (ต้องมี OpenClaw)</td></tr>
+  </table>
+  <h3>2.3 AI Guild Town 3D / Tillmap Creator</h3>
+  <p>หน้า Play ใช้ <b>Three.js Orthographic</b> แสดงเมืองแฟนตาซี 2.5D ขนาด 48×48 แบบแบ่ง chunk โดยยังใช้ข้อมูล Tillmap ชุดเดียวกับ Creator ตัวละครเป็น billboard 2D และไม่มี realtime shadow/post-processing จึงยังทำงานได้เบา ส่วน Creator และ Canvas fallback ไม่โหลด Three.js</p>
+  <ul>
+    <li>หน้า <code>/</code> ใช้ AI Guild Town 3D เป็นค่าเริ่มต้น, ใช้ <code>/?renderer=canvas</code> เมื่อต้องการโหมดเบา, เปิด Creator ที่ <code>/?mode=create</code> และย้อนกลับโลก Phaser เดิมได้ที่ <code>/?engine=legacy</code></li>
+    <li>เดินด้วย <code>WASD</code>/ลูกศร หรือเลือก <b>เดิน</b> แล้วคลิก/แตะจุดหมาย; เลือก <b>มือ</b> เพื่อลากแผนที่</li>
+    <li>ใช้ปุ่ม <code>+</code>/<code>-</code> เพื่อซูม, <code>F</code> สลับกล้องตาม/อิสระ และ <code>0</code> หรือ <b>หาตัว</b> เพื่อกลับหาตัวละคร</li>
+    <li>กด <code>C</code> เพื่อคุยแบบส่วนตัวกับ AI Agent ที่เลือกไว้; ห้อง Invite/LAN จะแสดงแท็บผู้เล่นใกล้เคียงเมื่อเปิด consent ที่เกี่ยวข้อง</li>
+    <li>กด <code>G</code> เพื่อเปิด <b>ฟาร์มกิลด์</b> ปลูก เก็บ แปรรูป และส่งออร์เดอร์แบบออฟไลน์</li>
+    <li>กด <code>M</code> หรือปุ่ม <b>เพลง</b> เพื่อเปิด mini music player แล้วเพิ่มไฟล์เสียงจากเครื่อง มีเล่น/หยุด ก่อนหน้า/ถัดไป seek ระดับเสียง วน และสุ่ม ไฟล์กับชื่อเพลงอยู่ในเครื่องเท่านั้นและไม่ถูกส่งเข้าห้องออนไลน์</li>
+    <li>Creator รองรับการสร้าง/แก้เมืองในเครื่องได้ถึง 64×64; save ของผู้ใช้ไม่ถูกเขียนทับเมื่อ default town อัปเดต</li>
+    <li>โปรไฟล์เป็นนามแฝงในเครื่อง สิทธิ์ออนไลน์ทุกชนิดปิดไว้ก่อนและเปิดแยกได้ตามวัตถุประสงค์</li>
+    <li>ภาพเมืองและตัวละครเป็นงานต้นฉบับของ AgentsTown ไม่รวม asset จาก RagnarokRebuild หรือเกมอื่น</li>
+    <li>จุดเด่นคือ multi-tileset art packs, sparse voxel terrain, procedural ecology worldgen, physics-aware actors, dynamic 2D lighting, และ export ไป <code>tillmap.json</code> / Godot / Unity</li>
+    <li>ทุก action จะผ่าน command layer เดียวกัน เพื่อให้ UI, Prompt Studio, MCP, และ AI client สั่ง generate/edit/export world ได้</li>
+    <li>ปุ่ม <b>TUI</b> บนแถบ Play เปิดพื้นที่วาง terminal หลายหน้าต่างบนแผนที่ (ดูหัวข้อ 2.4)</li>
+  </ul>
+  <p>อ่านแผนเต็มได้ที่ <code>docs/pixel-world-v2-tillmap-plan.md</code></p>
+
+  <h3>2.4 Play Canvas TUI (Mission Board TUI บนแผนที่)</h3>
+  <p>Terminal จริงหลายหน้าต่างบนแผนที่ Play (PTY ฝั่ง server + xterm) — ลาก/ย่อ/ขยายได้ โดยไม่รั่วคำสั่ง/output ไป multiplayer สาธารณะ</p>
+  <ul>
+    <li><b>เปิด:</b> รอเมนูโหมดเล่นโหลด → กดปุ่ม <b>TUI</b> (aria-label: เปิดพื้นที่ TUI บนแผนที่)</li>
+    <li><b>เพิ่ม:</b> เลือก preset (ค่าเริ่มต้น AgentsTown TUI หรือ <b>Claude + Usage</b>) → <b>+ เปิด TUI</b> → คำสั่งถูกพิมพ์ล่วงหน้า → <b>กด Enter เอง</b> (ไม่ auto-run)</li>
+    <li>สูงสุด 6 แผงที่เปิด, จำ session ได้ 8; ใช้ <b>จัดจออัตโนมัติ</b> สำหรับ 1–6 หน้าต่าง</li>
+    <li><b>×</b> = พัก (detach) ไม่ kill PTY · <b>เปิดกลับ</b> คืนตำแหน่งเดิม · <b>Kill</b> ต้องยืนยัน</li>
+    <li>Storage ปลอดภัย <code>agentstown.play.tui-layout.v2</code> เก็บเฉพาะ geometry ไม่เก็บ output</li>
+    <li>Launcher: <code>node scripts/agentstown-tui-launcher.mjs</code> (env: <code>AGENTSTOWN_GROK_BUILD</code>, <code>AGENTSTOWN_BOARD_PATH</code>)</li>
+    <li><b>กู้คืน:</b> ถ้าขาด Board / grok-build / binary launcher จะพิมพ์ recovery steps; desktop setup Detect tools ค้นหา <code>agentstown-tui</code> แบบอ่านอย่างเดียว</li>
+  </ul>
+  <h4>Claude Code พร้อมแถบ Token ใต้ช่องพิมพ์</h4>
+  <p>เลือก <b>Claude + Usage</b> แล้วกด Enter บนคำสั่งที่พิมพ์รอไว้
+  <code>node scripts/install-claude-statusline.mjs --launch</code> ตัวติดตั้งจะ merge
+  <code>~/.claude/settings.json</code> แบบ atomic พร้อม backup แล้วเปิด Claude Code</p>
+  <p>แถบแสดง model, context %, input/output tokens, rate limit 5 ชั่วโมง/7 วันเมื่อ Claude ส่ง field มา
+  และ estimated cost โดยไม่แสดง session ID, transcript path หรือ credential การ render ไม่ใช้ API tokenเพิ่ม</p>
+  <pre><code>npm run claude:statusline:install
+npm run claude:statusline:remove
+npm run qa:claude-statusline</code></pre>
+  <pre><code>npm run typecheck    # ตรวจ TypeScript (strict)
+npm run build        # build production (multi-entry)
+npm run preview      # เสิร์ฟ build (API middleware ยังทำงาน)</code></pre>
+
+  <h2 id="s3">3. Base config — หัวใจของการเชื่อมต่อ</h2>
+  <p>การเชื่อมต่อทั้งหมดคุมได้จาก 3 ที่:</p>
+
+  <h3>3.1 <code>agentstown.config.json</code> (config หลัก)</h3>
+  <pre><code>{
+  "openclaw": { "command": "", "home": "", "workspace": "" },
+  "server":   { "host": "127.0.0.1", "port": 4717 },
+  "ui":       { "defaultLocale": "th" },
+  "telemetry":{ "pollMs": 2500 }
+}</code></pre>
+  <ul>
+    <li><code>openclaw.command</code> — path ไป binary openclaw (ว่าง = หาเองบน PATH)</li>
+    <li><code>openclaw.home</code> / <code>workspace</code> — โฟลเดอร์ OpenClaw</li>
+    <li><code>server.host</code> / <code>port</code> — ที่อยู่ dev server (default <code>127.0.0.1:4717</code>)</li>
+    <li><code>telemetry.pollMs</code> — จังหวะ poll telemetry (ms)</li>
+  </ul>
+
+  <h3>3.2 <code>agentstown.config.local.json</code> (override ต่อเครื่อง — gitignored)</h3>
+  <p>ก็อป key ที่อยากทับมาไว้ไฟล์นี้ ตั้งค่าเฉพาะเครื่องได้โดยไม่กระทบ repo</p>
+
+  <h3>3.3 <code>.env.local</code> (env override — repo root, gitignored) ⭐ สำคัญสุดสำหรับเชื่อม runtime</h3>
+  <p>AgentsTown หา CLI บน PATH เอง แต่ถ้าอยาก <b>ชี้ runtime ไป binary/shim เฉพาะ</b> ให้ตั้ง <code>&lt;ID&gt;_COMMAND</code>:</p>
+  <pre><code># .env.local (ตัวอย่าง)
+OPENCLAW_HOME=C:/Users/you/.openclaw
+OPENCLAW_WORKSPACE=C:/Users/you/.openclaw/workspace
+
+# ชี้ runtime ไป binary จริง (ใช้เมื่อ PATH ไม่เจอ หรือ wrapper เสีย)
+HERMES_COMMAND=C:/Users/you/AppData/Local/hermes/hermes-agent/.venv/Scripts/hermes
+# ACP ยังไม่มี client จริง → ชี้ไป mock shim
+ACP_COMMAND=C:/path/to/repo/scripts/mock-runtime/acp.cmd</code></pre>
+  <p><b><code>&lt;ID&gt;_COMMAND</code> ที่รองรับ (13 ตัว):</b> <code>OPENCLAW_COMMAND</code>, <code>CLAUDE_COMMAND</code>, <code>OPENCODE_COMMAND</code>, <code>OLLAMA_COMMAND</code>, <code>CODEX_COMMAND</code>, <code>HERMES_COMMAND</code>, <code>AIDER_COMMAND</code>, <code>GOOSE_COMMAND</code>, <code>GEMINI_COMMAND</code>, <code>CURSOR_COMMAND</code>, <code>GROK_COMMAND</code>, <code>ACP_COMMAND</code>, <code>NOTEBOOKLM_COMMAND</code><br>Gateway: <code>OPENCLAW_GATEWAY_URL</code>, <code>OPENCLAW_GATEWAY_TOKEN</code></p>
+  <div class="note warn">หลังแก้ <code>.env.local</code> / config <b>ต้อง restart <code>npm run dev</code></b></div>
+
+  <h3>3.4 Offline / mock dev</h3>
+  <p>อยากลองโดยไม่มี CLI จริง — ชี้ <code>&lt;ID&gt;_COMMAND</code> ไป shim ใน <code>scripts/mock-runtime/*</code> หรือ <code>scripts/mock-openclaw/openclaw.cmd</code> แล้ว restart</p>
+
+  <h2 id="s4">4. เชื่อม runtime ทีละตัว</h2>
+  <div class="note">หลักการรวม: ติดตั้ง CLI → login/auth ของ CLI นั้นเอง → AgentsTown ตรวจเจอบน PATH (หรือชี้ด้วย <code>&lt;ID&gt;_COMMAND</code>) → ทดสอบที่ <b>Team Chat</b> หรือ <b>Runtimes</b></div>
+
+  <h3>4.1 OpenClaw</h3>
+  <div class="step">
+  <ol>
+    <li>ติดตั้ง openclaw CLI (npm global) — เช็ค <code>openclaw --version</code></li>
+    <li>ตั้ง home/workspace ใน <code>agentstown.config.json</code> หรือ env <code>OPENCLAW_HOME</code>/<code>OPENCLAW_WORKSPACE</code></li>
+    <li><b>chat/agent run ต้องมี gateway:</b> <code>npm run openclaw:gateway</code> (รัน <code>openclaw gateway run</code>) — เช็ค <code>openclaw gateway health</code> (ควรได้ OK); gateway ฟังที่ <code>127.0.0.1:18789</code></li>
+    <li>chat ต้องมี session ที่ validate แล้ว หรือใช้โหมด local / ระบุ agent id</li>
+  </ol>
+  </div>
+
+  <h3>4.2 Claude Code <span class="pill ok">OAuth เท่านั้น</span></h3>
+  <div class="step">
+  <ol>
+    <li>ติดตั้ง Claude Code CLI</li>
+    <li><b><code>claude login</code></b> (ทำเองในเทอร์มินัล — ล็อกอิน Claude Max/Pro)</li>
+    <li>AgentsTown <b>strip <code>ANTHROPIC_API_KEY</code>/<code>ANTHROPIC_BASE_URL</code></b> ตอน spawn <code>claude</code> อัตโนมัติ → บังคับ OAuth</li>
+    <li>ทดสอบ: <code>claude -p "PING"</code> หรือ Team Chat เลือก Claude Code</li>
+  </ol>
+  </div>
+  <div class="note danger"><b>อย่า</b>ตั้ง <code>ANTHROPIC_BASE_URL</code> ไป gateway ภายนอก — จะทำให้ 401</div>
+
+  <h3>4.3 Codex CLI</h3>
+  <div class="step"><ol>
+    <li>ติดตั้ง codex CLI + auth ของ codex เอง</li>
+    <li>โมเดลอ่านจาก <code>~/.codex/config.toml</code></li>
+    <li>AgentsTown รัน <code>codex exec &lt;prompt&gt;</code> — คำตอบสะอาดออก stdout, <b>ช้า ~90–120s</b></li>
+  </ol></div>
+
+  <h3>4.4 OpenCode</h3>
+  <div class="step"><ol>
+    <li>ติดตั้ง opencode CLI</li>
+    <li><b><code>opencode auth login</code></b> หรือเชื่อม provider ผ่านหน้า <b>Settings</b> (เขียน <code>auth.json</code> ให้)</li>
+    <li>AgentsTown รัน <code>opencode run &lt;msg&gt;</code> — auth เก็บที่ <code>~/.local/share/opencode/auth.json</code></li>
+  </ol></div>
+
+  <h3>4.5 Ollama <span class="pill ok">local</span></h3>
+  <div class="step"><ol>
+    <li>ติดตั้ง Ollama app/service</li>
+    <li>ดึงโมเดล: <code>ollama pull &lt;model&gt;</code></li>
+    <li>หน้า <b>Runtimes</b> ใช้ list / load / unload / pull ได้จาก UI — local ล้วน ไม่ต้องมี key</li>
+  </ol></div>
+
+  <h3>4.6 Grok</h3>
+  <div class="step"><ol>
+    <li>grok CLI (<code>~/.grok/bin/grok.exe</code>) + login ของ grok</li>
+    <li>AgentsTown รัน <code>grok -p &lt;msg&gt; --output-format plain</code></li>
+  </ol></div>
+
+  <h3>4.7 Gemini CLI</h3>
+  <div class="step"><ol>
+    <li>ติดตั้ง gemini CLI + auth</li>
+    <li>ปัจจุบัน <b>detection-level</b> — เห็นใน Runtimes/Canvas</li>
+  </ol></div>
+
+  <h3>4.8 Copilot (GitHub Copilot CLI)</h3>
+  <div class="step"><ol>
+    <li>ติดตั้ง copilot CLI</li>
+    <li><b><code>copilot login</code></b> หรือ env <code>GITHUB_TOKEN</code> / <code>GH_TOKEN</code> / <code>COPILOT_GITHUB_TOKEN</code></li>
+    <li>AgentsTown รันแบบ <b>ไม่แก้ไฟล์</b>: <code>copilot -p &lt;msg&gt; -s --deny-tool=shell --deny-tool=write</code></li>
+  </ol></div>
+
+  <h3>4.9 Hermes <span class="pill warnp">ต้อง re-auth</span></h3>
+  <div class="step"><ol>
+    <li>config ที่ <code>~/.hermes/config.yaml</code> (provider <code>xai-oauth</code>, model <code>grok-4.3</code>)</li>
+    <li><b>ต้อง re-auth xAI</b> (งานผู้ใช้) ไม่งั้นตอบ "no final response"</li>
+    <li>ถ้า npm wrapper เสีย → ตั้ง <code>HERMES_COMMAND</code> ไป binary ใน venv จริง</li>
+    <li>AgentsTown รัน <code>hermes -z &lt;msg&gt;</code></li>
+  </ol></div>
+
+  <h3>4.10 ACP (Agent Client Protocol) <span class="pill">mock</span></h3>
+  <div class="step"><ul>
+    <li>ยังไม่มี client จริง → ใช้ <b>mock shim</b>: <code>ACP_COMMAND=&lt;repo&gt;/scripts/mock-runtime/acp.cmd</code> ใน <code>.env.local</code></li>
+    <li>AgentsTown รัน <code>acp -z &lt;msg&gt;</code> (mock ตอบ deterministic one-shot)</li>
+  </ul></div>
+
+  <h3>4.11 Aider <span class="pill warnp">พังบนเครื่องนี้</span></h3>
+  <div class="step"><ul>
+    <li><b>Python 3.13 ตัด stdlib <code>audioop</code></b> แต่ aider (ผ่าน pydub) ยัง import → <code>aider --help</code> crash</li>
+    <li>สถานะ = detection-only (ปิด chat ไว้)</li>
+    <li><b>แก้:</b> ลง aider ใหม่บน <b>Python &lt; 3.13</b> แล้วค่อยเปิด chat</li>
+  </ul></div>
+
+  <h3>4.12 Goose <span class="pill">ติดตั้งเอง</span></h3>
+  <div class="step"><ul>
+    <li>ลงผ่าน official installer (block.github.io/goose — ตรวจ URL ก่อนรัน)</li>
+    <li>ไม่มี npm package ทางการ (อย่าลงตัวปลอม) — detection-only เมื่อลงแล้ว</li>
+  </ul></div>
+
+  <h3>4.13 Cursor <span class="pill">ติดตั้งเอง</span></h3>
+  <div class="step"><ul>
+    <li>ลง Cursor CLI จริง (<code>cursor-agent</code>, cursor.com/install)</li>
+    <li><b>⚠️ npm package ชื่อ <code>cursor-agent</code> เป็นของปลอมคนละตัว — อย่าลง</b></li>
+    <li>runtime def ชี้ไป binary <code>cursor-agent</code> แล้ว; detection-only</li>
+  </ul></div>
+
+  <h3>4.14 NotebookLM (ผ่าน MCP)</h3>
+  <div class="step"><ul>
+    <li>route ผ่าน notebooklm-mcp stdio server (<code>npx</code>) ไม่ผ่าน openclaw CLI</li>
+    <li>เลือกแนบ shared-memory context จาก Memory Palace ได้</li>
+  </ul></div>
+
+  <h2 id="s5">5. เชื่อม provider (Settings → OpenCode Providers)</h2>
+  <p>เชื่อม LLM provider ให้ <b>opencode ใช้ได้ทันที</b> โดยไม่ต้องแก้ไฟล์เอง</p>
+  <div class="step"><ol>
+    <li>เปิด <b>Settings</b> → ส่วน <b>OpenCode Providers</b></li>
+    <li>catalog สะท้อน <b>models.dev</b> (150 providers / 5000+ models, cache 24 ชม. + fallback offline)</li>
+    <li>กด <b>Connect</b> — แยก 3 แบบ:
+      <ul>
+        <li><b>API-key</b> (anthropic, openai, google, openrouter, groq, deepseek, xai, mistral, …) → วางคีย์ → เขียนลง <code>~/.local/share/opencode/auth.json</code> แบบ <b>atomic-merge (ไม่ทับ credential เดิม)</b></li>
+        <li><b>OAuth</b> (github-copilot, gitlab, snowflake) → <b>"Login in Terminal"</b> → รัน <code>opencode auth login</code></li>
+        <li><b>env/local</b> (bedrock, vertex, azure, lmstudio) → บอก env var ที่ต้องตั้ง</li>
+      </ul>
+    </li>
+    <li>สถานะ connected อ่านกลับแบบ <b>mask (โชว์แค่ 4 ตัวท้าย)</b> — ความลับไม่ถูก log/return</li>
+  </ol></div>
+  <div class="note danger"><code>auth.json</code> เก็บ credential จริงหลายตัว — โค้ดที่แตะไฟล์นี้ <b>merge เท่านั้น ห้าม truncate</b></div>
+
+  <h3>5.1 ดู Quota และยอดคงเหลือในหน้าเกม</h3>
+  <div class="step"><ol>
+    <li>เปิดหน้า Play แล้วกด <b>Tokens</b></li>
+    <li><b>OpenRouter</b> แสดง usage/limit ของ current key เมื่อกำหนด spending limitไว้</li>
+    <li><b>DeepSeek</b> แสดงยอดรวม เครดิตที่ได้รับ และยอดเติมเงิน แยก USD/CNY</li>
+    <li>Token จาก Mission Board เป็น ledger ภายในเครื่อง แยกจากยอด billing จริง</li>
+  </ol></div>
+  <p>ตั้ง <code>OPENROUTER_API_KEY</code> หรือ <code>DEEPSEEK_API_KEY</code> ใน <code>.env.local</code>
+  หรือใช้ key ที่เชื่อมไว้ใน OpenCode provider profile ได้ Credential อยู่ฝั่ง serverเท่านั้น และ
+  <code>/api/openclaw/provider-quota</code> ไม่ส่ง key, account identity หรือ raw payload กลับ browser</p>
+  <div class="note">DeepSeek ส่งยอดคงเหลือ ไม่ได้ส่ง quota percentage/reset window จึงไม่คำนวณเปอร์เซ็นต์ปลอม
+  หากไม่มี key ระบบจะแสดง <code>not_configured</code> โดย ledger ภายในเครื่องยังทำงานตามปกติ</div>
+
+  <h2 id="s6">6. วิธีใช้แต่ละหน้าจอ</h2>
+  <p class="lead">Control Deck มี 19 หน้า — แต่ละหน้าตอบ: ทำอะไรได้ / ใช้ยังไง / use case</p>
+
+  <h3>Mission Board</h3>
+  <ul><li><b>ทำ:</b> task tree <code>main→sub→sub</code>, ลากข้ามคอลัมน์, filter, Fullscreen stage overview, Google Tasks sync, ทุกการ์ดมี <b>Terminal / Hand off → / Worktree</b> + ดู <b>run output (.md)</b></li>
+  <li><b>ใช้:</b> <code>+ New Issue</code> → มอบหมาย owner/project → orchestrator แตกงานย่อย หรือกด Terminal/Hand-off/Worktree</li>
+  <li><b>Use case:</b> วางแผนฟีเจอร์แล้วให้ agent ทำเป็นชั้น ๆ + แยกงานด้วย worktree ไม่ให้ชนกัน</li></ul>
+
+  <h3>Team Chat</h3>
+  <ul><li><b>ทำ:</b> durable sessions (ค้นหา/pin/rename/archive/folder), เมนู <code>/</code> (skill/workflow/<code>/image</code>/<code>/video</code>), แนบรูป, เจนรูป/วิดีโอ xAI และหลาย runtime</li>
+  <li><b>ใช้:</b> เลือก runtime/model ที่แสดงก่อนส่ง → คุย; Ollama/LM Studio แยกสถานะ Local API กับ CLI และไม่สลับโมเดลให้เงียบ ๆ</li>
+  <li><b>Stop/recovery:</b> รายงานเฉพาะสถานะที่ Harness/runtime ยืนยัน; legacy ที่เสียถูกเก็บ byte-exact ก่อนสร้างแชตใหม่ที่เขียนได้</li>
+  <li><b>Preview:</b> ข้อความและ inline HTML เป็น escaped source; remote preview ถูก sandbox และ URL อันตรายไม่ถูกใส่ใน media <code>src</code></li>
+  <li><b>Use case:</b> คุยหลายโมเดลในที่เดียว, ให้ agent อ่านสกรีนช็อต, เจนภาพประกอบ · <b>setup:</b> เจนรูป/วิดีโอต้อง <code>XAI_API_KEY</code> จริง</li></ul>
+
+  <h3>Agents</h3>
+  <ul><li><b>ทำ:</b> ดู/สร้าง/ตั้งค่า/รัน agent · <b>ใช้:</b> <code>+ New Agent</code> · <b>Use case:</b> จัดทีม agent เฉพาะทางไว้เรียกซ้ำ</li></ul>
+
+  <h3>Skills</h3>
+  <ul><li><b>ทำ:</b> รวม skill ข้ามค่าย, Sync to all, filter+search, ▶ Use ในแชต, <b>import skill-pack จาก GitHub</b>, <b>Skill Chain a→b→c</b></li>
+  <li><b>ใช้:</b> <code>+ Import Skill</code> หรือวาง GitHub URL → dry-run → import · <b>Use case:</b> ย้าย/รวม skill ให้ครบทุก runtime</li></ul>
+
+  <h3>Templates</h3>
+  <ul><li><b>ทำ:</b> สร้าง/จัดการ template งานซ้ำ + ตัวช่วย AI · <b>ใช้:</b> <code>+ สร้างเทมเพลต</code> · <b>Use case:</b> เก็บ pattern generate ซ้ำได้เร็ว</li></ul>
+
+  <h3>Workflow</h3>
+  <ul><li><b>ทำ:</b> canvas ลาก-วาง SVG (9 node รวม if/else, switch, approval), export เป็น Markdown skill (Mermaid) หรือรัน deterministic ผ่าน orchestrator (dependsOn, branch predicate, approval node)</li>
+  <li><b>ใช้:</b> ลาก node → ต่อเส้น → Auto-layout → Export/Run · <b>Use case:</b> pipeline มีเงื่อนไข/แตกกิ่งแล้วรันจริงแบบทำซ้ำได้</li></ul>
+
+  <h3>Leads / CRM และ Documents / ERP</h3>
+  <ul>
+    <li><b>เปิด:</b> <code>/leads.html</code> สำหรับฐานลูกค้า และ <code>/documents.html</code> สำหรับทะเบียนเอกสาร ทั้งสองเป็น workspace แยกจาก Content Studio แต่ใช้ local API/store ชุดเดียวกัน</li>
+    <li><b>Lead → เอกสาร:</b> การ์ด Lead แสดงจำนวนเอกสาร ยอดใบเสนอราคา ยอดรับชำระ และยอดคงค้างของบริษัทใน company profile ที่กำลังใช้งาน กด <b>ดูเอกสารของบริษัทนี้</b> เพื่อเปิดทะเบียนที่กรองด้วย <code>customerKey</code> เดียวกัน</li>
+    <li><b>จับคู่แบบ fail-closed:</b> เลขผู้เสียภาษี → อีเมล → เบอร์โทร → ชื่อบริษัท/ชื่อลูกค้าแบบตรงตัว ไม่มี fuzzy match; ถ้าพบมากกว่าหนึ่งชุด ระบบจะไม่รวมยอด</li>
+    <li><b>ที่มาของยอด:</b> อ่านจากทะเบียนเอกสารที่ออกจริง หน่วยจัดเก็บเป็นสตางค์แล้วแปลงเป็นเงินบาทตอนแสดงผล ไม่ใช้แท็ก Lead หรือหมายเหตุเป็นยอดบัญชี</li>
+    <li><b>หลายบริษัทผู้ขาย:</b> เปลี่ยน company profile ที่หน้า Documents ก่อน ยอดบน Lead จะอิง profile ที่ active และไม่รวมข้ามบริษัทผู้ขาย</li>
+    <li><b>ยังไม่มีเอกสาร:</b> ระบบแจ้งตามจริงและให้ไปออกเอกสาร โดยไม่สร้างยอดตัวอย่างหรือคาดเดายอดเอง</li>
+  </ul>
+
+  <h3>Integration Center</h3>
+  <ul><li><b>ทำ:</b> รวมสถานะ MCP, Plugins และ Connectors ใน 3 tab พร้อม summary, search, filter, detail และรายการ disabled/degraded</li>
+  <li><b>ใช้:</b> เลือก tab → Inspect → ดู provenance/transport/auth/compatibility/diagnostics → <b>Refresh status</b></li>
+  <li><b>ขอบเขต:</b> integration ทั่วไปอ่าน config/registry metadata ใหม่; Gateway ใช้ health check เดิมเมื่อรองรับ และ saved profile ยังไม่ถือว่า login ผ่าน</li>
+  <li><b>ปลอดภัย:</b> ไม่ส่ง token/header/env/command args/raw auth profile เข้า browser และยังไม่เปิด install/login/enable/update/remove จนมี plan/confirm/backup/audit/rollback</li></ul>
+
+  <h3>Dashboard</h3>
+  <ul><li><b>ทำ:</b> KPI, jobs feed, workers, token usage, tail run-log สด, <b>Run Lanes</b> + <b>approval gate กลางรัน</b> + <b>ดู git diff ที่ gate (Review changes)</b></li>
+  <li><b>ใช้:</b> เปิด Dashboard → ดู job → tail log; มี gate → Review changes → Approve/Deny · <b>Use case:</b> เฝ้างาน agent, เบรกกลางทางรีวิว diff ก่อนปล่อยผ่าน</li></ul>
+
+  <h3>Operations · Codebox · Updates</h3>
+  <ul>
+    <li><b>Operations:</b> รันคำสั่ง/preset CLI (มี dangerous-command guard) — สั่ง ops เร็ว ๆ</li>
+    <li><b>Codebox:</b> sandbox โค้ด + preview (iframe srcdoc) — ลองรัน/พรีวิวสั้น ๆ</li>
+    <li><b>Updates:</b> ตรวจ signed OTA แยกจากฟีดข่าว กด <b>ติดตั้งและรีสตาร์ต</b> เพื่อยืนยัน ระบบตรวจลายเซ็น/ขนาด/SHA-256 ก่อนสลับ A/B slot และเก็บเวอร์ชันเดิมไว้ rollback</li>
+    <li><b>สถานะ release:</b> consumer OTA ผ่าน local package validation แล้ว แต่ยังไม่เผยแพร่ ดูหลักฐานและ release blockers ที่ <a href="/docs/release-notes-0.2.0-ota-candidate.md">OTA candidate note</a></li>
+  </ul>
+
+  <h3>Memory Palace</h3>
+  <ul><li><b>ทำ:</b> 3 มุมมอง (Graph radial / Cards / <b>Treasure Vault</b> ห้องสมบัติโรมัน method-of-loci), import จาก path ในเครื่อง, search เรืองแสง</li>
+  <li><b>ใช้:</b> <code>+ Add Memory</code> / import path; สลับมุมมอง; ชี้/คลิกวัตถุดูรายละเอียด · <b>Use case:</b> เก็บความรู้/บริบทงานเห็นภาพ, ทำ wiki จากไฟล์จริง</li></ul>
+
+  <h3>Rooms · Runtimes</h3>
+  <ul>
+    <li><b>Rooms:</b> จัดการ/ดู "ห้อง" ของ workspace</li>
+    <li><b>Runtimes:</b> hub ของ runtime — สถานะแต่ละตัว, คุม local model (Ollama load/unload/pull), สถานะ provider</li>
+  </ul>
+
+  <h3>Terminals</h3>
+  <ul><li><b>ทำ:</b> cockpit แบบ cmux — PTY จริง (ConPTY+xterm), sidebar sessions + split-pane (<code>1</code>/<code>1+2</code>/<code>2x2</code>), <b>refresh แล้ว session ไม่หาย</b>, <b>preset chips</b>, <b>Open Ports panel</b>, <b>Hand off →</b></li>
+  <li><b>ใช้:</b> <code>+ New terminal</code> / preset chip; คลิก pane focus; เลือก layout · <b>Use case:</b> คุม agent CLI หลายตัวขนานกัน, ส่งงานจาก Mission card เข้า terminal</li></ul>
+
+  <h3>Automations</h3>
+  <ul><li><b>ทำ:</b> <b>Lifecycle scripts</b> (รันตอน worktree create/remove/มือ) + <b>Cron automations</b> (<code>command</code>, <code>orchestrator-tick</code>, <code>workflow-rerun</code> ตามตาราง cron)</li>
+  <li><b>ใช้:</b> เพิ่ม → <b>กด enable เอง</b> (ปิดโดย default) → Run มือได้</li>
+  <li><b>ปลอดภัย:</b> ปิด default, คำสั่งจาก config ในเครื่อง, คำสั่งอันตรายต้องยืนยัน, timeout, scrub secret · <b>Use case:</b> ตั้ง <code>npm install</code> อัตโนมัติเมื่อสร้าง worktree, cron ให้ orchestrator เดินงานเป็นรอบ หรือ Dry run/rerun workflow</li>
+  <li><b>สถานะ:</b> UI/API สำหรับตั้งเวลา rerun ใช้ได้แล้ว; คำสั่งภาษาธรรมชาติให้ agent สร้าง schedule และ webhook ยังอยู่ใน backlog</li></ul>
+
+  <h3>Settings</h3>
+  <ul><li><b>ทำ:</b> provider connect เทียบเท่า opencode (ดูข้อ 5) + config</li></ul>
+
+  <h2 id="s7">7. ความปลอดภัย + local-first</h2>
+  <ul>
+    <li><b>Local-first:</b> ผูก <code>127.0.0.1</code>, ไม่มี auth middleware — งาน auth/billing/multi-tenant แยกไป Enixera/Xerabot</li>
+    <li><b>Degrade gracefully:</b> ไม่มี OpenClaw ก็ไม่ค้าง (probe timeout 4s + failure cache 30s + fallback อ่านดิสก์)</li>
+    <li><b>Credential:</b> atomic-merge ไม่ทับของเดิม; ความลับไม่ถูก log/return; masked hint</li>
+    <li><b>Redaction layer:</b> ตัด PII/secret (PDPA ไทย+อังกฤษ) ก่อนเรียก provider แล้วคืนกลับตอนตอบ</li>
+    <li><b>คำสั่งอันตราย:</b> Operations/Automations มี confirm guard (rm/del/shutdown/format/… + reset/remove/…)</li>
+    <li><b>Git worktree/diff:</b> read-only-safe, กันลบ worktree หลัก/ตอน dirty</li>
+    <li><b>State นอก repo (gitignored):</b> <code>mem/mission-board.json</code>, <code>~/.openclaw/tasks/task-queue.json</code>, <code>~/.openclaw/subagents/runs.json</code></li>
+  </ul>
+
+  <h2 id="s8">8. แก้ปัญหาที่พบบ่อย</h2>
+  <table>
+    <tr><th>อาการ</th><th>สาเหตุ / วิธีแก้</th></tr>
+    <tr><td>Claude ตอบ 401</td><td>มี <code>ANTHROPIC_BASE_URL</code>/<code>ANTHROPIC_API_KEY</code> ชี้ gateway ภายนอก → ลบออก แล้ว <code>claude login</code></td></tr>
+    <tr><td>OpenClaw chat ไม่ทำงาน</td><td>ยังไม่เปิด gateway → <code>npm run openclaw:gateway</code>; เช็ค <code>openclaw gateway health</code></td></tr>
+    <tr><td>Hermes "no final response"</td><td>ต้อง re-auth xAI ที่ <code>~/.hermes/config.yaml</code></td></tr>
+    <tr><td>เจนรูป/วิดีโอไม่ได้</td><td><code>XAI_API_KEY</code> ยังเป็น placeholder → ตั้งคีย์จริงใน <code>.env.local</code></td></tr>
+    <tr><td>aider ใช้ไม่ได้</td><td>Python 3.13 ตัด <code>audioop</code> → ลง aider ใหม่บน py&lt;3.13</td></tr>
+    <tr><td>runtime ไม่ขึ้น</td><td>เช็คว่ามีบน PATH หรือชี้ <code>&lt;ID&gt;_COMMAND</code> ใน <code>.env.local</code> แล้ว restart</td></tr>
+    <tr><td>Copilot fail</td><td>ยังไม่ล็อกอิน → <code>copilot login</code> หรือ <code>GITHUB_TOKEN</code></td></tr>
+    <tr><td>แก้ config แล้วไม่เปลี่ยน</td><td>ต้อง restart <code>npm run dev</code></td></tr>
+  </table>
+
+  <h2 id="s9">9. ทดสอบ / QA</h2>
+  <pre><code>npm test                       # unit test เริ่มต้น
+npm run test:orchestrator      # E2E แยก state/port เอง รวม workflow rerun/recovery
+npm run qa:superset-unit       # ports/git/worktree/diff/lifecycle/cron parsers (43 cases)
+npm run test:provider-connect  # catalog + connect + auth.json merge-safety (boot/reuse server เอง)
+npm run qa:e2e                 # ชุด e2e รวม (Playwright)
+npm run qa:mcp                 # ทดสอบ MCP server</code></pre>
+  <p>รายการเต็มดูใน <code>package.json</code> (<code>test:*</code>, <code>qa:*</code>) — ส่วนใหญ่ <code>test:*</code> รัน offline ได้ผ่าน mock, <code>qa:*</code> ที่ขับเบราว์เซอร์จะ skip อย่างนุ่มนวลถ้า service ไม่พร้อม</p>
+
+  <h2 id="s10">10. ติดตั้งครบชุด: CLI, Plugin, MCP, Hooks, Bun, Desktop</h2>
+  <p class="lead">Checklist สำหรับเครื่องใหม่ที่ต้องการใช้ AgentsTown ครบระบบ</p>
+
+  <h3>ตัวแอปหลัก</h3>
+  <pre><code>git clone https://github.com/AgentTown/AgentsTown AgentsTown
+cd AgentsTown
+npm install
+npm run validate
+npm run dev</code></pre>
+  <ul>
+    <li>Pixel World v1: <code>http://127.0.0.1:4717/</code> · v2/Tillmap plan: <code>docs/pixel-world-v2-tillmap-plan.md</code></li>
+    <li>Control Deck: <code>http://127.0.0.1:4717/manage/</code></li>
+    <li>Dashboard proxy: <code>http://127.0.0.1:4717/dashboard/</code></li>
+  </ul>
+
+  <h3>Runtime CLI ทั้งหมด</h3>
+  <p>ลง CLI จาก official installer ของแต่ละค่าย → login/auth ใน terminal ปกติ → ทดสอบคำสั่ง → restart <code>npm run dev</code> → ถ้า AgentsTown ไม่เจอ ให้ตั้ง override ใน <code>.env.local</code></p>
+  <table>
+    <tr><th>Runtime</th><th>ทดสอบหลังติดตั้ง</th><th>Override</th></tr>
+    <tr><td>OpenClaw</td><td><code>openclaw --version</code></td><td><code>OPENCLAW_COMMAND</code></td></tr>
+    <tr><td>Claude Code</td><td><code>claude login</code> แล้ว <code>claude -p "PING"</code></td><td><code>CLAUDE_COMMAND</code></td></tr>
+    <tr><td>Codex CLI</td><td><code>codex --help</code></td><td><code>CODEX_COMMAND</code></td></tr>
+    <tr><td>OpenCode</td><td><code>opencode --help</code> หรือ <code>opencode auth login</code></td><td><code>OPENCODE_COMMAND</code></td></tr>
+    <tr><td>Ollama</td><td><code>ollama list</code></td><td><code>OLLAMA_COMMAND</code></td></tr>
+    <tr><td>Grok</td><td><code>grok -p "PING" --output-format plain</code></td><td><code>GROK_COMMAND</code></td></tr>
+    <tr><td>Gemini</td><td><code>gemini --help</code></td><td><code>GEMINI_COMMAND</code></td></tr>
+    <tr><td>Copilot</td><td><code>copilot login</code> แล้ว <code>copilot -p "PING"</code></td><td><code>GITHUB_TOKEN</code> / <code>GH_TOKEN</code> ถ้าจำเป็น</td></tr>
+    <tr><td>Hermes</td><td><code>hermes -z "Reply with exactly: HERMES_OK"</code></td><td><code>HERMES_COMMAND</code></td></tr>
+    <tr><td>Aider / Goose / Cursor</td><td><code>aider --help</code> / <code>goose --help</code> / <code>cursor-agent --help</code></td><td><code>AIDER_COMMAND</code> / <code>GOOSE_COMMAND</code> / <code>CURSOR_COMMAND</code></td></tr>
+    <tr><td>ACP / NotebookLM</td><td>real client หรือ mock/wrapper</td><td><code>ACP_COMMAND</code> / <code>NOTEBOOKLM_COMMAND</code></td></tr>
+  </table>
+  <pre><code>OPENCLAW_HOME=C:/Users/you/.openclaw
+OPENCLAW_WORKSPACE=C:/Users/you/.openclaw/workspace
+OPENCLAW_COMMAND=C:/path/to/openclaw
+CODEX_COMMAND=C:/path/to/codex
+HERMES_COMMAND=C:/path/to/hermes
+ACP_COMMAND=C:/path/to/AgentsTown/scripts/mock-runtime/acp.cmd</code></pre>
+  <pre><code>npm run openclaw:gateway
+openclaw gateway health</code></pre>
+
+  <h3>OpenClaw plugins</h3>
+  <p><b>Mission Board plugin</b></p>
+  <pre><code>cd .\plugins\agenttown-mission
+npm install
+npm run build
+npm run plugin:build
+openclaw plugins install .
+openclaw plugins list --enabled --verbose
+openclaw gateway restart</code></pre>
+  <p><b>Browser Control plugin</b></p>
+  <pre><code>cd .\plugins\agenttown-browser-control
+npm install
+npm run build
+npm run plugin:build
+openclaw plugins install .
+openclaw plugins list --enabled --verbose
+openclaw browser status --browser-profile openclaw --json</code></pre>
+
+  <h3>AgentsTown MCP</h3>
+  <p>MCP server: <code>mcps/agentstown-mcp/agentstown-mcp.mjs</code> — รายละเอียดเต็มอยู่ที่ <code>docs/connect-mcp.md</code></p>
+  <pre><code>node mcps/agentstown-mcp/test-mcp.mjs http://127.0.0.1:4717</code></pre>
+  <p>วิธีแนะนำ: ติดตั้ง connector อัตโนมัติให้ Claude Desktop, Claude Code, Codex, Hermes, และ OpenClaw</p>
+  <pre><code>npm run mcp:install:dry
+npm run mcp:install
+npm run mcp:uninstall</code></pre>
+  <p>ลงเฉพาะบาง client ได้ เช่น:</p>
+  <pre><code>node scripts/install-mcp-connectors.mjs --targets codex,claude-desktop
+node scripts/install-mcp-connectors.mjs --targets claude
+node scripts/install-mcp-connectors.mjs --targets files</code></pre>
+  <p>ตัวติดตั้งแก้เฉพาะ entry ชื่อ <code>agentstown</code> และเก็บ MCP server อื่นของผู้ใช้ไว้เหมือนเดิม</p>
+  <pre><code>claude mcp add agentstown -e AGENTSTOWN_BASE_URL=http://127.0.0.1:4717 -- node C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs
+openclaw mcp add agentstown --command node --arg "C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs" --env AGENTSTOWN_BASE_URL=http://127.0.0.1:4717 --no-probe
+hermes mcp add agentstown --command node --args C:/path/to/AgentsTown/mcps/agentstown-mcp/agentstown-mcp.mjs --env AGENTSTOWN_BASE_URL=http://127.0.0.1:4717</code></pre>
+  <p>Codex ใช้ <code>~/.codex/config.toml</code>; Claude Desktop ใช้ <code>claude_desktop_config.json</code> ตามตัวอย่างใน <code>docs/connect-mcp.md</code></p>
+
+  <h3>Chrome, Facebook feed และ Obsidian extensions</h3>
+  <p>ใช้ capture หน้าเว็บ, post ใน Facebook page/profile feed, selected text ใน browser, note ใน Obsidian, หรือ selected text ใน note แล้วส่งเข้า Mission Board / Memory Palace พร้อม export Markdown สำหรับ NotebookLM</p>
+  <pre><code>npm run qa:extensions</code></pre>
+  <p>เอกสารติดตั้ง: <code>docs/extensions.md</code> · <code>extensions/chrome-agentstown-capture/README.md</code> · <code>extensions/chrome-agentstown-facebook-capture/README.md</code> · <code>extensions/obsidian-agentstown/README.md</code></p>
+
+  <h3>Hooks, Bun, Desktop</h3>
+  <pre><code>npm run hooks:install
+npm run hooks:uninstall
+npm run bun:doctor
+bun .\packages\agentstown-bun\bin\agentstown-bun.mjs doctor
+npm run desktop:pack</code></pre>
+  <p>Desktop output: <code>desktop-dist/AgentsTown 0.1.0.exe</code></p>
+
+  <h3>ตรวจหลังติดตั้งครบ</h3>
+  <pre><code>npm test
+npm run typecheck
+npm run qa:e2e
+npm run qa:mcp
+npm run test:agent-sync
+npm run test:skill-sync
+npm run test:run-lanes
+npm run test:workflow-plan
+npm run test:provider-connect</code></pre>
+
+  <h2 id="s11">11. ฟีเจอร์เด่น + วิธีใช้ (Feature Workflows)</h2>
+  <p class="lead">flow จริง 12 อย่างที่ยืนยันแล้วในระบบ — แต่ละอย่างมี infographic + ขั้นตอนวิธีใช้</p>
+
+  <h3 id="s11-1">11.1 Orchestration — จาก Mission Board ถึง Dashboard</h3>
+  <p>งานใน Mission Board ไหลผ่าน orchestrator จนกลายเป็นงานย่อยที่รันจริงบน CLI runtime แล้วผลไหลกลับขึ้นมาให้เห็นที่ Dashboard</p>
+  <pre class="diagram"><code>┌───────────────┐    ┌────────────────┐    ┌─────────────────┐    ┌───────────────────┐    ┌────────────────┐    ┌───────────┐
+│ Mission Board │ ─▶ │ orchestrator/  │ ─▶ │ tick decomposes │ ─▶ │ each sub-job runs │ ─▶ │ results bubble │ ─▶ │ Dashboard │
+│ task          │    │ spawn root job │    │ sub-jobs        │    │ a CLI runtime     │    │ up to parent   │    │ reflects  │
+└───────────────┘    └────────────────┘    └─────────────────┘    └───────────────────┘    └────────────────┘    └───────────┘</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>สร้างหรือเลือก task ใน Mission Board</li>
+    <li>เรียก <code>orchestrator/spawn</code> เพื่อสร้าง root job จาก task นั้น</li>
+    <li>orchestrator tick แตก root job ออกเป็น sub-jobs</li>
+    <li>แต่ละ sub-job รันผ่าน CLI runtime ที่กำหนด</li>
+    <li>ผลลัพธ์ไหลกลับขึ้นไปที่ job แม่ (bubble up)</li>
+    <li>เปิด Dashboard เพื่อดูสถานะ/ผลลัพธ์แบบสด</li>
+  </ol>
+
+  <h3 id="s11-2">11.2 โฉนดความจำ (Memory Deed) + Memory Engine</h3>
+  <p><b>โฉนดความจำ</b> คือแนวคิดเรื่อง ownership: ความจำที่ผู้ใช้ตั้งใจเก็บควรเป็นข้อมูลที่ตรวจสอบ แยกเวอร์ชัน และย้ายไปใช้กับ runtime อื่นได้ ไม่ควรถูกผูกไว้กับ session ของผู้ให้บริการรายเดียว ส่วน <b>Memory Engine</b> คือกลไก Git-for-memory ที่ทำให้แนวคิดนี้ใช้งานได้จริงใน AgentsTown</p>
+
+  <h4>อะไรเป็นของคุณ และอะไรไม่ใช่</h4>
+  <table>
+    <thead><tr><th>ชั้นข้อมูล</th><th>อยู่ที่ไหน</th><th>ควบคุมได้อย่างไร</th></tr></thead>
+    <tbody>
+      <tr><td>Memory records / branches / commits</td><td>data root ของ AgentsTown บนเครื่อง</td><td>ดู diff, branch, merge, rollback และค้นหาได้</td></tr>
+      <tr><td>Memory Palace drawers</td><td>local AgentsTown state</td><td>จัดหมวดและเลือกเป็น shared-memory context ได้</td></tr>
+      <tr><td>Session history ของ CLI/runtime</td><td>แล้วแต่ OpenClaw, Hermes หรือ provider</td><td>ต้องดูนโยบายและตำแหน่งจัดเก็บของ runtime นั้น</td></tr>
+      <tr><td>Prompt ที่ส่งไป cloud model</td><td>ออกจากเครื่องเมื่อเรียก cloud provider</td><td>อยู่ภายใต้นโยบายของ provider; local-first ไม่ได้แปลว่า offline เสมอ</td></tr>
+    </tbody>
+  </table>
+  <div class="note warn"><b>ข้อสำคัญ:</b> AgentsTown เก็บ engine/state หลักไว้ในเครื่องและ bind server ที่ localhost แต่เมื่อเลือก Claude, Codex, Grok หรือ cloud provider อื่น ข้อความที่ส่งให้โมเดลยังออกจากเครื่องตามปกติ หากต้องการไม่ส่งข้อมูลออก ให้ใช้ local runtime เช่น Ollama และตรวจ network/tool configuration ด้วย</div>
+
+  <h4>วงจร Git-for-memory</h4>
+  <pre class="diagram"><code>classify record
+(semantic / profile / procedural / episodic / working)
+     │
+     ▼
+commit snapshot (content-hashed)
+     │
+     ▼
+branch ── ทดลองกติกา/บุคลิก/บริบทโดยไม่กระทบ main
+     │
+     ▼
+checkout (isolated)
+     │
+     ▼
+merge ── auto if disjoint, else conflict
+     │
+     ├──▶ rollback
+     ├──▶ diff
+     └──▶ BM25 / hybrid search
+
+(ทำได้ทั้งหมดที่ Memory Palace → แท็บ Versions)</code></pre>
+  <h4>วิธีออก “โฉนดความจำ” ชุดแรก</h4>
+  <ol>
+    <li>เปิด <b>Memory Palace</b> และเพิ่ม record โดยเลือกชนิดให้ตรงงาน: <code>semantic</code>, <code>profile</code>, <code>procedural</code>, <code>episodic</code> หรือ <code>working</code></li>
+    <li>เปิดแท็บ <b>Versions</b> แล้ว commit; ระบบสร้าง content hash เพื่อระบุ snapshot นั้น</li>
+    <li>ก่อนทดลองแก้บุคลิก กติกา หรือบริบท ให้สร้าง branch เช่น <code>fix-tone</code> แล้ว checkout ไป branch นั้น</li>
+    <li>เพิ่ม/แก้ record บน branch และใช้ <b>diff</b> เทียบกับ <code>main</code> ก่อนรับการเปลี่ยนแปลง</li>
+    <li>merge กลับเมื่อพร้อม — merge อัตโนมัติเมื่อ record คนละส่วน; ถ้าชนกันให้ตรวจ conflict ก่อน</li>
+    <li>ถ้าผลลัพธ์แย่ ใช้ rollback แบบ additive เพื่อย้อน state โดยยังรักษาประวัติเดิม</li>
+    <li>ใช้ BM25 search ได้เสมอ; hybrid search จะผสมผล embedding เมื่อ local embedding backend พร้อม และ fallback เป็น BM25 เมื่อ backend ใช้ไม่ได้</li>
+  </ol>
+
+  <h4>เปลี่ยน runtime โดยไม่เริ่มความจำใหม่</h4>
+  <p>Memory Engine แยก records และ version history ออกจากตัว CLI runtime ดังนั้นการเปลี่ยนเส้นทางงานจาก OpenClaw ไป Hermes, Codex หรือ runtime อื่นไม่จำเป็นต้องลบคลังความจำเดิม ให้เลือก shared-memory context ที่ต้องการส่งในแต่ละงานแทนการย้าย session history ทั้งก้อน</p>
+  <div class="note"><b>ขอบเขตที่ต้องเข้าใจ:</b> portability นี้ครอบคลุมข้อมูลที่บันทึกเข้า Memory Engine/Memory Palace แล้ว ไม่ได้ดึงความจำลับหรือ session history ภายใน vendor มาให้อัตโนมัติ และข้อมูลที่ส่งเป็น context ยังคงอยู่ภายใต้นโยบายของ runtime/provider ปลายทาง</div>
+
+  <h4>ใช้ร่วมกับส่วนอื่น</h4>
+  <ul>
+    <li><b>Team Chat / NotebookLM:</b> เลือกแนบ shared-memory context เฉพาะที่จำเป็น</li>
+    <li><b>Workflow / Skills:</b> เก็บขั้นตอนที่ใช้ซ้ำเป็น <code>procedural</code> record หรือ export เป็น skill แทนการพึ่งประวัติแชทยาว ๆ</li>
+    <li><b>Run Lanes / Approval Gate:</b> ตรวจ diff ของงานและหยุดรออนุมัติก่อนให้เอเจนต์เปลี่ยนไฟล์สำคัญ</li>
+    <li><b>Backup:</b> สำรอง data root ของ AgentsTown รวมกับไฟล์งาน; อย่าถือว่า branch/rollback แทน backup ระดับดิสก์ได้</li>
+  </ul>
+
+  <h3 id="s11-3">11.3 Workflow Canvas</h3>
+  <p>สร้างกราฟ node บน canvas แล้วเลือกได้ว่าจะ export เป็น skill หรือรันเป็น plan จริงผ่าน orchestrator</p>
+  <pre class="diagram"><code>┌──────────────────┐    ┌────────────────┐
+│ build node graph │ ─▶ │ validate graph │
+└──────────────────┘    └────────────────┘
+                              │
+                ┌─────────────┴──────────────┐
+                ▼                             ▼
+      Export as Skill                 Run as Plan
+      (SKILL.md)                (orchestrator job tree
+                                  w/ approval gates)</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>ลาก node มาวางบน canvas แล้วต่อเส้นเป็น graph</li>
+    <li>กด validate เพื่อตรวจ graph ก่อนใช้งานจริง</li>
+    <li><b>Export as Skill</b> → ได้ไฟล์ <code>SKILL.md</code> ใช้ต่อในหน้า Skills</li>
+    <li>หรือ <b>Run as Plan</b> → orchestrator สร้าง job tree ตาม graph พร้อม approval gate ตามจุดที่กำหนด</li>
+  </ol>
+  <p>เมื่อต้องการตั้งเวลา ให้เปิด <b>Automations</b> แล้วสร้าง cron action ชนิด <code>workflow-rerun</code> เลือก workflow/runtime และลอง Dry run ก่อน enable โดย Dry run จะไม่สร้าง task ส่วน live run จะสร้าง Mission Board session ID ที่ไม่ชนกัน หาก spawn ล้มเหลว ระบบเก็บ error, run log, reproduce และ dry-run payload ไว้ตรวจสอบ คำสั่งภาษาธรรมชาติผ่าน agent และ webhook ยังเป็น backlog</p>
+
+  <h3 id="s11-4">11.4 Run Lanes + Approval Gate</h3>
+  <p>เมื่องาน orchestrator เดินมาถึงจุดที่ต้องขออนุมัติ ระบบจะหยุดรอคนตัดสินใจ แล้วมี timeout กันค้าง</p>
+  <pre class="diagram"><code>orchestrator job
+     │
+     ▼
+hits a planGate ─▶ BLOCKED, gate registered
+                          │
+                          ▼
+              UI shows pending approval
+                    │           │
+                  allow        deny
+                    │           │
+                    ▼           ▼
+               continues      fails
+
+        (no reply before timeout ─▶ auto-resolved)</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>orchestrator job เดินมาถึง node ที่เป็น <code>planGate</code></li>
+    <li>job หยุด (blocked) และลงทะเบียน gate ไว้</li>
+    <li>Dashboard/Run Lanes แสดงสถานะ pending approval</li>
+    <li>คนกด allow หรือ deny</li>
+    <li>allow → job เดินต่อ, deny → job fail</li>
+    <li>ถ้าไม่มีคนตอบภายในเวลาที่ตั้งไว้ → timeout auto-resolve ให้เอง</li>
+  </ol>
+
+  <h3 id="s11-5">11.5 Skills หลายค่าย (multi-vendor)</h3>
+  <p>รวม skill จากทุกค่าย (Claude/Codex/Hermes/OpenClaw/workspace) เป็นชุดเดียว แล้วกระจายกลับไปทุก vendor dir</p>
+  <pre class="diagram"><code>┌──────────────┐    ┌────────────────┐    ┌────────────────────┐
+│ source added │ ─▶ │ effective list │ ─▶ │ sync-to-all        │
+│              │    │                │    │ (every vendor dir) │
+└──────────────┘    └────────────────┘    └────────────────────┘
+                                                     │
+                            ┌────────────────────────┴────────────────────────┐
+                            ▼                                                 ▼
+                  use in Team Chat                                 add to Skill-Chain
+                                                                               │
+                                                                               ▼
+                                                            chain ─▶ Workflow spec ─▶ run</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>เพิ่ม skill source (import จาก path หรือ GitHub)</li>
+    <li>ดู effective list (skill ที่ใช้งานได้จริงหลังรวมทุกค่าย)</li>
+    <li>กด sync-to-all เพื่อกระจาย skill ไปทุกโฟลเดอร์ของแต่ละ vendor</li>
+    <li>กด <b>Use</b> ใน Team Chat ได้ทันที หรือเพิ่มเข้า <b>Skill-Chain</b> (a→b→c)</li>
+    <li>chain ที่สร้างแปลงเป็น Workflow spec แล้วรันได้</li>
+  </ol>
+
+  <h3 id="s11-6">11.6 Terminals Cockpit</h3>
+  <p>terminal จริงรันฝั่ง server (ConPTY) ไม่ใช่แค่ mock ฝั่ง browser — session ถูกเก็บฝั่ง server</p>
+  <pre class="diagram"><code>┌──────────┐    ┌────────────────┐    ┌────────────────┐    ┌──────────────┐    ┌────────────────────┐
+│ + New    │ ─▶ │ server spawns  │ ─▶ │ output streams │ ─▶ │ refresh page │ ─▶ │ client re-fetches  │
+│ terminal │    │ ConPTY session │    │ to pane        │    │              │    │ sessions           │
+│          │    │                │    │                │    │              │    │ (server-persisted) │
+└──────────┘    └────────────────┘    └────────────────┘    └──────────────┘    └────────────────────┘</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>กด <code>+ New terminal</code></li>
+    <li>server spawn session ConPTY จริงฝั่ง server (ไม่ใช่ฝั่ง browser)</li>
+    <li>output ของ session สตรีมเข้ามาที่ pane บนจอ</li>
+    <li>รีเฟรชหน้าเว็บ → client จะ re-fetch รายชื่อ session ที่ <b>เก็บไว้ฝั่ง server</b></li>
+  </ol>
+  <div class="note">เก็บไว้ฝั่ง server แปลว่า session ไม่ได้ผูกกับ browser tab เดียว — เอกสารนี้ยังไม่ยืนยันเงื่อนไข "รอดทุกกรณีของการรีเฟรช" แบบทดสอบครบทุกเคส ให้ยึดคำอธิบายนี้เป็นหลัก</div>
+
+  <h3 id="s11-7">11.7 Provider Connect</h3>
+  <p>เชื่อม LLM provider ให้ opencode ใช้ได้ทันที โดยเขียน <code>auth.json</code> แบบปลอดภัย (ดูรายละเอียดเต็มในข้อ 5)</p>
+  <pre class="diagram"><code>┌─────────────────┐    ┌───────────────┐
+│ load catalog    │ ─▶ │ pick provider │
+│ (150 providers) │    │               │
+└─────────────────┘    └───────────────┘
+                              │
+             ┌────────────────┴─────────────────┐
+             ▼                                    ▼
+      API-key field                "Login in Terminal" (OAuth)
+             │                                    │
+             └────────────────┬───────────────────┘
+                               ▼
+┌──────────────────────┐    ┌─────────────────┐
+│ writes OpenCode      │ ─▶ │ Connected badge │
+│ auth.json            │    │                 │
+│ (atomic, serialized) │    │                 │
+└──────────────────────┘    └─────────────────┘</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>เปิด <b>Settings</b> → โหลด catalog (150 providers)</li>
+    <li>เลือก provider ที่ต้องการ</li>
+    <li>กรอกช่อง <b>API-key</b> แล้วบันทึก หรือกด <b>"Login in Terminal"</b> สำหรับ provider แบบ OAuth</li>
+    <li>ระบบเขียนลง OpenCode <code>auth.json</code> แบบ atomic + serialized (กันเขียนชนกัน ไม่ทับของเดิม)</li>
+    <li>เห็น badge <b>Connected</b> เมื่อสำเร็จ</li>
+  </ol>
+
+  <h3 id="s11-8">11.8 Worktree แยกงาน + Diff ที่ Gate (Superset)</h3>
+  <p>ทุก task แยก git worktree/branch ของตัวเองได้ แล้วเอา diff มาโชว์ตรงจุดขออนุมัติ</p>
+  <pre class="diagram"><code>┌──────┐    ┌───────────────┐    ┌───────────────────────┐    ┌──────────────────┐    ┌───────────────┐    ┌─────────────────┐
+│ task │ ─▶ │ worktree POST │ ─▶ │ isolated git worktree │ ─▶ │ git-status /     │ ─▶ │ reviewable at │ ─▶ │ worktree DELETE │
+│      │    │               │    │ + branch              │    │ git-diff surface │    │ approval gate │    │ cleans up       │
+│      │    │               │    │ agentstown/task-&lt;id&gt;  │    │ the diff         │    │               │    │                 │
+└──────┘    └───────────────┘    └───────────────────────┘    └──────────────────┘    └───────────────┘    └─────────────────┘</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>จาก task เรียกสร้าง worktree (<code>worktree POST</code>)</li>
+    <li>ระบบสร้าง git worktree แยกต่างหาก พร้อม branch ชื่อ <code>agentstown/task-&lt;id&gt;</code></li>
+    <li><code>git-status</code> / <code>git-diff</code> ดึง diff ของงานในนั้นมาแสดง</li>
+    <li>diff นี้ใช้รีวิวได้ตรง approval gate</li>
+    <li>เสร็จงานแล้วเรียก <code>worktree DELETE</code> เพื่อล้าง worktree ทิ้ง</li>
+  </ol>
+
+  <h3 id="s11-9">11.9 Automations</h3>
+  <p>สคริปต์ผูก lifecycle event หรือ cron — บันทึกแล้ว <b>ปิดโดย default</b> ต้องเปิดเองถึงจะทำงาน โดย cron รองรับ <code>command</code>, <code>orchestrator-tick</code> และ <code>workflow-rerun</code></p>
+  <pre class="diagram"><code>lifecycle script                    cron expression
+(event e.g. worktree.create)   OR   (schedule)
+        │                                │
+        └────────────────┬───────────────┘
+                          ▼
+                     validated
+                          │
+                          ▼
+             stored (default-off)
+                          │
+        ┌─────────────────┼──────────────────┐
+        ▼                 ▼                  ▼
+   fires on event   fires on cron       fires on manual
+                      schedule               run</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>สร้าง automation แบบ lifecycle script (ผูกกับ event เช่น <code>worktree.create</code>) หรือแบบ cron expression</li>
+    <li>ถ้าเลือก <code>workflow-rerun</code> ให้ระบุ Workflow ID, runtime และเลือก Dry run สำหรับรอบตรวจสอบ</li>
+    <li>ระบบ validate ก่อนบันทึก และเก็บไว้แบบ <b>default-off</b></li>
+    <li>Dry run โหลด workflow และแสดง reproduce/spawn payload โดยไม่สร้าง task</li>
+    <li>Live run สร้าง Mission Board task ID ที่ไม่ชนกัน แล้วส่ง workflow เข้า orchestrator</li>
+    <li>ถ้า spawn ล้มเหลว ระบบเก็บ task เป็น failed/blocked พร้อม error, run log, reproduce และ dry-run payload</li>
+  </ol>
+  <div class="note">UI/API สำหรับตั้งเวลา rerun ใช้ได้แล้ว ส่วนคำสั่งภาษาธรรมชาติให้ agent สร้าง schedule และ webhook ยังเป็น backlog</div>
+
+  <h3 id="s11-10">11.10 Team Chat Cowork</h3>
+  <p>เมนู <code>/</code> ในแชตเรียก skill/workflow ได้ตรง ๆ พร้อมแนบรูปหรือขอเจนสื่อ</p>
+  <pre class="diagram"><code>type "/" ─▶ menu of skills + workflows
+                    │
+   ┌────────────────┼──────────────────────┐
+   ▼                ▼                      ▼
+workflow        attach image         request media
+triggers a      to the chat          generation
+plan-run                             (chat-generate)
+   │                │                      │
+   └────────────────┴──────────┬───────────┘
+                                ▼
+                          result bubble</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>พิมพ์ <code>/</code> ในกล่องแชต</li>
+    <li>เลือกจากเมนู skill หรือ workflow ที่ขึ้นมา</li>
+    <li>เลือก workflow → เริ่ม plan-run, หรือแนบรูปภาพเข้าแชต, หรือขอเจนสื่อ (chat-generate)</li>
+    <li>ผลลัพธ์กลับมาเป็น bubble ในแชต</li>
+  </ol>
+  <div class="note">runtime/model ต้องแสดงตรงกับค่าที่ส่งจริง ปุ่ม Stop จะไม่รายงานว่า cancelled จนกว่าจะอ่านสถานะยืนยันได้ และ corrupt legacy state จะถูกเก็บ byte-exact ก่อนเปิดแชตใหม่ที่เขียนได้</div>
+
+  <h3 id="s11-11">11.11 ภาพรวมสถานะ Runtime (ตัวไหนต่อได้จริง)</h3>
+  <p>สถานะจริงของแต่ละ runtime ณ ตอนนี้ — ใช้ตารางนี้ตัดสินใจว่าจะเชื่อมตัวไหนก่อน</p>
+  <table>
+    <tr><th>สถานะ</th><th>runtime</th></tr>
+    <tr><td><span class="pill ok">Live</span></td><td><code>openclaw</code>, <code>claude</code>, <code>codex</code>, <code>opencode</code>, <code>ollama</code>, <code>grok</code>, <code>hermes</code>, <code>notebooklm</code></td></tr>
+    <tr><td><span class="pill warnp">ต้อง login ก่อน</span></td><td><code>copilot</code></td></tr>
+    <tr><td><span class="pill">mock</span></td><td><code>acp</code></td></tr>
+    <tr><td><span class="pill">ยังไม่ต่อ chat</span></td><td><code>gemini</code> (detection-level เท่านั้น)</td></tr>
+    <tr><td><span class="pill">พังบางเครื่อง</span></td><td><code>aider</code> (Python 3.13 ตัด <code>audioop</code>)</td></tr>
+    <tr><td><span class="pill">ติดตั้งเอง</span></td><td><code>goose</code>, <code>cursor</code></td></tr>
+  </table>
+
+  <h3 id="s11-12">11.12 MCP Server</h3>
+  <p>client ภายนอกต่อเข้า AgentsTown MCP แล้วเรียก tool ที่แก้ state ชุดเดียวกับที่ UI อ่าน — ไม่ใช่ shadow state แยกกัน</p>
+  <pre class="diagram"><code>┌──────────────┐    ┌──────────────┐    ┌──────────────┐    ┌──────────────────┐
+│ external MCP │ ─▶ │ tools/list = │ ─▶ │ calls        │ ─▶ │ mutates the same │
+│ client       │    │ 24 tools     │    │ agentstown_* │    │ JSON stores the  │
+│              │    │              │    │              │    │ UI reads         │
+└──────────────┘    └──────────────┘    └──────────────┘    └──────────────────┘</code></pre>
+  <p><b>วิธีใช้:</b></p>
+  <ol>
+    <li>เชื่อม MCP client ภายนอก (เช่น Claude Desktop/Code, Codex) เข้ากับ agentstown MCP server</li>
+    <li>เรียก <code>tools/list</code> จะเห็น <b>24 tools</b></li>
+    <li>เรียกใช้ tool ชื่อ <code>agentstown_*</code> ตามต้องการ</li>
+    <li>tool เหล่านี้แก้ JSON store ชุดเดียวกับที่ UI อ่าน (เช่น <code>mission-board.json</code>) — เปลี่ยนแล้วเห็นผลใน UI ทันที</li>
+  </ol>
+
+  <h2 id="s12">12. หน้าจอทั้งหมด (Screen Reference — 19 หน้า)</h2>
+  <p class="lead">Control Deck ทั้งหมด 19 หน้า จัดกลุ่ม Workspace / Capability / System — นี่คือรายการอ้างอิงย่อ (รายละเอียดเต็มต่อหน้าอยู่ข้อ 6)</p>
+  <table>
+    <tr><th>หน้าจอ</th><th>หน้าที่ (บรรทัดเดียว)</th><th>กลุ่มใน nav</th></tr>
+    <tr><td><b>Mission Board</b></td><td>บอร์ด kanban + timeline ของ task, sync กับ Google Tasks</td><td>Workspace</td></tr>
+    <tr><td><b>Organization</b></td><td>ผังองค์กรหลายบริษัท: org chart, goals, budgets, governance</td><td>Workspace</td></tr>
+    <tr><td><b>Team Chat</b></td><td>แชทหลาย runtime พร้อมเมนู slash + แนบรูป/เจนสื่อ</td><td>Workspace</td></tr>
+    <tr><td><b>Agents</b></td><td>รายชื่อ/จัดการ agent roster</td><td>Workspace</td></tr>
+    <tr><td><b>Skills</b></td><td>รวม skill ข้ามค่าย + sync-to-all + skill-chain</td><td>Capability</td></tr>
+    <tr><td><b>Templates</b></td><td>สร้าง agent จาก template สำเร็จรูป</td><td>Capability</td></tr>
+    <tr><td><b>Workflow</b></td><td>canvas ลากวาง node → export skill หรือรันเป็น plan</td><td>Capability</td></tr>
+    <tr><td><b>Integration Center</b></td><td>inventory MCP/plugin/connector แบบ read-only + refresh status</td><td>Capability</td></tr>
+    <tr><td><b>Dashboard</b></td><td>KPI + job feed ของ orchestrator</td><td>System</td></tr>
+    <tr><td><b>Operations</b></td><td>รันคำสั่ง/preset CLI แบบ one-shot</td><td>System</td></tr>
+    <tr><td><b>Codebox</b></td><td>sandbox โค้ดหลาย runtime พร้อม preview</td><td>System</td></tr>
+    <tr><td><b>Updates</b></td><td>OTA แบบ signed A/B + ฟีดข่าว/changelog</td><td>System</td></tr>
+    <tr><td><b>Memory Palace</b></td><td>Git-for-memory พร้อมมุมมอง graph/cards/vault</td><td>System</td></tr>
+    <tr><td><b>Rooms</b></td><td>แดชบอร์ดตาม resource-partition ของ workspace</td><td>System</td></tr>
+    <tr><td><b>Runtimes</b></td><td>ตรวจสถานะ CLI ทุกตัว + คุมโมเดล Ollama</td><td>System</td></tr>
+    <tr><td><b>Terminals</b></td><td>cockpit ConPTY จริง, session เก็บฝั่ง server</td><td>System</td></tr>
+    <tr><td><b>Automations</b></td><td>lifecycle script + cron command/tick/workflow-rerun, ปิดโดย default</td><td>System</td></tr>
+    <tr><td><b>Manual</b></td><td>คู่มือหน้านี้เอง (viewer ในแอป)</td><td>System</td></tr>
+    <tr><td><b>Settings</b></td><td>provider connect / OAuth / config</td><td>System</td></tr>
+  </table>
+
+  <h2 id="s13">13. Physical World</h2>
+  <div class="note warn"><b>สถานะปัจจุบัน: simulation write + Edge read-only</b> — ยังไม่มี ROS 2/vendor adapter หรือ actuator write path และปุ่ม hardware deployment ถูกล็อกไว้โดยตั้งใจ</div>
+  <p>เปิด <code>/physical.html</code> เพื่อใช้ 7 workspace: Factory, Humanoid 3D, Simulation, RL Lab, Fleet, Safety และ Replay</p>
+  <ol>
+    <li>เริ่มที่ <b>Factory</b> เพื่อเลือก simulated robot, สร้าง typed mission และ validate</li>
+    <li>ใช้ <b>Humanoid 3D</b> เพื่อ inspect หุ่นหลายตัว/42 joints และเพิ่ม pose เข้า mission</li>
+    <li>ใช้ <b>Simulation</b> เพื่อ queue/run/step/pause/cancel แล้วสร้าง evidence</li>
+    <li>ใช้ <b>RL Lab</b> ตั้ง seed/episodes และ register เฉพาะ policy ที่ผ่าน gate</li>
+    <li>ใช้ <b>Fleet/Safety</b> อ่าน source/freshness/telemetry/audit จาก Edge แบบ GET-only</li>
+    <li>ใช้ <b>Replay</b> import/verify/export หลักฐานโดยไม่มี actuation</li>
+    <li>ติดตาม roadmap ใน Mission Board ด้วย task prefix <code>ATN-PW-</code></li>
+    <li>ห้าม bypass hardware lock; การต่อหุ่นจริงต้องผ่าน read-only, shadow, edge admission และ controlled pilot</li>
+  </ol>
+  <p><b>ทดลอง mock Edge โดยไม่ต่อหุ่นจริง:</b></p>
+  <pre><code>npm run physical:edge</code></pre>
+  <p>Edge bind เฉพาะ <code>127.0.0.1:4721</code> และเริ่มแบบ <code>read-only</code> ส่วน OpenClaw plugin มีเฉพาะ read/proposal tools; proposal ไม่ใช่ actuator command หรือ hardware E-stop</p>
+  <p><b>ชุดทดสอบ:</b></p>
+  <pre><code>npm run qa:physical-q-learning
+npm run qa:physical-native-simulation
+npm run qa:physical-robot-connection
+npm run qa:physical-humanoid-3d
+npm run qa:physical-operations
+npm run qa:physical-edge-client
+npm run qa:physical-humanoid-3d-browser
+npm run qa:physical-workspaces-browser
+npm run qa:physical-edge
+npm run qa:physical-plugin
+npm run qa:physical-all
+npm --prefix plugins/agentstown-physical-world run plugin:validate</code></pre>
+  <p>คำสั่ง browser QA ต้องมี dev server ทำงานที่ <code>127.0.0.1:4717</code> ก่อน</p>
+  <p>คู่มือฉบับละเอียดสำหรับทีมพัฒนาและผู้ควบคุมอยู่ที่ <code>docs/physical-world-manual-th.md</code></p>
+
+  <h2 id="cloud-core-v3">Cloud Workspace v3 — Implementation Preview</h2>
+  <p>หน้า Billing แยกสิทธิ์ปัจจุบันจากลิงก์ Checkout ขีดจำกัดแพ็กไม่ใช่ยอดใช้งานจริง หากบริการไม่ส่งยอดใช้งานจะแสดงว่ายังไม่ทราบ ราคา สกุลเงิน รอบชำระและนโยบายต้องยืนยันก่อนเปิด Checkout กดโหลดแพ็กและสิทธิ์ใหม่ได้โดยไม่ล้าง draft; URL กลับจาก Stripe ไม่ใช่หลักฐานว่าชำระแล้ว</p>
+  <p>หน้า Cloud แยกเมนู Overview, Work, Handoffs &amp; Recovery, AI Connections, Billing และ Settings แล้ว เลือกโปรเจกต์จะเข้าสู่ Work; สลับเมนูโดยไม่ล้าง draft บนมือถือกดสร้าง/เลือกรายการเพื่อเข้า editor และกลับไปรายการได้ การเชื่อม AI และ Checkout ไม่ใช่ขั้นตอนบังคับก่อนงานแรก แต่สิทธิ์บันทึกยังตรวจโดยเซิร์ฟเวอร์จริง</p>
+  <p>เปิด <a href="/cloud">Cloud Workspace</a> จาก Control Deck ที่พอร์ต 4718 ใส่ URL backend Enixera แล้วสมัคร/เข้าสู่ระบบ เลือกองค์กรและโปรเจกต์ บันทึกเวอร์ชัน สร้าง checkpoint และยืนยันก่อนกู้คืน Token และรหัสผ่านไม่เก็บใน browser storage เมื่อ reload ต้องเข้าสู่ระบบใหม่</p>
+  <p>ต้องตั้งค่า backend MongoDB transaction และนโยบายสิทธิ์ใช้งานก่อน Checkout ไม่เปิดจนกว่าจะกำหนด Stripe Price ID ของแพ็กที่อนุมัติแล้ว วิธีติดตั้งอยู่ใน <code>docs/cloud-workspace-operator-guide.md</code></p>
+  <div class="note warn"><b>สถานะ: roadmap / build ยังไม่ผ่าน release gate</b> — การ build ผ่าน, เชื่อม MCP ได้ หรือสร้าง Stripe Checkout URL ได้ ไม่ใช่หลักฐาน production acceptance</div>
+  <p>Cloud Core v3 คือชั้นเก็บ project, task, file, Skill version, checkpoint, handoff และ restore ของบริการ AgentsTown เพื่อให้ AI client ที่ผ่านการทดสอบทำงานต่อบน revision เดียวกัน โดยนำ account/commerce ของ Enixera และสัญญา state/MCP ของ AgentsTown มาปรับใช้หลังปิดช่องโหว่สิทธิ์</p>
+  <ul>
+    <li>ทุก record และทุก job ต้องตรวจ organization/project membership ฝั่ง server</li>
+    <li>checkpoint เก็บเฉพาะ service-owned revisions ที่ commit สำเร็จ ไม่ดึง provider chat history/memory อัตโนมัติ</li>
+    <li>MVP ไม่รันโมเดล browser terminal หรือ arbitrary code ของลูกค้าบน cloud</li>
+    <li>Bot, Voice, Movie Unit และ operator console ในเครื่องยังคงอยู่ ไม่ถูกแทนที่</li>
+    <li>ซื้อผ่านเว็บภาษาอังกฤษ + Stripe แพ็กเดิมก่อน; cloud price แยกจาก local license และยังไม่ตั้งราคาใหม่</li>
+  </ul>
+  <p>อ่าน <code>docs/agentstown-cloud-core-design-v3.md</code>, <code>docs/agentstown-international-sales-plan-v3.md</code> และ <code>docs/gsd/2026-10-05-agentstown-cloud-core-v3/</code></p>
+  <p>เส้นทางลูกค้าจริง ผล UI smoke ล่าสุด และ checklist ก่อนเปิดขายอยู่ที่ <code>docs/cloud-launch-real-e2e-use-flow.md</code> โดยแยก PASS / BLOCKED / NOT RUN และไม่ใช้ fixture แทน Google, Stripe หรือ production acceptance</p>
+  <div class="note"><b>Owner authorization:</b> เจ้าของอนุมัติการพัฒนาและ feature branch แล้ว ข้อความสิทธิ์เดิมยังคงอยู่ ก่อนเปิดขายสาธารณะต้องกำหนดข้อกำหนด hosted service กับ distribution package ให้ชัด ไม่ใช่เหตุให้หยุดงานพัฒนาที่อนุมัติแล้ว</div>
+
+  <hr/>
+  <p><b>Manual</b><br/>คู่มือฉบับเต็ม — setup, เชื่อม runtime ทุกตัว, วิธีใช้ทุกหน้าจอ.<br/>English manual <code>docs/manual-en.md</code> · คู่มือไทย <code>docs/manual-th.md</code> / <code>docs/manual-th.html</code> · Cloud Core v3 <code>docs/agentstown-cloud-core-design-v3.md</code> · Physical World <code>docs/physical-world-manual-th.md</code> · Organization Board plan <code>docs/agent-organization-board-plan.md</code></p>
+  <h2 id="visual-menu-guide">🖼 คู่มือการใช้งานทีละเมนู (Video Walkthrough + 10 หน้าจอจริง)</h2>
+  <p>ดูวิดีโอทัวร์ครบทั้ง <b>10 เมนูหลัก</b> พร้อมปุ่มกดข้ามตอนด้านล่าง (หรือเลื่อนดูภาพหน้าจอจริงทีละเมนูพร้อมคำอธิบายด้านล่างต่อได้เลย)</p>
+
+  <div class="manual-video-card" id="manual-video-walkthrough">
+    <div class="manual-video-head">
+      <strong>🎬 Clipy Interactive Walkthrough — AgentsTown v0.3.14 (ครบทุกเมนูหลัก · กดปุ่มข้ามตอนด้านล่าง)</strong>
+      <a class="manual-shot-link" href="../assets/manual/agentstown-all-menus-walkthrough_v1.mp4" download>⬇ ดาวน์โหลด MP4</a>
+    </div>
+    <div class="manual-video-wrap">
+      <video id="atn-manual-video" controls preload="metadata" poster="../assets/manual/05-connectors-marketplace.png">
+        <source src="../assets/manual/agentstown-all-menus-walkthrough_v1.mp4" type="video/mp4"/>
+        <track kind="subtitles" srclang="th" label="ไทย (Chapters)" src="../assets/manual/agentstown-all-menus-walkthrough_v1.vtt" default/>
+      </video>
+    </div>
+    <div class="manual-chapters" id="atn-manual-chapters">
+      <button type="button" class="manual-ch-btn active" onclick="atnJumpManualVideo(2,this)"><span class="manual-ch-ts">00:02</span> 01 · Bot แชต</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(5,this)"><span class="manual-ch-ts">00:05</span> 02 · Bot Connectors</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(10,this)"><span class="manual-ch-ts">00:10</span> 03 · Library</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(27,this)"><span class="manual-ch-ts">00:27</span> 04 · Mission Board</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(32,this)"><span class="manual-ch-ts">00:32</span> 05 · Connectors 25+</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(38,this)"><span class="manual-ch-ts">00:38</span> 06 · Usage &amp; Cost</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(43,this)"><span class="manual-ch-ts">00:43</span> 07 · Run Inspector</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(48,this)"><span class="manual-ch-ts">00:48</span> 08 · Org &amp; ROI</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(53,this)"><span class="manual-ch-ts">00:53</span> 09 · Memory Palace</button>
+      <button type="button" class="manual-ch-btn" onclick="atnJumpManualVideo(59,this)"><span class="manual-ch-ts">00:59</span> 10 · Enixera-DB Studio</button>
+    </div>
+  </div>
+  <script>
+    function atnJumpManualVideo(sec, btn) {
+      var v = document.getElementById('atn-manual-video');
+      if (v) {
+        v.currentTime = Number(sec) || 0;
+        var p = v.play();
+        if (p && typeof p.catch === 'function') p.catch(function(){});
+      }
+      document.querySelectorAll('#atn-manual-chapters .manual-ch-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
+    }
+  </script>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">01</span> AgentsTown Bot — หน้าแชตสั่งงาน AI หลัก</span><a class="manual-shot-link" href="/bot" target="_top">/bot ↗</a></div>
+    <img src="../assets/manual/01-bot-chat.png" alt="AgentsTown Bot Chat Interface" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> สั่งงานบอทหลายเซสชันพร้อมกัน (Main + Sub-sessions), แนบรูปสกรีนช็อต <code>Ctrl+V</code> สูงสุด 12 MB, สลับมุมมอง <strong>💬 แชต ↔ 🕒 Timeline</strong>, ดู <strong>Live Activity Log</strong>, กดเปิดไฟล์ที่บอทแก้แบบ <strong>Webview / Diff / Source</strong> (<code>📄 เปิดดู ↗</code>) และดู <strong>Context / Token / USD Cost</strong> สดๆ ที่แถบด้านล่าง</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">02</span> Bot Connectors Shortcut — เชื่อมตัวเชื่อมต่อจากหน้าแชต</span><a class="manual-shot-link" href="/bot" target="_top">/bot → 🔌 Connectors ↗</a></div>
+    <img src="../assets/manual/02-bot-connectors.png" alt="Bot In-Chat Connectors Marketplace Modal" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> กดปุ่มลัด <strong>🔌 Connectors</strong> ข้าง <code>MCP Plugins</code> เพื่อเปิด Marketplace 25 ตัวเชื่อมต่อทันทีโดยไม่ต้องออกจากหน้าแชต — กด <code>+</code> เชื่อมต่อ Google Workspace, LINE OA, Telegram, Discord, Shopify, BigQuery, GitHub, Cloudflare ได้ใน 1 คลิก</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">03</span> Library — คลังไฟล์ สื่อ โปรเจกต์ และแอป</span><a class="manual-shot-link" href="/bot" target="_top">/bot → Library ↗</a></div>
+    <img src="../assets/manual/03-bot-library.png" alt="AgentsTown Bot Library" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> รวมไฟล์อัปโหลด, รูป/วิดีโอ, โปรเจกต์ใน Workspace และเอกสารจาก <code>docs/</code> + <code>AgensTown-v2-data/docs/</code> ค้นหาชื่อไฟล์ได้ทันที พร้อมปุ่มเปิดไฟล์ใน Finder/Explorer หรือแนบเข้าแชต</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">04</span> Mission Board — กระดานวางแผนงานและติดตามคิว</span><a class="manual-shot-link" href="/manage/?view=board" target="_top">/manage/?view=board ↗</a></div>
+    <img src="../assets/manual/04-mission-board.png" alt="AgentsTown Mission Board" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> แตกงานเป็น Parent + Subtasks, ดูมุมมอง <strong>Board / Timeline / Links / Graph / Tree</strong>, คุมสถานะ <code>todo → doing → review → done</code>, ตั้ง Sprint/DoD และซิงก์เป็นไฟล์ Markdown ลง Obsidian Second Brain อัตโนมัติ</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">05</span> Connectors Marketplace — ศูนย์เชื่อมต่อกลาง 5 หมวด</span><a class="manual-shot-link" href="/manage/?view=integrations" target="_top">/manage/?view=integrations ↗</a></div>
+    <img src="../assets/manual/05-connectors-marketplace.png" alt="Connectors Marketplace in Control Deck" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> หน้าจัดการตัวเชื่อมต่อแบบ 2 คอลัมน์ แยกแท็บ <strong>Marketplace | Installed</strong> พร้อมค้นหาและเมนู <code>⋮</code> (ทดสอบการเชื่อมต่อ / ตั้งค่า Key / ถอดออก) ใช้ฐานข้อมูล Enixera-DB เดียวกับ <code>@agentstown/bot-sdk</code> (<code>bot.connectors</code>)</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">06</span> Usage / Token Monitor — ติดตาม Token และค่าใช้จ่าย USD</span><a class="manual-shot-link" href="/manage/?view=usage" target="_top">/manage/?view=usage ↗</a></div>
+    <img src="../assets/manual/06-usage-monitor.png" alt="Usage and Token Monitor" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> สรุปยอด Input / Output / Total Token และ <strong>Est. Cost (USD)</strong> ทั้งระดับ Task และตาราง <strong>Bot &amp; Session Ledger</strong> ซิงก์อัตโนมัติจากทุกคำสั่งที่รันใน <code>/bot</code></figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">07</span> Harness Run Inspector — ตรวจสอบ Log และ Event Timeline</span><a class="manual-shot-link" href="/manage/?view=runs" target="_top">/manage/?view=runs ↗</a></div>
+    <img src="../assets/manual/07-run-inspector.png" alt="Harness Run Inspector" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> ตรวจสอบประวัติการรันทุกเซสชัน (<code>run_created → status_changed → usage_reported</code>) สอดคล้องกับ Activity Log ใน <code>/bot</code> แบบ 1-ต่อ-1 สามารถกด Resume session หรือตรวจสอบหลักฐานการรันย้อนหลังได้</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">08</span> Organization &amp; ROI — โครงสร้างทีม Agent และความคุ้มค่า</span><a class="manual-shot-link" href="/manage/?view=org" target="_top">/manage/?view=org ↗</a></div>
+    <img src="../assets/manual/08-organization-roi.png" alt="Organization Chart and ROI" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> ดูผังองค์กรเอเจนต์, บทบาท, งบประมาณ และรายงาน <strong>Token Usage &amp; ROI Outcomes</strong> จากใบเสร็จการใช้งานจริงของแต่ละบอท</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">09</span> Memory Palace — คลังความจำระยะยาวและ Obsidian Sync</span><a class="manual-shot-link" href="/manage/?view=memory" target="_top">/manage/?view=memory ↗</a></div>
+    <img src="../assets/manual/09-memory-palace.png" alt="Memory Palace" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> จัดเก็บความจำแบบมี Snapshot/Branch/Rollback และซิงก์ 2 ทางกับโฟลเดอร์ <code>mem/</code> เพื่อเปิดดูและแก้ไขต่อใน Obsidian ได้ทันที</figcaption>
+  </figure>
+
+  <figure class="manual-shot">
+    <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">10</span> Enixera-DB Studio — จัดการฐานข้อมูล NoSQL / SQL / KV</span><a class="manual-shot-link" href="/api/enixera-db/studio" target="_top">/api/enixera-db/studio ↗</a></div>
+    <img src="../assets/manual/10-enixera-db-studio.png" alt="Enixera-DB Studio" loading="lazy"/>
+    <figcaption><strong>ใช้ทำอะไร:</strong> หน้าต่างจัดการฐานข้อมูลในเครื่องสไตล์ Supabase — ดู/แก้ตาราง Collection (<code>bot_mcp_plugins</code>, <code>bot_usage_ledger</code>, <code>library_items</code>), รัน SQL Workbench, ดู ER Schema และ KV Cache</figcaption>
+  </figure>
+
+  <h2 id="connectors-marketplace">15. Connectors Marketplace, SDK (<code>bot.connectors</code>) &amp; Unified Telemetry (v0.3.13)</h2>
+  <p>เชื่อมต่อบริการภายนอกได้ 1 คลิกจากทั้ง <b>ศูนย์เชื่อมต่อ (<code>/manage/?view=integrations</code>)</b> และปุ่มลัด <b>🔌 Connectors</b> ในหน้าแชต <b><code>/bot</code></b> โดยตรง ซิงก์ลง <b>Enixera-DB (<code>bot_mcp_plugins</code>)</b> ชุดเดียวกับ <code>@agentstown/bot-sdk</code></p>
+  <ul>
+    <li><b>Google Workspace:</b> Google Drive, Google Docs, Google Sheets, Gmail, Google Slides, Google Calendar</li>
+    <li><b>Build &amp; Developer Tools:</b> GitHub, Cloudflare, Chrome DevTools, Gemini API, Clipy CLI &amp; MCP, Custom MCP Server</li>
+    <li><b>AgentsTown &amp; Enixera Core:</b> AgentsTown Mission Board, Enixera-DB NoSQL, Enixera SecGuard, Obsidian Second Brain</li>
+    <li><b>Productivity &amp; Social:</b> Notion, n8n Workflows, Facebook Page (Official Meta Graph API), Canva</li>
+    <li><b>Messaging, Commerce &amp; Data:</b> LINE Official Account, Telegram Bot, Discord, Shopify, Google BigQuery</li>
+  </ul>
+  <p><b>ใช้งานผ่าน SDK (<code>@agentstown/bot-sdk</code>):</b> เรียก <code>bot.connectors.catalog()</code>, <code>connect(id, config)</code>, <code>test(id)</code>, <code>disconnect(id)</code> และ <code>register(def)</code> เพื่อเพิ่มตัวเชื่อมต่อใหม่เข้า Marketplace ได้ทันที</p>
+  <p><b>Unified Telemetry &amp; Bot UX (v0.3.13):</b> Activity Timeline, Token Count และประมาณการค่าใช้จ่าย (USD) ใน <code>/bot</code> ซิงก์ตรงกับ <b>Harness Run Inspector</b> (<code>/manage/?view=runs</code>), <b>Usage / Token Monitor</b> (<code>/manage/?view=usage</code>) และ <b>Organization ROI</b> (<code>/manage/?view=org</code>) พร้อมปุ่มคลิกเปิดไฟล์ในแชต (<b>📄 เปิดดู ↗</b> → Webview / Diff / Source / เปิดในเครื่อง), รองรับวางรูปสกรีนช็อตสูงสุด <b>12 MB</b> และค้นหาเอกสารใน <code>docs/</code> + <code>AgensTown-v2-data/docs/</code> จากหน้า <b>Library</b></p>
+
+  <p class="foot">AgentsTown — ผลิตโดย nattsu · จัดทำเพื่อใช้แจกนักเรียนคอร์สเท่านั้น · อนุญาตให้ใช้ส่วนตัว ห้ามนำไปแสวงหาผลประโยชน์หรือขายต่อ</p>
+</main>
+</div>
+<script>
+(function(){
+  var STORAGE_KEY = 'agentstown.manual.lang';
+  var PHRASE_MAP = [
+    ['คู่มือทีละเมนู (10 หน้าจอ)', 'Visual Menu Guide (10 Screens)'],
+    ['เมนู Mission Board', 'Mission Board Menu'],
+    ['วิธีเชื่อมต่อโมเดล', 'Model Connection Guide'],
+    ['คู่มือการใช้งานทีละเมนู (Video Walkthrough + 10 หน้าจอจริง)', 'Visual Menu-by-Menu Guide (Video Walkthrough + 10 Live Screens)'],
+    ['ดูวิดีโอทัวร์ครบทั้ง 10 เมนูหลัก พร้อมปุ่มกดข้ามตอนด้านล่าง (หรือเลื่อนดูภาพหน้าจอจริงทีละเมนูพร้อมคำอธิบายด้านล่างต่อได้เลย)', 'Watch the complete 10-menu walkthrough video with chapter jump buttons below, or scroll through each live screenshot and guide.'],
+    ['Clipy Interactive Walkthrough — AgentsTown v0.3.14 (ครบทุกเมนูหลัก · กดปุ่มข้ามตอนด้านล่าง)', 'Clipy Interactive Walkthrough — AgentsTown v0.3.14 (All 10 Core Menus · Click Chapters Below)'],
+    ['ดาวน์โหลด MP4', 'Download MP4'],
+    ['01 · Bot แชต', '01 · Bot Chat'],
+    ['AgentsTown Bot — หน้าแชตสั่งงาน AI หลัก', 'AgentsTown Bot — Primary AI Command Chat'],
+    ['Bot Connectors Shortcut — เชื่อมตัวเชื่อมต่อจากหน้าแชต', 'Bot Connectors Shortcut — Connect Apps Right from Chat'],
+    ['Library — คลังไฟล์ สื่อ โปรเจกต์ และแอป', 'Library — Files, Media, Projects & Apps Hub'],
+    ['Mission Board — กระดานวางแผนงานและติดตามคิว', 'Mission Board — Planning Kanban & Agent Queue'],
+    ['Connectors Marketplace — ศูนย์เชื่อมต่อกลาง 5 หมวด', 'Connectors Marketplace — 25 Connectors Across 5 Shelves'],
+    ['Usage / Token Monitor — ติดตาม Token และค่าใช้จ่าย USD', 'Usage / Token Monitor — Real-Time Tokens & USD Cost'],
+    ['Harness Run Inspector — ตรวจสอบ Log และ Event Timeline', 'Harness Run Inspector — Unified Logs & Event Timeline'],
+    ['Organization & ROI — โครงสร้างทีม Agent และความคุ้มค่า', 'Organization & ROI — Agent Org Chart & ROI Outcomes'],
+    ['Memory Palace — คลังความจำระยะยาวและ Obsidian Sync', 'Memory Palace — Long-Term Memory & Obsidian 2-Way Sync'],
+    ['Enixera-DB Studio — จัดการฐานข้อมูล NoSQL / SQL / KV', 'Enixera-DB Studio — Embedded NoSQL / SQL / KV Workbench'],
+    ['ใช้ทำอะไร:', 'What it does:'],
+    ['1. ก่อนเริ่ม', '1. Before You Start'],
+    ['2. ติดตั้งและรัน', '2. Install & Run'],
+    ['3. Base config', '3. Base Configuration'],
+    ['4. เชื่อม runtime', '4. Connect Runtimes'],
+    ['5. เชื่อม provider', '5. Connect Providers'],
+    ['6. วิธีใช้แต่ละหน้าจอ', '6. Screen-by-Screen Guide'],
+    ['7. ความปลอดภัย', '7. Security & Safety'],
+    ['8. แก้ปัญหา', '8. Troubleshooting'],
+    ['9. ทดสอบ / QA', '9. Testing / QA'],
+    ['10. ติดตั้งครบชุด', '10. Full Installation'],
+    ['11. ฟีเจอร์เด่น + วิธีใช้', '11. Key Features & Usage'],
+    ['12. หน้าจอทั้งหมด (19)', '12. All Screens (19)'],
+    ['14. Movie Studio — วางแผนและตัดต่อหนังสั้น', '14. Movie Studio — Short Film Planning & Editing'],
+    ['คืออะไร', 'Description'],
+    ['คู่มือฉบับเต็ม — setup, เชื่อม runtime ทุกตัว, วิธีใช้ทุกหน้าจอ.', 'Complete manual — setup, runtime connections, and every screen.'],
+    ['AgentsTown — ผลิตโดย nattsu · จัดทำเพื่อใช้แจกนักเรียนคอร์สเท่านั้น · อนุญาตให้ใช้ส่วนตัว ห้ามนำไปแสวงหาผลประโยชน์หรือขายต่อ', 'AgentsTown — Built by nattsu · Course distribution & personal use license.']
+  ];
+
+  var textSnapshots = [];
+  function collectTextSnapshots() {
+    if (textSnapshots.length) return;
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (!node.parentElement) continue;
+      if (node.parentElement.closest('script, style, code, pre, [data-bg-lang="en"], .global-lang-box')) continue;
+      var orig = node.nodeValue || '';
+      if (!orig.trim()) continue;
+      var matched = PHRASE_MAP.some(function(pair){ return orig.indexOf(pair[0]) >= 0; });
+      if (matched) textSnapshots.push({ node: node, th: orig });
+    }
+  }
+
+  function applyGlobalManualLang(lang) {
+    var target = lang === 'en' ? 'en' : 'th';
+    try { localStorage.setItem(STORAGE_KEY, target); } catch (e) {}
+    document.documentElement.lang = target;
+    document.title = target === 'en' ? 'AgentsTown — Complete User Manual' : 'AgentsTown — คู่มือฉบับเต็ม';
+
+    document.querySelectorAll('[data-global-lang]').forEach(function(btn) {
+      var active = btn.getAttribute('data-global-lang') === target;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('[data-bg-lang]').forEach(function(block) {
+      block.hidden = block.getAttribute('data-bg-lang') !== target;
+    });
+
+    document.querySelectorAll('[data-i18n-en]').forEach(function(el) {
+      if (!el.hasAttribute('data-i18n-th')) el.setAttribute('data-i18n-th', el.textContent || '');
+      el.textContent = target === 'en' ? el.getAttribute('data-i18n-en') : el.getAttribute('data-i18n-th');
+    });
+
+    collectTextSnapshots();
+    textSnapshots.forEach(function(item) {
+      if (target === 'th') {
+        item.node.nodeValue = item.th;
+      } else {
+        var next = item.th;
+        for (var i = 0; i < PHRASE_MAP.length; i++) {
+          if (next.indexOf(PHRASE_MAP[i][0]) >= 0) {
+            next = next.split(PHRASE_MAP[i][0]).join(PHRASE_MAP[i][1]);
+          }
+        }
+        item.node.nodeValue = next;
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-global-lang]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var nextLang = btn.getAttribute('data-global-lang');
+      try { localStorage.setItem(STORAGE_KEY, nextLang); } catch (e) {}
+      if (nextLang === 'en') {
+        var isStatic = /\/manual\/(?:index\.html)?$/i.test(location.pathname) && location.protocol !== 'file:' && location.hostname.indexOf('github.io') >= 0;
+        var isStaticLocal = /index\.html$/i.test(location.pathname);
+        location.href = (isStatic || isStaticLocal ? './en.html' : '/manual?lang=en') + (location.hash || '');
+        return;
+      }
+      applyGlobalManualLang('th');
+    });
+  });
+
+  var urlLang = '';
+  try { urlLang = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
+  var saved = '';
+  try { saved = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
+  applyGlobalManualLang(urlLang || saved || 'th');
+})();
+</script>
+</body>
+</html>
