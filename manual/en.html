@@ -667,6 +667,23 @@ npm run mmm:mock      # regenerate mock fixture (seeded)</code></pre>
 <p><strong>EDL/JSON export:</strong> the EDL has one line per shot (<code>001 AX V C …</code>) — paste it into a Mission Board card where each line maps to one checklist item. The JSON is a full snapshot of the project.</p>
 <p><strong>Persistence note:</strong> everything autosaves to browser <strong>localStorage</strong> (key <code>agentstown.movieStudio.v1</code>) on every edit — a first run with no saved data seeds the <code>ร้านชำยามเช้า</code> demo project.</p>
 <p>Verify with: <code>node scripts/qa-movie-studio-unit.mjs</code></p>
+<hr/>
+<h2 id="s16">16. How to Connect &amp; Call Mission Board MCP</h2>
+<p>To connect any external AI coding agent (<strong>Antigravity, Claude Code, Codex, Cursor, OpenClaw, Cowork</strong>) to <strong>AgentsTown Mission Board</strong> (<code>http://localhost:4718/manage/</code> or <code>:4717</code> depending on your active port) and enforce the Plan-First workflow, copy and paste the prompt below directly to your agent:</p>
+<h3 id="copy-paste-setup-skill-prompt">Copy-Paste Setup &amp; Skill Prompt</h3>
+<pre><code>Please install the AgentsTown MCP for http://localhost:4718/manage/ (or http://localhost:4717/manage/ based on the active local port) and create a reusable connection skill following these rules:
+
+**RULE: For every task — plan on the Mission Board FIRST, then work.** Follow the examples in the plugin's `README.md`.
+1. **Check the board first** — `mission_board_list` (filters: stageId/owner/tag/priority, or `format:&quot;summary&quot;`). In Cowork: `node mission-board.mjs [mine]`.
+2. **Record the plan as tasks** — `mission_board_upsert_tasks`. Idempotent via a stable `key`, stored as a `source:&lt;key&gt;` tag, so re-running UPDATES the same card (never duplicates). In Cowork: `node mission-sync.mjs &lt;tasks.json&gt;`.
+3. **Stages:** `todo → doing → review → done` (+ `blocked`). Move as work progresses (`mission_board_move_stage`, or set `stageId` on update).
+4. **Task shape** (per README):
+   `{ key, title, summary?, stageId, priority: low|medium|high, owner?, tags[], checklist:[{text,done}], parentKey? }`
+   Run a task via `mission_board_run` / `mission_board_run_hermes`; edit via `mission_board_update_task`.
+
+**Always keep the board in sync with the working todolist** — create cards when planning, flip them to `doing`/`review`/`done` as you go, log blockers with `blocked` + `blockedReason`.</code></pre>
+<h3 id="quick-mcp-command-reference">Quick MCP Command Reference</h3>
+<table><thead><tr><th>Step</th><th>MCP Tool</th><th>Cowork CLI</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>1. Check board first</strong></td><td><code>mission_board_list</code> (<code>format: &quot;summary&quot;</code>)</td><td><code>node mission-board.mjs [mine]</code></td><td>Inspect active tasks filtered by <code>stageId</code>, <code>owner</code>, <code>tag</code>, or <code>priority</code></td></tr><tr><td><strong>2. Upsert plan (Idempotent)</strong></td><td><code>mission_board_upsert_tasks</code></td><td><code>node mission-sync.mjs &lt;tasks.json&gt;</code></td><td>Create or update cards by stable <code>key</code> (<code>source:&lt;key&gt;</code>), never duplicating</td></tr><tr><td><strong>3. Sync progress stages</strong></td><td><code>mission_board_move_stage</code> / <code>mission_board_update_task</code></td><td>Update <code>stageId</code></td><td>Move across <code>todo → doing → review → done</code>, or <code>blocked</code> + <code>blockedReason</code></td></tr><tr><td><strong>4. Run task with agent</strong></td><td><code>mission_board_run</code> / <code>mission_board_run_hermes</code></td><td>—</td><td>Execute a Mission Board card directly via runtime</td></tr></tbody></table>
 
   <p class="foot">AgentsTown — Built by nattsu · Course distribution &amp; personal use license.</p>
 </main>

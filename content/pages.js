@@ -202,6 +202,16 @@ window.DOCS_CONFIG = {
                 '  - **`mcp-stdio`**: Register external CLI MCP servers (`command`, `args`, `env`) and 1-click **คัดลอก JSON** to paste into Claude Desktop, Cursor, Codex, or Antigravity.',
               ],
             },
+            { type: 'h2', text: 'How to Call Mission Board MCP (Copy-Paste Prompt)' },
+            {
+              type: 'p',
+              text: 'Copy the prompt below to instruct **Antigravity, Claude Code, Codex, Cursor, OpenClaw, or Cowork** to install AgentsTown Mission Board MCP and create a reusable Plan-First skill:',
+            },
+            {
+              type: 'code',
+              lang: 'markdown',
+              code: 'ช่วยติดตั้ง MCP ของ http://localhost:4717/manage/ (หรือ http://localhost:4718/manage/)\nAgentsTown และสร้างเป็น skill สำหรับเชื่อมต่อ ตามรายละเอียดดังนี้\n\n**RULE: For every task — plan on the Mission Board FIRST, then work.** Follow the examples in the plugin\'s `README.md`.\n1. **Check the board first** — `mission_board_list` (filters: stageId/owner/tag/priority, or `format:"summary"`). In Cowork: `node mission-board.mjs [mine]`.\n2. **Record the plan as tasks** — `mission_board_upsert_tasks`. Idempotent via a stable `key`, stored as a `source:<key>` tag, so re-running UPDATES the same card (never duplicates). In Cowork: `node mission-sync.mjs <tasks.json>`.\n3. **Stages:** `todo → doing → review → done` (+ `blocked`). Move as work progresses (`mission_board_move_stage`, or set `stageId` on update).\n4. **Task shape** (per README):\n`{ key, title, summary?, stageId, priority: low|medium|high, owner?, tags[], checklist:[{text,done}], parentKey? }`. Run a task via `mission_board_run` / `mission_board_run_hermes`; edit via `mission_board_update_task`.\n**Always keep the board in sync with the working todolist** — create cards when planning, flip them to `doing`/`review`/`done` as you go, log blockers with `blocked` + `blockedReason`.',
+            },
           ],
         },
       ],

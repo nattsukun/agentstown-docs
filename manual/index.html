@@ -110,6 +110,7 @@
     <a href="#bot-guide">★ AgentsTown Bot v2.3</a>
     <a href="#visual-menu-guide">🖼 คู่มือทีละเมนู (10 หน้าจอ)</a>
     <a href="#connectors-marketplace">🔌 Connectors Marketplace</a>
+    <a href="#mcp-mission-board">⚡ วิธีเรียก MCP Mission Board</a>
     <a href="#mission-board-menu">📋 เมนู Mission Board</a>
     <a href="#model-connect">⚡ วิธีเชื่อมต่อโมเดล</a>
     <div class="navhead">Setup</div>
@@ -1362,6 +1363,34 @@ npm --prefix plugins/agentstown-physical-world run plugin:validate</code></pre>
   </ul>
   <p><b>ใช้งานผ่าน SDK (<code>@agentstown/bot-sdk</code>):</b> เรียก <code>bot.connectors.catalog()</code>, <code>connect(id, config)</code>, <code>test(id)</code>, <code>disconnect(id)</code> และ <code>register(def)</code> เพื่อเพิ่มตัวเชื่อมต่อใหม่เข้า Marketplace ได้ทันที</p>
   <p><b>Unified Telemetry &amp; Bot UX (v0.3.13):</b> Activity Timeline, Token Count และประมาณการค่าใช้จ่าย (USD) ใน <code>/bot</code> ซิงก์ตรงกับ <b>Harness Run Inspector</b> (<code>/manage/?view=runs</code>), <b>Usage / Token Monitor</b> (<code>/manage/?view=usage</code>) และ <b>Organization ROI</b> (<code>/manage/?view=org</code>) พร้อมปุ่มคลิกเปิดไฟล์ในแชต (<b>📄 เปิดดู ↗</b> → Webview / Diff / Source / เปิดในเครื่อง), รองรับวางรูปสกรีนช็อตสูงสุด <b>12 MB</b> และค้นหาเอกสารใน <code>docs/</code> + <code>AgensTown-v2-data/docs/</code> จากหน้า <b>Library</b></p>
+
+  <h2 id="mcp-mission-board">16. วิธีติดตั้งและเรียกใช้ MCP Mission Board (How to Call MCP Mission Board)</h2>
+  <p>คัดลอก Prompt ด้านล่างไปสั่ง AI Agent (<b>Antigravity, Claude Code, Codex, Cursor, OpenClaw, Cowork</b>) เพื่อติดตั้ง MCP ของ <b>AgentsTown Mission Board</b> (<code>http://localhost:4718/manage/</code> หรือ <code>:4717</code>) และสร้าง Skill เชื่อมต่ออัตโนมัติ:</p>
+  <div class="manual-shot" style="margin:14px 0 22px">
+    <div class="manual-shot-head">
+      <span class="manual-shot-title"><span class="manual-shot-num">MCP</span> Copy-Paste Prompt สำหรับติดตั้ง Mission Board MCP + Skill</span>
+      <button type="button" class="manual-ch-btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('mcp-mb-prompt').innerText).then(function(){this.textContent='✓ คัดลอกแล้ว'}.bind(this))">📋 คัดลอก Prompt</button>
+    </div>
+    <pre id="mcp-mb-prompt" style="margin:0;border:none;border-radius:0"><code>ช่วยติดตั้ง MCP ของ http://localhost:4717/manage/ (หรือ http://localhost:4718/manage/ ตามพอร์ตที่รันจริง)
+AgentsTown และสร้างเป็น skill สำหรับเชื่อมต่อ ตามรายละเอียดดังนี้
+
+**RULE: For every task — plan on the Mission Board FIRST, then work.** Follow the examples in the plugin's `README.md`.
+1. **Check the board first** — `mission_board_list` (filters: stageId/owner/tag/priority, or `format:"summary"`). In Cowork: `node mission-board.mjs [mine]`.
+2. **Record the plan as tasks** — `mission_board_upsert_tasks`. Idempotent via a stable `key`, stored as a `source:&lt;key&gt;` tag, so re-running UPDATES the same card (never duplicates). In Cowork: `node mission-sync.mjs &lt;tasks.json&gt;`.
+3. **Stages:** `todo → doing → review → done` (+ `blocked`). Move as work progresses (`mission_board_move_stage`, or set `stageId` on update).
+4. **Task shape** (per README):
+`{ key, title, summary?, stageId, priority: low|medium|high, owner?, tags[], checklist:[{text,done}], parentKey? }`. Run a task via `mission_board_run` / `mission_board_run_hermes`; edit via `mission_board_update_task`.
+**Always keep the board in sync with the working todolist** — create cards when planning, flip them to `doing`/`review`/`done` as you go, log blockers with `blocked` + `blockedReason`.</code></pre>
+  </div>
+  <table>
+    <thead><tr><th>ขั้นตอน</th><th>คำสั่ง MCP</th><th>Cowork CLI</th><th>หน้าที่</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. เช็กบอร์ดก่อนเริ่มงาน</strong></td><td><code>mission_board_list</code></td><td><code>node mission-board.mjs [mine]</code></td><td>ดูงานค้างและกรองด้วย <code>stageId / owner / tag / priority</code> หรือ <code>format:"summary"</code></td></tr>
+      <tr><td><strong>2. บันทึกแผน (Idempotent)</strong></td><td><code>mission_board_upsert_tasks</code></td><td><code>node mission-sync.mjs &lt;tasks.json&gt;</code></td><td>สร้าง/อัปเดตการ์ดด้วย <code>key</code> คงที่ (<code>source:&lt;key&gt;</code>) รันซ้ำไม่สร้างซ้ำ</td></tr>
+      <tr><td><strong>3. อัปเดตสถานะตามจริง</strong></td><td><code>mission_board_move_stage</code> / <code>mission_board_update_task</code></td><td>แก้ <code>stageId</code></td><td>เดินสถานะ <code>todo → doing → review → done</code> หรือ <code>blocked</code> + <code>blockedReason</code></td></tr>
+      <tr><td><strong>4. สั่งรันงานด้วย Agent</strong></td><td><code>mission_board_run</code> / <code>mission_board_run_hermes</code></td><td>—</td><td>รันงานจากการ์ดบน Mission Board โดยตรง</td></tr>
+    </tbody>
+  </table>
 
   <p class="foot">AgentsTown — ผลิตโดย nattsu · จัดทำเพื่อใช้แจกนักเรียนคอร์สเท่านั้น · อนุญาตให้ใช้ส่วนตัว ห้ามนำไปแสวงหาผลประโยชน์หรือขายต่อ</p>
 </main>
