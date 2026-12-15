@@ -702,6 +702,15 @@ ACP_COMMAND=C:/path/to/repo/scripts/mock-runtime/acp.cmd</code></pre>
   </ol></div>
   <div class="note"><b>ความปลอดภัย:</b> API Key ถูกเก็บฝั่ง server ใน Enixera-DB (<code>bot_custom_llm_providers</code>) และส่งคำขอผ่าน loopback proxy <code>/api/custom-llm/*</code> เท่านั้น — หน้าเว็บแสดงเฉพาะ masked hint ไม่ส่ง plaintext key กลับ browser</div>
 
+  <h3 id="s5-evobrain">5.3 EvoBrain Micro-RL, 🧬 Auto-Route &amp; LivePilot (ใหม่ใน v0.3.19)</h3>
+  <p>ระบบเรียนรู้ตัวเองแบบเบา (Micro-RL Contextual Bandit รันบน CPU &lt;5ms บน Enixera-DB) พร้อมเครื่องมือควบคุมหน้าจอ Windows แบบปลอดภัย (<b>LivePilot</b>) และระบบสกัด Skill อัตโนมัติ</p>
+  <div class="step"><ol>
+    <li><b>สอนบอทแบบ Real-Time ใน <code>/bot</code>:</b> กดปุ่ม <b>👍</b> (Reward +1.0) หรือ <b>👎</b> (Reward -1.0) บนข้อความของบอทเพื่ออัปเดตค่าน้ำหนัก RL ทันที</li>
+    <li><b>เปิด <code>🧬 Auto-Route ON</code>:</b> กดปุ่มเหนือช่องพิมพ์แชตเพื่อให้ EvoBrain เลือกโมเดลที่แม่นสุดสำหรับแต่ละงานอัตโนมัติ (เคารพปุ่ม <code>🔒 Lock Model</code> เสมอ)</li>
+    <li><b>สกัด Skill &amp; ส่งออก DPO:</b> เปิด <code>/manage/?view=evobrain</code> เพื่อดู RL Policy Leaderboard, กด <b>✨ Distill SKILL.md</b> สร้าง Skill ถาวรจากงานที่ชนะ, หรือกด <b>⬇ Export DPO JSONL</b> ไปเทรนโมเดลเล็ก 3B–4B ด้วย <code>python scripts/train-evobrain-dpo.py</code></li>
+    <li><b>LivePilot (20 Native Bot Tools):</b> กด <b>▶ Arm LivePilot</b> ใน <code>/manage/?view=evobrain</code> เพื่ออนุญาตให้บอทใช้ <code>livepilot_status / screenshot / action</code> และกด <b><code>Esc</code> 2 ครั้งติดกัน</b> เพื่อหยุดฉุกเฉินได้ทันทีตลอดเวลา</li>
+  </ol></div>
+
   <h2 id="s6">6. วิธีใช้แต่ละหน้าจอ</h2>
   <p class="lead">Control Deck มี 19 หน้า — แต่ละหน้าตอบ: ทำอะไรได้ / ใช้ยังไง / use case</p>
 

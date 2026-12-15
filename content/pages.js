@@ -1,13 +1,14 @@
 /*
- * AgentsTown v0.3.18 — Public User & Operator Guide
+ * AgentsTown v0.3.19 — Public User & Operator Guide
  * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
  */
 window.DOCS_CONFIG = {
   productName: 'AgentsTown',
-  version: '0.3.18',
+  version: '0.3.19',
   repoUrl: null,
   versions: [
-    { label: '0.3.18 — Custom LLM 17-Tool Calling + 1-Click Presets + Electron OAuth Fix', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.19 — EvoBrain Micro-RL + Auto-Route + LivePilot + Auto-Skill Distiller', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.18 — Custom LLM 17-Tool Calling + 1-Click Presets + Electron OAuth Fix', tag: 'prev', pageId: 'releases' },
     { label: '0.3.17 — Manual Custom LLM Providers (OpenAI & Anthropic-Compatible)', tag: 'prev', pageId: 'releases' },
     { label: '0.3.16 — 1-Email-1-License Hard Gate + Machine-ID Lock + Online Sync', tag: 'prev', pageId: 'releases' },
     { label: '0.3.15 — Lighter Build (-140MB) + 10-Menu Video & Full EN/TH Manual', tag: 'prev', pageId: 'releases' },
@@ -146,6 +147,32 @@ window.DOCS_CONFIG = {
           ],
         },
         {
+          id: 'evobrain-livepilot',
+          title: 'EvoBrain Micro-RL & LivePilot',
+          badge: 'NEW',
+          lead: 'Self-evolving local Micro-RL policy engine (<5ms CPU) paired with LivePilot Windows-native live desktop operator and 1-click Auto-Skill Distillation.',
+          blocks: [
+            { type: 'h2', text: '1. EvoBrain Micro-RL & Auto-Route in /bot' },
+            {
+              type: 'ul',
+              items: [
+                '**Real-Time Learning (`👍 / 👎`):** Every turn logs implicit execution metrics (success, latency, tokens) into Enixera-DB; clicking `👍` (`+1.0`) or `👎` (`-1.0`) immediately updates the local LinUCB Contextual Bandit policy.',
+                '**`🧬 Auto-Route ON/OFF`:** Toggle Auto-Route above the `/bot` composer to let EvoBrain automatically pick the highest-reward model & execution lane per intent while always respecting explicit `🔒 Lock Model` settings.',
+                '**Auto-Skill Distiller (`✨ Distill SKILL.md`):** Open `/manage/?view=evobrain` to convert repeated high-reward trajectories into reusable `SKILL.md` playbooks.',
+                '**Offline 3B–4B LoRA Evolution:** Click `⬇ Export DPO JSONL` in `/manage/?view=evobrain` and train a personal local 3B–4B model with `python scripts/train-evobrain-dpo.py --dry-run`.',
+              ],
+            },
+            { type: 'h2', text: '2. LivePilot (Windows Live Desktop Operator)' },
+            {
+              type: 'ul',
+              items: [
+                '**20 Native Bot Chat Tools:** Adds `livepilot_status`, `livepilot_screenshot`, and `livepilot_action` (`move`, `click`, `double_click`, `right_click`, `type`, `hotkey`, `scroll`, `dry_run`) directly inside `/bot`.',
+                '**Human-in-the-Loop Safety:** Actions are blocked (`409`) until explicitly armed via **▶ Arm LivePilot** in `/manage/?view=evobrain`, and pressing **`Esc` twice (`<450ms`)** triggers an immediate **Emergency Stop**.',
+              ],
+            },
+          ],
+        },
+        {
           id: 'custom-llm-providers',
           title: 'Manual Custom LLM Providers',
           badge: 'NEW',
@@ -269,6 +296,7 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.19** — Launched **EvoBrain Micro-RL Policy Engine** (local LinUCB Contextual Bandit on Enixera-DB, `/bot` `👍/👎` RL feedback, **`🧬 Auto-Route ON/OFF`** pre-turn model router respecting `🔒 Lock Model`, **Auto-Skill Distiller** generating reusable `SKILL.md` playbooks, and **DPO JSONL Export** + `scripts/train-evobrain-dpo.py` for 3B–4B QLoRA fine-tuning) plus **LivePilot Windows Desktop Operator** (20 Native Bot Chat Tools, live screen capture, guarded desktop actions, and **Double-`Esc` Emergency Stop** in `/manage/?view=evobrain`).',
                 '**v0.3.18** — Enabled full **17-Tool Bot Chat Tool Calling** (`workspace_*`, `shell_run`, `mission_board_*`, `memory_*`, `skill_*`, `web_search`) + Live Activity Log & Changed Files Webview for **Manual Custom LLM Providers** (both OpenAI-compatible and Anthropic-compatible with bidirectional `tool_use`/`tool_result` translation), added **1-Click Provider Presets** (`DeepSeek`, `OpenRouter`, `Groq`, `Ollama`, `Anthropic`) in `/bot` Settings, and fixed **Electron Desktop OAuth & External Browser Launch** so OpenAI/Codex, Google, and GitHub OAuth open cleanly in the system browser without double-tabs.',
                 '**v0.3.17** — Added **Manual Custom LLM Provider Manager** in `/bot` Settings (`⚙ ตั้งค่า` → `➕ เพิ่ม LLM Provider เอง`): register any OpenAI-compatible (`/v1/chat/completions`) or Anthropic-compatible (`/v1/messages`) endpoint (DeepSeek, OpenRouter, Together, Groq, Ollama, vLLM, Zhipu, or enterprise gateways) with live connection test & model discovery, masked secret storage in Enixera-DB (`bot_custom_llm_providers`), loopback server proxy (`/api/custom-llm/*`, zero CORS / zero plaintext key leakage), and instant selection right inside `/bot` Adapter & Model Router.',
                 '**v0.3.16** — Added **1-Email-1-License Hard Activation Gate** for packaged Desktop `.exe` (`402 license_required` API block + full-screen Activation Wall), hardware **Machine-ID Seat Lock** (`403 seat_limit_reached`), online central license & revocation check (`enixera.com/api/agentstown-licenses`, 7-day offline grace), and **`✉ Allow Email (1:1)`** panel in `/admin.html` with 1-click Mint, Reset Device & Revoke.',

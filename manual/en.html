@@ -269,6 +269,14 @@ openclaw gateway health</code></pre>
   <li>Click <b>💾 Save Provider</b>, then click <b>⚡ Use</b> (or choose it directly from the top Adapter &amp; Model dropdown in <code>/bot</code>). Use <b>✏</b> to edit or <b>🗑</b> to remove anytime.</li>
 </ol>
 <p><b>Security:</b> Keys are persisted server-side in Enixera-DB (<code>bot_custom_llm_providers</code>) and proxied through loopback-only <code>/api/custom-llm/*</code> endpoints; browsers only receive masked key hints.</p>
+<h3 id="evobrain-livepilot">4.16 EvoBrain Micro-RL, 🧬 Auto-Route &amp; LivePilot (New in v0.3.19)</h3>
+<p>Local CPU Micro-RL policy brain (LinUCB Contextual Bandit on Enixera-DB, &lt;5ms) paired with <b>LivePilot</b> Windows-native desktop operator and automated Skill Distillation.</p>
+<ol>
+  <li><b>Real-Time RL Feedback in <code>/bot</code>:</b> Click <b>👍</b> (+1.0) or <b>👎</b> (-1.0) on any assistant reply to update RL policy weights immediately.</li>
+  <li><b><code>🧬 Auto-Route ON/OFF</code>:</b> Toggle above the composer so EvoBrain selects the highest-reward model &amp; lane per intent (always respects explicit <code>🔒 Lock Model</code>).</li>
+  <li><b>Auto-Skill Distiller &amp; DPO Export:</b> Open <code>/manage/?view=evobrain</code> to view the RL Leaderboard, click <b>✨ Distill SKILL.md</b>, or click <b>⬇ Export DPO JSONL</b> for 3B–4B QLoRA training via <code>scripts/train-evobrain-dpo.py</code>.</li>
+  <li><b>LivePilot (20 Native Bot Tools):</b> Click <b>▶ Arm LivePilot</b> in <code>/manage/?view=evobrain</code> to enable <code>livepilot_status / screenshot / action</code>; press <b><code>Esc</code> twice</b> anytime for instant Emergency Stop.</li>
+</ol>
 <h2 id="s5">5. Install Plugins, MCP, Hooks, And Other Components</h2>
 <h3 id="packaged-extension-delivery">Packaged extension delivery</h3>
 <p>The current Windows installer builds and embeds eight versioned packs: three OpenClaw plugins, one AgentsTown MCP connector, and four Agent Skills. First launch automatically verifies and stages them in user data. It must not register the internal Skill source, modify another application's MCP config, or install/enable executable plugin code until the user confirms the Setup preview. <code>/downloads.html</code> exposes the same digest-labelled catalog for offline transfer. Skills are reusable guidance; MCP remains the connector required by external systems that need Mission Board tools.</p>
