@@ -1,13 +1,14 @@
 /*
- * AgentsTown v0.3.19 — Public User & Operator Guide
+ * AgentsTown v0.3.20 — Public User & Operator Guide
  * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
  */
 window.DOCS_CONFIG = {
   productName: 'AgentsTown',
-  version: '0.3.19',
+  version: '0.3.20',
   repoUrl: null,
   versions: [
-    { label: '0.3.19 — EvoBrain Micro-RL + Auto-Route + LivePilot + Auto-Skill Distiller', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.20 — Packaged ENOTDIR Fix + Smart OpenAI/Ollama Probing + 1-Click Colab', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.19 — EvoBrain Micro-RL + Auto-Route + LivePilot + Auto-Skill Distiller', tag: 'prev', pageId: 'releases' },
     { label: '0.3.18 — Custom LLM 17-Tool Calling + 1-Click Presets + Electron OAuth Fix', tag: 'prev', pageId: 'releases' },
     { label: '0.3.17 — Manual Custom LLM Providers (OpenAI & Anthropic-Compatible)', tag: 'prev', pageId: 'releases' },
     { label: '0.3.16 — 1-Email-1-License Hard Gate + Machine-ID Lock + Online Sync', tag: 'prev', pageId: 'releases' },
@@ -306,6 +307,7 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.20** — Fixed **`ENOTDIR, not a directory`** across all packaged Desktop `.exe` runtime features (moved Enixera-DB `atn-db`, Bot Library, `ToolGateway`, Obsidian Vault Bridge, YouTube downloader, CLI `cwd`, Task Worktrees, and `EvoBrain` Auto-Skill Distiller cleanly to writable `DATA_ROOT` instead of `app.asar`), upgraded Custom LLM testing (`POST /api/custom-llm/test`) with **`🟢 OpenAI`** 1-Click preset, bare-root/full-path URL normalization, `localhost`/`127.0.0.1` + `/api/tags` + `chat/completions` probe fallbacks, and actionable `ECONNREFUSED`/`ENOTFOUND` diagnostics, plus published the **1-Click NVIDIA Nemotron 3 Nano 4B Google Colab Notebook** with built-in secret redaction.',
                 '**v0.3.19** — Launched **EvoBrain Micro-RL Policy Engine** (local LinUCB Contextual Bandit on Enixera-DB, `/bot` `👍/👎` RL feedback, **`🧬 Auto-Route ON/OFF`** pre-turn model router respecting `🔒 Lock Model`, **Auto-Skill Distiller** generating reusable `SKILL.md` playbooks, and **DPO JSONL Export** + `scripts/train-evobrain-dpo.py` for 3B–4B QLoRA fine-tuning) plus **LivePilot Windows Desktop Operator** (20 Native Bot Chat Tools, live screen capture, guarded desktop actions, and **Double-`Esc` Emergency Stop** in `/manage/?view=evobrain`).',
                 '**v0.3.18** — Enabled full **17-Tool Bot Chat Tool Calling** (`workspace_*`, `shell_run`, `mission_board_*`, `memory_*`, `skill_*`, `web_search`) + Live Activity Log & Changed Files Webview for **Manual Custom LLM Providers** (both OpenAI-compatible and Anthropic-compatible with bidirectional `tool_use`/`tool_result` translation), added **1-Click Provider Presets** (`DeepSeek`, `OpenRouter`, `Groq`, `Ollama`, `Anthropic`) in `/bot` Settings, and fixed **Electron Desktop OAuth & External Browser Launch** so OpenAI/Codex, Google, and GitHub OAuth open cleanly in the system browser without double-tabs.',
                 '**v0.3.17** — Added **Manual Custom LLM Provider Manager** in `/bot` Settings (`⚙ ตั้งค่า` → `➕ เพิ่ม LLM Provider เอง`): register any OpenAI-compatible (`/v1/chat/completions`) or Anthropic-compatible (`/v1/messages`) endpoint (DeepSeek, OpenRouter, Together, Groq, Ollama, vLLM, Zhipu, or enterprise gateways) with live connection test & model discovery, masked secret storage in Enixera-DB (`bot_custom_llm_providers`), loopback server proxy (`/api/custom-llm/*`, zero CORS / zero plaintext key leakage), and instant selection right inside `/bot` Adapter & Model Router.',

@@ -688,7 +688,7 @@ ACP_COMMAND=C:/path/to/repo/scripts/mock-runtime/acp.cmd</code></pre>
   <div class="step"><ol>
     <li>เปิดหน้า <b><code>/bot</code></b> → กดปุ่ม <b>⚙ ตั้งค่า</b> (มุมขวาบน)</li>
     <li>เลื่อนไปที่หัวข้อ <b>➕ เพิ่ม LLM Provider เอง (Manual · OpenAI / Anthropic)</b></li>
-    <li>เลือกกด <b>Preset 1-Click</b> (<code>⚡ DeepSeek</code> · <code>🌐 OpenRouter</code> · <code>🚀 Groq</code> · <code>🦙 Ollama</code> · <code>🧠 Anthropic</code>) เพื่อเติมชื่อ + Protocol + Base URL + Model IDs อัตโนมัติ หรือกรอกเอง:
+    <li>เลือกกด <b>Preset 1-Click</b> (<code>🟢 OpenAI</code> · <code>⚡ DeepSeek</code> · <code>🌐 OpenRouter</code> · <code>🚀 Groq</code> · <code>🦙 Ollama</code> · <code>🧠 Anthropic</code>) เพื่อเติมชื่อ + Protocol + Base URL + Model IDs อัตโนมัติ หรือกรอกเอง (ระบบปรับ URL ให้เองแม้ใส่แค่ <code>https://api.openai.com</code> หรือใส่ <code>.../chat/completions</code> มาด้วย):
       <ul>
         <li><b>ชื่อ Provider:</b> เช่น <code>DeepSeek</code>, <code>OpenRouter</code>, <code>Groq</code>, <code>Ollama Local</code></li>
         <li><b>Protocol:</b> เลือก <code>OpenAI-compatible (/v1/chat/completions)</code> หรือ <code>Anthropic-compatible (/v1/messages)</code></li>
@@ -1287,12 +1287,12 @@ npm --prefix plugins/agentstown-physical-world run plugin:validate</code></pre>
   <div class="manual-video-card" id="manual-video-walkthrough">
     <div class="manual-video-head">
       <strong>🎬 Clipy Interactive Walkthrough — AgentsTown v0.3.14 (ครบทุกเมนูหลัก · กดปุ่มข้ามตอนด้านล่าง)</strong>
-      <a class="manual-shot-link" href="../assets/manual/agentstown-all-menus-walkthrough_v1.mp4" download>⬇ ดาวน์โหลด MP4</a>
+      <a class="manual-shot-link" href="/manual/assets/manual/agentstown-all-menus-walkthrough_v1.mp4" download>⬇ ดาวน์โหลด MP4</a>
     </div>
     <div class="manual-video-wrap">
-      <video id="atn-manual-video" controls preload="metadata" poster="../assets/manual/05-connectors-marketplace.png">
-        <source src="../assets/manual/agentstown-all-menus-walkthrough_v1.mp4" type="video/mp4"/>
-        <track kind="subtitles" srclang="th" label="ไทย (Chapters)" src="../assets/manual/agentstown-all-menus-walkthrough_v1.vtt" default/>
+      <video id="atn-manual-video" controls preload="metadata" poster="/manual/assets/manual/05-connectors-marketplace.png">
+        <source src="/manual/assets/manual/agentstown-all-menus-walkthrough_v1.mp4" type="video/mp4"/>
+        <track kind="subtitles" srclang="th" label="ไทย (Chapters)" src="/manual/assets/manual/agentstown-all-menus-walkthrough_v1.vtt" default/>
       </video>
     </div>
     <div class="manual-chapters" id="atn-manual-chapters">
@@ -1322,61 +1322,61 @@ npm --prefix plugins/agentstown-physical-world run plugin:validate</code></pre>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">01</span> AgentsTown Bot — หน้าแชตสั่งงาน AI หลัก</span><a class="manual-shot-link" href="/bot" target="_top">/bot ↗</a></div>
-    <img src="../assets/manual/01-bot-chat.png" alt="AgentsTown Bot Chat Interface" loading="lazy"/>
+    <img src="/manual/assets/manual/01-bot-chat.png" alt="AgentsTown Bot Chat Interface" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> สั่งงานบอทหลายเซสชันพร้อมกัน (Main + Sub-sessions), แนบรูปสกรีนช็อต <code>Ctrl+V</code> สูงสุด 12 MB, สลับมุมมอง <strong>💬 แชต ↔ 🕒 Timeline</strong>, ดู <strong>Live Activity Log</strong>, กดเปิดไฟล์ที่บอทแก้แบบ <strong>Webview / Diff / Source</strong> (<code>📄 เปิดดู ↗</code>) และดู <strong>Context / Token / USD Cost</strong> สดๆ ที่แถบด้านล่าง</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">02</span> Bot Connectors Shortcut — เชื่อมตัวเชื่อมต่อจากหน้าแชต</span><a class="manual-shot-link" href="/bot" target="_top">/bot → 🔌 Connectors ↗</a></div>
-    <img src="../assets/manual/02-bot-connectors.png" alt="Bot In-Chat Connectors Marketplace Modal" loading="lazy"/>
+    <img src="/manual/assets/manual/02-bot-connectors.png" alt="Bot In-Chat Connectors Marketplace Modal" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> กดปุ่มลัด <strong>🔌 Connectors</strong> ข้าง <code>MCP Plugins</code> เพื่อเปิด Marketplace 25 ตัวเชื่อมต่อทันทีโดยไม่ต้องออกจากหน้าแชต — กด <code>+</code> เชื่อมต่อ Google Workspace, LINE OA, Telegram, Discord, Shopify, BigQuery, GitHub, Cloudflare ได้ใน 1 คลิก</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">03</span> Library — คลังไฟล์ สื่อ โปรเจกต์ และแอป</span><a class="manual-shot-link" href="/bot" target="_top">/bot → Library ↗</a></div>
-    <img src="../assets/manual/03-bot-library.png" alt="AgentsTown Bot Library" loading="lazy"/>
+    <img src="/manual/assets/manual/03-bot-library.png" alt="AgentsTown Bot Library" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> รวมไฟล์อัปโหลด, รูป/วิดีโอ, โปรเจกต์ใน Workspace และเอกสารจาก <code>docs/</code> + <code>AgensTown-v2-data/docs/</code> ค้นหาชื่อไฟล์ได้ทันที พร้อมปุ่มเปิดไฟล์ใน Finder/Explorer หรือแนบเข้าแชต</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">04</span> Mission Board — กระดานวางแผนงานและติดตามคิว</span><a class="manual-shot-link" href="/manage/?view=board" target="_top">/manage/?view=board ↗</a></div>
-    <img src="../assets/manual/04-mission-board.png" alt="AgentsTown Mission Board" loading="lazy"/>
+    <img src="/manual/assets/manual/04-mission-board.png" alt="AgentsTown Mission Board" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> แตกงานเป็น Parent + Subtasks, ดูมุมมอง <strong>Board / Timeline / Links / Graph / Tree</strong>, คุมสถานะ <code>todo → doing → review → done</code>, ตั้ง Sprint/DoD และซิงก์เป็นไฟล์ Markdown ลง Obsidian Second Brain อัตโนมัติ</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">05</span> Connectors Marketplace — ศูนย์เชื่อมต่อกลาง 5 หมวด</span><a class="manual-shot-link" href="/manage/?view=integrations" target="_top">/manage/?view=integrations ↗</a></div>
-    <img src="../assets/manual/05-connectors-marketplace.png" alt="Connectors Marketplace in Control Deck" loading="lazy"/>
+    <img src="/manual/assets/manual/05-connectors-marketplace.png" alt="Connectors Marketplace in Control Deck" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> หน้าจัดการตัวเชื่อมต่อแบบ 2 คอลัมน์ แยกแท็บ <strong>Marketplace | Installed</strong> พร้อมค้นหาและเมนู <code>⋮</code> (ทดสอบการเชื่อมต่อ / ตั้งค่า Key / ถอดออก) ใช้ฐานข้อมูล Enixera-DB เดียวกับ <code>@agentstown/bot-sdk</code> (<code>bot.connectors</code>)</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">06</span> Usage / Token Monitor — ติดตาม Token และค่าใช้จ่าย USD</span><a class="manual-shot-link" href="/manage/?view=usage" target="_top">/manage/?view=usage ↗</a></div>
-    <img src="../assets/manual/06-usage-monitor.png" alt="Usage and Token Monitor" loading="lazy"/>
+    <img src="/manual/assets/manual/06-usage-monitor.png" alt="Usage and Token Monitor" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> สรุปยอด Input / Output / Total Token และ <strong>Est. Cost (USD)</strong> ทั้งระดับ Task และตาราง <strong>Bot &amp; Session Ledger</strong> ซิงก์อัตโนมัติจากทุกคำสั่งที่รันใน <code>/bot</code></figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">07</span> Harness Run Inspector — ตรวจสอบ Log และ Event Timeline</span><a class="manual-shot-link" href="/manage/?view=runs" target="_top">/manage/?view=runs ↗</a></div>
-    <img src="../assets/manual/07-run-inspector.png" alt="Harness Run Inspector" loading="lazy"/>
+    <img src="/manual/assets/manual/07-run-inspector.png" alt="Harness Run Inspector" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> ตรวจสอบประวัติการรันทุกเซสชัน (<code>run_created → status_changed → usage_reported</code>) สอดคล้องกับ Activity Log ใน <code>/bot</code> แบบ 1-ต่อ-1 สามารถกด Resume session หรือตรวจสอบหลักฐานการรันย้อนหลังได้</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">08</span> Organization &amp; ROI — โครงสร้างทีม Agent และความคุ้มค่า</span><a class="manual-shot-link" href="/manage/?view=org" target="_top">/manage/?view=org ↗</a></div>
-    <img src="../assets/manual/08-organization-roi.png" alt="Organization Chart and ROI" loading="lazy"/>
+    <img src="/manual/assets/manual/08-organization-roi.png" alt="Organization Chart and ROI" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> ดูผังองค์กรเอเจนต์, บทบาท, งบประมาณ และรายงาน <strong>Token Usage &amp; ROI Outcomes</strong> จากใบเสร็จการใช้งานจริงของแต่ละบอท</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">09</span> Memory Palace — คลังความจำระยะยาวและ Obsidian Sync</span><a class="manual-shot-link" href="/manage/?view=memory" target="_top">/manage/?view=memory ↗</a></div>
-    <img src="../assets/manual/09-memory-palace.png" alt="Memory Palace" loading="lazy"/>
+    <img src="/manual/assets/manual/09-memory-palace.png" alt="Memory Palace" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> จัดเก็บความจำแบบมี Snapshot/Branch/Rollback และซิงก์ 2 ทางกับโฟลเดอร์ <code>mem/</code> เพื่อเปิดดูและแก้ไขต่อใน Obsidian ได้ทันที</figcaption>
   </figure>
 
   <figure class="manual-shot">
     <div class="manual-shot-head"><span class="manual-shot-title"><span class="manual-shot-num">10</span> Enixera-DB Studio — จัดการฐานข้อมูล NoSQL / SQL / KV</span><a class="manual-shot-link" href="/api/enixera-db/studio" target="_top">/api/enixera-db/studio ↗</a></div>
-    <img src="../assets/manual/10-enixera-db-studio.png" alt="Enixera-DB Studio" loading="lazy"/>
+    <img src="/manual/assets/manual/10-enixera-db-studio.png" alt="Enixera-DB Studio" loading="lazy"/>
     <figcaption><strong>ใช้ทำอะไร:</strong> หน้าต่างจัดการฐานข้อมูลในเครื่องสไตล์ Supabase — ดู/แก้ตาราง Collection (<code>bot_mcp_plugins</code>, <code>bot_usage_ledger</code>, <code>library_items</code>), รัน SQL Workbench, ดู ER Schema และ KV Cache</figcaption>
   </figure>
 
