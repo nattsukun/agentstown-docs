@@ -683,6 +683,25 @@ ACP_COMMAND=C:/path/to/repo/scripts/mock-runtime/acp.cmd</code></pre>
   <div class="note">DeepSeek ส่งยอดคงเหลือ ไม่ได้ส่ง quota percentage/reset window จึงไม่คำนวณเปอร์เซ็นต์ปลอม
   หากไม่มี key ระบบจะแสดง <code>not_configured</code> โดย ledger ภายในเครื่องยังทำงานตามปกติ</div>
 
+  <h3 id="s5-custom-llm">5.2 เพิ่ม Custom LLM Provider เองใน <code>/bot</code> (Manual · OpenAI / Anthropic — ใหม่ใน v0.3.17)</h3>
+  <p>เชื่อมต่อ LLM API ปลายทางเองได้ทุกค่าย (DeepSeek, OpenRouter, Groq, Together, Ollama, vLLM, Zhipu หรือ Gateway องค์กร) จากหน้า <b>/bot</b> โดยตรง ไม่ติด CORS และไม่หลุด plaintext key ไปฝั่ง browser</p>
+  <div class="step"><ol>
+    <li>เปิดหน้า <b><code>/bot</code></b> → กดปุ่ม <b>⚙ ตั้งค่า</b> (มุมขวาบน)</li>
+    <li>เลื่อนไปที่หัวข้อ <b>➕ เพิ่ม LLM Provider เอง (Manual · OpenAI / Anthropic)</b></li>
+    <li>กรอกข้อมูล:
+      <ul>
+        <li><b>ชื่อ Provider:</b> เช่น <code>DeepSeek</code>, <code>OpenRouter</code>, <code>Groq</code>, <code>Ollama Local</code></li>
+        <li><b>Protocol:</b> เลือก <code>OpenAI-compatible (/v1/chat/completions)</code> หรือ <code>Anthropic-compatible (/v1/messages)</code></li>
+        <li><b>Base URL:</b> เช่น <code>https://api.deepseek.com/v1</code> · <code>https://openrouter.ai/api/v1</code> · <code>https://api.groq.com/openai/v1</code> · <code>http://127.0.0.1:11434/v1</code> · <code>https://api.anthropic.com</code></li>
+        <li><b>API Key:</b> วางคีย์ของคุณ (ถ้าเป็น Ollama/Local ไม่ต้องใช้คีย์ ปล่อยว่างได้)</li>
+        <li><b>Model IDs:</b> พิมพ์คั่นด้วยจุลภาค เช่น <code>deepseek-chat, deepseek-reasoner</code> หรือกดให้ดึงอัตโนมัติ</li>
+      </ul>
+    </li>
+    <li>กดปุ่ม <b>🔍 ทดสอบ &amp; ดึงโมเดล</b> เพื่อเช็กการเชื่อมต่อจริงและดึงรายชื่อโมเดลอัตโนมัติ</li>
+    <li>กดปุ่ม <b>💾 บันทึก Provider</b> → กด <b>⚡ ใช้</b> (หรือเลือกจาก Dropdown Adapter/Model ด้านบนหน้าแชต <code>/bot</code> ได้ทันที)</li>
+  </ol></div>
+  <div class="note"><b>ความปลอดภัย:</b> API Key ถูกเก็บฝั่ง server ใน Enixera-DB (<code>bot_custom_llm_providers</code>) และส่งคำขอผ่าน loopback proxy <code>/api/custom-llm/*</code> เท่านั้น — หน้าเว็บแสดงเฉพาะ masked hint ไม่ส่ง plaintext key กลับ browser</div>
+
   <h2 id="s6">6. วิธีใช้แต่ละหน้าจอ</h2>
   <p class="lead">Control Deck มี 19 หน้า — แต่ละหน้าตอบ: ทำอะไรได้ / ใช้ยังไง / use case</p>
 

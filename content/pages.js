@@ -144,6 +144,45 @@ window.DOCS_CONFIG = {
             },
           ],
         },
+        {
+          id: 'custom-llm-providers',
+          title: 'Manual Custom LLM Providers',
+          badge: 'NEW',
+          lead: 'Connect any OpenAI-compatible or Anthropic-compatible LLM endpoint (DeepSeek, OpenRouter, Groq, Together, Ollama, vLLM, Zhipu, or enterprise gateways) directly from /bot Settings — zero CORS issues, zero plaintext key leakage.',
+          blocks: [
+            { type: 'h2', text: '1. Add a Provider in /bot Settings' },
+            {
+              type: 'ol',
+              items: [
+                'Open **`/bot`** and click **`⚙ ตั้งค่า (Settings)`** in the top-right corner.',
+                'Scroll to **`➕ เพิ่ม LLM Provider เอง (Manual · OpenAI / Anthropic)`**.',
+                'Fill in **Provider Name**, **Protocol** (`OpenAI-compatible /v1/chat/completions` or `Anthropic-compatible /v1/messages`), **Base URL**, **API Key** (optional for local Ollama/vLLM), and **Model IDs** (comma-separated, or auto-discover).',
+                'Click **`🔍 ทดสอบ & ดึงโมเดล (Test & Discover Models)`** to verify connectivity and automatically fetch available models.',
+                'Click **`💾 บันทึก Provider (Save)`** — your provider immediately appears in the list below and in the `/bot` Adapter & Model selector.',
+              ],
+            },
+            { type: 'h2', text: '2. Common Base URL Examples' },
+            {
+              type: 'ul',
+              items: [
+                '**DeepSeek (OpenAI-compatible):** `https://api.deepseek.com/v1` — models: `deepseek-chat, deepseek-reasoner`',
+                '**OpenRouter (OpenAI-compatible):** `https://openrouter.ai/api/v1` — models: `openai/gpt-4o, anthropic/claude-sonnet-4`',
+                '**Groq (OpenAI-compatible):** `https://api.groq.com/openai/v1` — models: `llama-3.3-70b-versatile`',
+                '**Ollama Local (OpenAI-compatible):** `http://127.0.0.1:11434/v1` — leave API Key blank',
+                '**Anthropic / Claude Proxy (Anthropic-compatible):** `https://api.anthropic.com` — models: `claude-sonnet-4-20250514`',
+              ],
+            },
+            { type: 'h2', text: '3. Select, Edit, or Remove' },
+            {
+              type: 'ul',
+              items: [
+                'Click **`⚡ ใช้`** on any saved provider card (or pick it from the top Adapter/Model dropdown in `/bot`) to start chatting immediately.',
+                'Click **`✏`** to update Base URL, API Key, or Model IDs, or **`🗑`** to delete.',
+                '**Security:** API keys are stored server-side in Enixera-DB (`bot_custom_llm_providers`) and proxied through loopback-only `/api/custom-llm/*` endpoints — browsers only ever see masked key hints (`hasKey` / `keyHint`).',
+              ],
+            },
+          ],
+        },
       ],
     },
     {
