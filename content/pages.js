@@ -168,7 +168,7 @@ window.DOCS_CONFIG = {
               items: [
                 '**Work Normally & Rate (`👍 / 👎`):** Plan tasks on Mission Board, keep notes in your Second Brain, and click `👍` / `👎` on `/bot` replies so EvoBrain learns your style.',
                 '**Collect Training Pairs in 1 Second:** Run `node scripts/generate-evobrain-synthetic-dpo.mjs --out evobrain-synthetic-dpo.jsonl --limit 200` to turn completed Mission Board tasks + Second Brain logs into clean preference pairs.',
-                '**Fine-Tune NVIDIA Nemotron 3 Nano 4B (~15 min on GPU/Colab):** Run `python scripts/train-evobrain-dpo.py --dataset evobrain-synthetic-dpo.jsonl --base-model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` to build a compact ~2.5 GB quantized local brain.',
+                '**Fine-Tune NVIDIA Nemotron 3 Nano 4B (~15 min on GPU/Colab):** Run our [1-Click Google Colab Notebook](https://colab.research.google.com/github/nattsukun/agentstown-docs/blob/main/downloads/AgentsTown_EvoBrain_Nemotron4B_Colab_v1.ipynb) (auto-scrubs API keys/secrets) or run locally: `python scripts/train-evobrain-dpo.py --dataset evobrain-synthetic-dpo.jsonl --base-model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`.',
                 '**Plug Back into `/bot` ($0/month Offline):** Register with Ollama (`ollama create agentstown-evobrain-nemotron-4b -f Modelfile`) and pick it via `/bot` Settings → `🦙 Ollama` preset.',
               ],
             },
