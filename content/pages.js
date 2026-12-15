@@ -162,7 +162,17 @@ window.DOCS_CONFIG = {
                 '**Offline 3B–4B LoRA Evolution:** Click `⬇ Export DPO JSONL` in `/manage/?view=evobrain` and train a personal local 3B–4B model with `python scripts/train-evobrain-dpo.py --dry-run`.',
               ],
             },
-            { type: 'h2', text: '2. LivePilot (Windows Live Desktop Operator)' },
+            { type: 'h2', text: '2. Train Your Own Personal 4B AI from Mission Board + Second Brain (4 Easy Steps)' },
+            {
+              type: 'ol',
+              items: [
+                '**Work Normally & Rate (`👍 / 👎`):** Plan tasks on Mission Board, keep notes in your Second Brain, and click `👍` / `👎` on `/bot` replies so EvoBrain learns your style.',
+                '**Collect Training Pairs in 1 Second:** Run `node scripts/generate-evobrain-synthetic-dpo.mjs --out evobrain-synthetic-dpo.jsonl --limit 200` to turn completed Mission Board tasks + Second Brain logs into clean preference pairs.',
+                '**Fine-Tune NVIDIA Nemotron 3 Nano 4B (~15 min on GPU/Colab):** Run `python scripts/train-evobrain-dpo.py --dataset evobrain-synthetic-dpo.jsonl --base-model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` to build a compact ~2.5 GB quantized local brain.',
+                '**Plug Back into `/bot` ($0/month Offline):** Register with Ollama (`ollama create agentstown-evobrain-nemotron-4b -f Modelfile`) and pick it via `/bot` Settings → `🦙 Ollama` preset.',
+              ],
+            },
+            { type: 'h2', text: '3. LivePilot (Windows Live Desktop Operator)' },
             {
               type: 'ul',
               items: [
