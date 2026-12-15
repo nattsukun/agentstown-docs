@@ -259,12 +259,12 @@ ACP_COMMAND=C:/path/to/AgentsTown/scripts/mock-runtime/acp.cmd</code></pre>
 <pre><code>npm run openclaw:gateway
 openclaw gateway health</code></pre>
 <p>Claude Code note: AgentsTown intentionally strips inherited <code>ANTHROPIC_API_KEY</code> and <code>ANTHROPIC_BASE_URL</code> when launching Claude Code so <code>claude login</code> OAuth is not accidentally overridden by a custom gateway.</p>
-<h3 id="custom-llm-providers">4.15 Manual Custom LLM Providers in <code>/bot</code> (OpenAI &amp; Anthropic-Compatible · New in v0.3.17)</h3>
-<p>Connect any OpenAI-compatible (<code>/v1/chat/completions</code>) or Anthropic-compatible (<code>/v1/messages</code>) endpoint directly inside <b>/bot</b> — including DeepSeek, OpenRouter, Groq, Together, Ollama, vLLM, Zhipu, or internal enterprise gateways — with zero CORS issues and zero plaintext key exposure.</p>
+<h3 id="custom-llm-providers">4.15 Manual Custom LLM Providers in <code>/bot</code> (1-Click Presets · 17-Tool Calling · Updated in v0.3.18)</h3>
+<p>Connect any OpenAI-compatible (<code>/v1/chat/completions</code>) or Anthropic-compatible (<code>/v1/messages</code>) endpoint directly inside <b>/bot</b> — with <b>1-Click Presets</b> (<code>DeepSeek</code>, <code>OpenRouter</code>, <code>Groq</code>, <code>Ollama</code>, <code>Anthropic</code>) and full <b>17 Native Bot Chat Tools</b> (workspace read/edit/write, shell, Mission Board, Memory, Skills, web search), zero CORS issues, and zero plaintext key exposure.</p>
 <ol>
   <li>Open <b><code>/bot</code></b> and click <b>⚙ Settings</b> (top-right).</li>
   <li>Scroll to <b>➕ Add Custom LLM Provider (Manual · OpenAI / Anthropic)</b>.</li>
-  <li>Enter <b>Provider Name</b>, select <b>Protocol</b> (<code>OpenAI-compatible</code> or <code>Anthropic-compatible</code>), paste <b>Base URL</b> (e.g. <code>https://api.deepseek.com/v1</code>, <code>https://openrouter.ai/api/v1</code>, <code>https://api.groq.com/openai/v1</code>, <code>http://127.0.0.1:11434/v1</code>, or <code>https://api.anthropic.com</code>), enter <b>API Key</b> (optional for local Ollama/vLLM), and optional comma-separated <b>Model IDs</b>.</li>
+  <li>Click a <b>1-Click Preset</b> (<code>⚡ DeepSeek</code>, <code>🌐 OpenRouter</code>, <code>🚀 Groq</code>, <code>🦙 Ollama</code>, <code>🧠 Anthropic</code>) to auto-fill Name, Protocol, Base URL, and default Model IDs — or enter them manually.</li>
   <li>Click <b>🔍 Test &amp; Discover Models</b> to verify live connectivity and fetch available models automatically.</li>
   <li>Click <b>💾 Save Provider</b>, then click <b>⚡ Use</b> (or choose it directly from the top Adapter &amp; Model dropdown in <code>/bot</code>). Use <b>✏</b> to edit or <b>🗑</b> to remove anytime.</li>
 </ol>
