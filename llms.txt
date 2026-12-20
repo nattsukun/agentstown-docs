@@ -1,5 +1,5 @@
 # AgentsTown Documentation (llms.txt)
-> Public User & Operator Guide for AgentsTown v0.3.10 — Multi-Agent Workspace, External Token Gate & Universal Quick Modal (🛡 Gate · ⚡ Eco), Desktop Idle Eco Mode + Lightweight /manage/ Startup, Bot Main Orchestrator (AutoLLM · OmniRoute · LM Studio :1234 + 17 Native Tools), A2A Swarm, Mission Board (Today default ?range= + ?metaOnly=1 + 32MB MCP), Bot SDK v2.2.0, and Enixera-DB Studio v0.4.1.
+> AgentsTown v0.3.21 — Stop now targets the current continuation. Switch rooms while a reply is running and it stays in the original conversation. Long chats use bounded context, and action buttons wrap without splitting their labels.
 > Docs URL: https://nattsukun.github.io/agentstown-docs/
 
 ## Workspaces & Quick Controls
