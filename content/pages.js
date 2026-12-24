@@ -1,13 +1,14 @@
 /*
- * AgentsTown v0.3.21 — Public User & Operator Guide
+ * AgentsTown v0.3.22 — Public User & Operator Guide
  * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
  */
 window.DOCS_CONFIG = {
   productName: 'AgentsTown',
-  version: '0.3.21',
+  version: '0.3.22',
   repoUrl: null,
   versions: [
-    { label: '0.3.21 — Bot Continuity + EvoBrain Phase 4 + Voice Pilot 100-Cmd TH/EN', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.22 — Remote MCP OAuth 2.1 (Read/Write) + WebMCP Site Tools + Custom LLM Context Size', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.21 — Bot Continuity + EvoBrain Phase 4 + Voice Pilot 100-Cmd TH/EN', tag: 'prev', pageId: 'releases' },
     { label: '0.3.20 — Packaged ENOTDIR Fix + Smart OpenAI/Ollama Probing + 1-Click Colab', tag: 'prev', pageId: 'releases' },
     { label: '0.3.19 — EvoBrain Micro-RL + Auto-Route + LivePilot + Auto-Skill Distiller', tag: 'prev', pageId: 'releases' },
     { label: '0.3.18 — Custom LLM 17-Tool Calling + 1-Click Presets + Electron OAuth Fix', tag: 'prev', pageId: 'releases' },
@@ -308,6 +309,7 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.22** — **Remote Streamable HTTP MCP (`/mcp`) with OAuth 2.1 + PKCE (S256)** (RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata, RFC 7591 Dynamic Client Registration, RFC 7009 Revocation, owner-gated Consent UI with project scoping, SHA-256 hashed tokens & JSONL audit log; exposes 9 read-only tools + optional owner-approved 3 canonical PATCH v2 CAS write tools `agentstown_create_task`, `agentstown_update_task` with `sourceTag` provenance guard, and `agentstown_add_task_comment` — zero delete/shell/filesystem/`run_agent` remote exposure), **Browser-Native WebMCP Site Tools (`webmcp-p1-20261224-r2`)** on authenticated `/manage/` (`document.modelContext.registerTool` for `mission_board_summary`, `mission_board_list`, `mission_board_get_task` + `#atn-webmcp-diag` badge), **Custom LLM Context Size (`contextSize`, default 32768)** + automatic `</think>` reasoning tag stripping, and **EvoBrain Dataset v3 / Colab v3–v4 Tool-Calling API** pipeline.',
                 '**v0.3.21** — **Bot Continuity & Room-Switch Hardening** (Stop targets the active continuation, replies stay in the original conversation, bounded 4,000-codepoint prompt history, and non-wrapping message action buttons), **EvoBrain Micro-RL Phase 4** (redacted full prompt/reply storage up to 4k/8k chars, implicit RL auto-logging across all Harness turns, 315-pair enriched DPO dataset & EvoBrain Studio local JSONL/GGUF checker), and **Voice Pilot TH/EN Usability Upgrade** (100/100 natural TH/EN command benchmark across Computer, Browser, Office Word, YouTube Music, Scroll & UI with manual approval intact, blocked executable-extension domain spoofing like `cmd.exe`, and 601 ms median Paxa INT8 local Thai ASR benchmark).',
                 '**v0.3.21 · Quick Auth** — Grok browser OAuth on `/bot` Quick Auth (`grok login --oauth`, session in `~/.grok/auth.json`; device-code is the CLI default without `--oauth`). The **Grok / xAI** API-key row stays separate. Fixed the empty model menu: selecting Grok loads `grok models` (`grok-4.7` default, `grok-4.5`, `grok-4.6`, `grok-4.7-build-fast`) and sends `grok --model`. Same grid: **Claude OAuth** (`claude auth login`), **Gemini CLI** (`gemini --skip-trust`, models from `gemini models list`), and pinned key cards for OpenRouter, DeepSeek, and Qwen.',
                 '**v0.3.20** — Fixed **`ENOTDIR, not a directory`** across all packaged Desktop `.exe` runtime features (moved Enixera-DB `atn-db`, Bot Library, `ToolGateway`, Obsidian Vault Bridge, YouTube downloader, CLI `cwd`, Task Worktrees, and `EvoBrain` Auto-Skill Distiller cleanly to writable `DATA_ROOT` instead of `app.asar`), upgraded Custom LLM testing (`POST /api/custom-llm/test`) with **`🟢 OpenAI`** 1-Click preset, bare-root/full-path URL normalization, `localhost`/`127.0.0.1` + `/api/tags` + `chat/completions` probe fallbacks, and actionable `ECONNREFUSED`/`ENOTFOUND` diagnostics, plus published the **1-Click NVIDIA Nemotron 3 Nano 4B Google Colab Notebook** with built-in secret redaction.',
