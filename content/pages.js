@@ -235,6 +235,9 @@ window.DOCS_CONFIG = {
           title: 'Mission Board & Sprints',
           lead: 'Keep human operators and AI agents aligned on a single Kanban board (`Todo → Doing → Review → Done` + `Blocked`).',
           blocks: [
+            { type: 'h2', text: 'Local Calendar · ปฏิทินงาน' },
+            { type: 'p', text: 'Open **Bot → Calendar** or **Mission Board → Calendar** in the local app. Blocks follow saved task times, not reservations. Calendar checks every 10 seconds while visible and on return. Filter by Project or Agent, then click a block for read-only details and linked Markdown. [English guide](./manual/en.html#local-calendar)' },
+            { type: 'p', text: 'เปิด Calendar จากเมนู Bot หรือ Mission Board บนเครื่อง บล็อกแสดงเวลาที่บันทึกจริง ไม่ใช่การจองเวลา ระบบตรวจทุก 10 วินาทีเมื่อเปิดดูและเมื่อกลับเข้าแท็บ กรองตาม Project หรือ Agent แล้วคลิกบล็อกเพื่ออ่านรายละเอียดและ Markdown โดยไม่แก้การ์ด [คู่มือภาษาไทย](./manual/index.html#local-calendar)' },
             { type: 'h2', text: 'Best Practices' },
             {
               type: 'ol',

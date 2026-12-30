@@ -320,6 +320,10 @@
 
 <section id="mission-board-menu">
   <h2>📋 คู่มือเมนู Mission Board (<code>http://127.0.0.1:4718/manage/</code>)</h2>
+<h3 id="local-calendar">Local Calendar · ปฏิทินงาน</h3>
+<p>เปิด <strong>Bot → Calendar</strong> หรือ <strong>Mission Board → Calendar</strong> บนเครื่อง ตารางแสดงเวลาที่บันทึกในการ์ด ไม่ใช่ช่องจองเวลา โดยปกติจะแสดงเวลาแก้ไขล่าสุด หรือเวลาสร้างหากยังไม่แก้ กำหนดส่งที่มีแต่วันที่จะแสดงเป็นธง ไม่เติมเวลาให้เอง</p>
+<p>เลือก <strong>Project</strong> และ <strong>Agent</strong> เพื่อกรองตามโปรเจกต์ ผู้รับผิดชอบ หรือ Agent ที่รันงาน หากย้ายงานแล้วหาไม่เจอ ให้ล้างตัวกรองทั้งสอง คลิกบล็อกเวลาเพื่อเปิดการ์ดต้นทางและอ่าน Detail กับตัวอย่างไฟล์ Markdown ที่ลิงก์ไว้ ไม่มีการเขียนกลับ</p>
+<p>ตารางและการ์ดต้นทางตรวจการเปลี่ยนแปลงทุก 10 วินาทีขณะเปิดดู และเมื่อกลับเข้าแท็บ หากโหลดบอร์ดไม่ครบ ตารางจะคงข้อมูลล่าสุดที่โหลดสำเร็จและลองใหม่ กด <strong>โหลดใหม่</strong> เพื่อตรวจทันที</p>
   <p><strong>Mission Board</strong> คือศูนย์กลางวางแผนและติดตามงานของทั้งคนและ AI Agents ทุกตัว — เมื่อสั่งงานใน <code>/bot</code> หรือผ่าน <strong>AgentsTown MCP</strong> ระบบจะซิงก์สถานะการ์ดให้อัตโนมัติครบ 3 จังหวะ (<code>todo → doing → done / blocked</code>) พร้อมเขียนลง <strong>Obsidian Vault (<code>mem/vault/</code>)</strong> แบบ 2-Way</p>
   <figure style="margin:18px 0;padding:12px;border-radius:14px;background:#0d1016;border:1px solid rgba(255,255,255,0.12);text-align:center;">
     <img src="./assets/agentstown-3step-workflow-bot-board-obsidian.jpg" alt="AgentsTown 3-Step Real Workflow: จากแชต → งานบนบอร์ด → Obsidian Second Brain" style="max-width:100%;height:auto;border-radius:10px;display:block;margin:0 auto;"/>
