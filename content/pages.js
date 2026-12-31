@@ -38,6 +38,12 @@ window.DOCS_CONFIG = {
             {
               type: 'callout',
               tone: 'tip',
+              title: 'Download AgentsTown v0.3.24 (Windows x64 & macOS Apple Silicon / Intel)',
+              text: 'Get the verified clean installers (ASAR Byte-Level Integrity PASS · SHA-256 verified) from the official **[AgentsTown Official Download Folder (Google Drive)](https://drive.google.com/drive/folders/1pBUeNnO3wFdYbkt_o-_Q4ajXNRRbHDR4)** — includes Windows Signed `.exe`, macOS `arm64` / `x64` `.dmg` & `.zip`, and `SHA256SUMS`.',
+            },
+            {
+              type: 'callout',
+              tone: 'tip',
               title: 'From Solo Prompts to Coordinated AI Teams',
               text: 'Manage multiple specialized AI bots, track every deliverable on a structured Kanban Mission Board, attach reusable Skills, and inspect data visually with built-in Enixera-DB Studio.',
             },
@@ -68,15 +74,21 @@ window.DOCS_CONFIG = {
         {
           id: 'quickstart',
           title: 'Getting Started',
-          lead: 'Install AgentsTown on Windows and start collaborating with your AI agents in three steps.',
+          lead: 'Download and install AgentsTown v0.3.24 on Windows or macOS and start collaborating with your AI agents in three steps.',
           blocks: [
+            {
+              type: 'callout',
+              tone: 'tip',
+              title: 'Official v0.3.24 Installers (Google Drive)',
+              text: 'Download directly from **[AgentsTown Official Releases Folder](https://drive.google.com/drive/folders/1pBUeNnO3wFdYbkt_o-_Q4ajXNRRbHDR4)** — [Windows x64 Signed `.exe`](https://drive.google.com/file/d/1thwRebX4alzlTCHQGDc0gLPUCT_BM-os/view) · [macOS Apple Silicon `arm64` `.dmg`](https://drive.google.com/file/d/1qb8VbtlQXO3nhk8N4BbVBRycnBKxihwe/view) · [macOS Intel `x64` `.dmg`](https://drive.google.com/file/d/1xU-WsPndpNdoIAoQQBHtePjCBXLDvnGD/view). Every installer passes fail-closed byte-level ASAR integrity verification (`fail=0`).',
+            },
             { type: 'h2', text: '1. Install & Launch' },
             {
               type: 'ol',
               items: [
-                'Run the **`AgentsTown-Setup-x64.exe`** installer on Windows 10/11 (64-bit).',
-                'Launch **AgentsTown** from the Desktop or Start Menu shortcut — all local services start automatically.',
-                'Complete the optional **Onboarding Interview** in Bot Settings (`⚙`) to personalize your assistant profile and workspace preferences.',
+                '**Windows 10/11 (64-bit):** Download & run **`AgentsTown-Setup-0.3.24-...-x64.exe`** from the official folder above. Future Windows updates arrive automatically via Signed Cloudflare R2 OTA.',
+                '**macOS (Apple Silicon `arm64` or Intel `x64`):** Open **`AgentsTown-0.3.24-macOS-<arch>.dmg`**, drag **`AgentsTown.app`** to `/Applications`, and run `xattr -cr /Applications/AgentsTown.app` once in Terminal (for current unsigned builds).',
+                'Launch **AgentsTown** — all local services start automatically, and complete the optional **Onboarding Interview** in Bot Settings (`⚙`) to personalize your workspace.',
               ],
             },
             { type: 'h2', text: '2. Navigate Main Views' },
@@ -345,7 +357,7 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
-                '**v0.3.24** — Launched **Signed Windows x64 OTA Updates over Cloudflare R2** (`https://agentstown.enixera.com/ota/windows/x64/stable/manifest.signed.json`) with Ed25519 manifest verification, SHA-256 integrity checks, atomic A/B slot swap, automatic rollback protection, and fixed Windows PowerShell OTA ZIP extractor stdin handling (`-InputFormat None` + `stdin.end()`). Added **Full Windows & macOS Standard Keyboard Shortcuts** (`Copy/Paste/Cut/Undo/Redo/Select All`, Zoom, Reload, `Cmd/Ctrl+1/2/3` quick navigation, `Cmd/Ctrl+Shift+/` shortcuts cheat sheet) and **Right-Click Context Menu** across every desktop window. Verified native CircleCI packaging for **macOS Apple Silicon (`arm64`) & Intel (`x64`)** (`.dmg` / `.zip` offline installers; native macOS/Linux auto-OTA updater planned separately) and **Linux x64** (`AppImage` / `.tar.gz`).',
+                '**v0.3.24** — **[Download v0.3.24 (Windows x64 & macOS arm64/x64)](https://drive.google.com/drive/folders/1pBUeNnO3wFdYbkt_o-_Q4ajXNRRbHDR4)** — Launched **Signed Windows x64 OTA Updates over Cloudflare R2** (`https://agentstown.enixera.com/ota/windows/x64/stable/manifest.signed.json`) with Ed25519 manifest verification, SHA-256 integrity checks, atomic A/B slot swap, automatic rollback protection, and hardened PowerShell ZIP extraction (`-InputFormat None` + `stdin.end()`). Added a fail-closed **Byte-Level ASAR Integrity Gate** (`scripts/verify-asar-integrity.cjs`, `723/723` Win & `720/720` macOS `fail=0`) into local packaging and CircleCI so corrupted installers can never ship. Added **Full Windows & macOS Standard Keyboard Shortcuts** (`Copy/Paste/Cut/Undo/Redo/Select All`, Zoom, Reload, `Cmd/Ctrl+1/2/3`, `Cmd/Ctrl+Shift+/`) and **Right-Click Context Menu** across every desktop window, plus **Native macOS Auto-OTA engine** and verified CircleCI M4 Pro builds for **macOS Apple Silicon (`arm64`) & Intel (`x64`)** (`.dmg` / `.zip`) and **Linux x64** (`AppImage` / `.tar.gz`).',
                 '**v0.3.23** — Added **OpenAI DOT Approval-Gated A2A Bridge** inside AgentsTown `/bot` (`เครื่องมือ ▾` → `✦ OpenAI DOT`) with strict room allowlisting, mandatory 2-step manual approval (`Draft` → `Approve & Send` / `Deny`), automatic reply polling, 1-click reply insertion into `/bot`, and JSONL audit logging, plus upgraded **Custom LLM Tool Calling** (`src/server/customLlmMiddleware.ts`) with a universal **XML + JSON `<tool_call>` parser** enabling live OpenAI `tool_calls` for local/Colab EvoBrain models (verified 4/4 live Tool Calling & GSM8K 84.0% on `EvoBrain v3`).',
                 '**v0.3.22** — **Remote Streamable HTTP MCP (`/mcp`) with OAuth 2.1 + PKCE (S256)** (RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata, RFC 7591 Dynamic Client Registration, RFC 7009 Revocation, owner-gated Consent UI with project scoping, SHA-256 hashed tokens & JSONL audit log; exposes 9 read-only tools + optional owner-approved 3 canonical PATCH v2 CAS write tools `agentstown_create_task`, `agentstown_update_task` with `sourceTag` provenance guard, and `agentstown_add_task_comment` — zero delete/shell/filesystem/`run_agent` remote exposure), **Browser-Native WebMCP Site Tools (`webmcp-p1-20261224-r2`)** on authenticated `/manage/` (`document.modelContext.registerTool` for `mission_board_summary`, `mission_board_list`, `mission_board_get_task` + `#atn-webmcp-diag` badge), **Custom LLM Context Size (`contextSize`, default 32768)** + automatic `</think>` reasoning tag stripping, and **EvoBrain Dataset v3 / Colab v3–v4 Tool-Calling API** pipeline.',
                 '**v0.3.21** — **Bot Continuity & Room-Switch Hardening** (Stop targets the active continuation, replies stay in the original conversation, bounded 4,000-codepoint prompt history, and non-wrapping message action buttons), **EvoBrain Micro-RL Phase 4** (redacted full prompt/reply storage up to 4k/8k chars, implicit RL auto-logging across all Harness turns, 315-pair enriched DPO dataset & EvoBrain Studio local JSONL/GGUF checker), and **Voice Pilot TH/EN Usability Upgrade** (100/100 natural TH/EN command benchmark across Computer, Browser, Office Word, YouTube Music, Scroll & UI with manual approval intact, blocked executable-extension domain spoofing like `cmd.exe`, and 601 ms median Paxa INT8 local Thai ASR benchmark).',
