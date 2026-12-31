@@ -1,13 +1,14 @@
 /*
- * AgentsTown v0.3.23 — Public User & Operator Guide
+ * AgentsTown v0.3.24 — Public User & Operator Guide
  * (Consumer-facing product guide: covers installation, UI workspaces, Bot chat, Swarm commands, Mission Board & MCP usage without exposing internal source blueprints.)
  */
 window.DOCS_CONFIG = {
   productName: 'AgentsTown',
-  version: '0.3.23',
+  version: '0.3.24',
   repoUrl: null,
   versions: [
-    { label: '0.3.23 — OpenAI DOT Approval-Gated Bridge + Universal XML/JSON Tool-Call Parser', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.24 — Signed Windows OTA (Cloudflare R2) + Windows/macOS Shortcuts + Native macOS/Linux CI', tag: 'stable', pageId: 'releases' },
+    { label: '0.3.23 — OpenAI DOT Approval-Gated Bridge + Universal XML/JSON Tool-Call Parser', tag: 'prev', pageId: 'releases' },
     { label: '0.3.22 — Remote MCP OAuth 2.1 (Read/Write) + WebMCP Site Tools + Custom LLM Context Size', tag: 'prev', pageId: 'releases' },
     { label: '0.3.21 — Bot Continuity + EvoBrain Phase 4 + Voice Pilot 100-Cmd TH/EN', tag: 'prev', pageId: 'releases' },
     { label: '0.3.20 — Packaged ENOTDIR Fix + Smart OpenAI/Ollama Probing + 1-Click Colab', tag: 'prev', pageId: 'releases' },
@@ -305,6 +306,37 @@ window.DOCS_CONFIG = {
       title: 'Reference',
       pages: [
         {
+          id: 'shortcuts',
+          title: 'Keyboard Shortcuts (Win & Mac)',
+          badge: 'NEW',
+          lead: 'Standard OS-native keyboard shortcuts and right-click context menu supported across Windows and macOS.',
+          blocks: [
+            {
+              type: 'callout',
+              tone: 'tip',
+              title: 'Right-Click Context Menu Everywhere',
+              text: 'Right-click inside any text field, chat box, or highlighted text on Windows or macOS for Undo, Redo, Cut, Copy, Paste, Paste as Plain Text, Select All, and Copy Link.',
+            },
+            { type: 'h2', text: 'Windows vs macOS Quick Reference' },
+            {
+              type: 'table',
+              headers: ['Category', 'Action', 'Windows', 'macOS'],
+              rows: [
+                ['**Edit & Clipboard**', 'Copy / Paste / Cut', '`Ctrl+C` / `Ctrl+V` / `Ctrl+X`', '`⌘+C` / `⌘+V` / `⌘+X`'],
+                ['**Edit & Clipboard**', 'Paste as Plain Text', '`Ctrl+Shift+V`', '`⌘+Shift+V`'],
+                ['**Edit & Clipboard**', 'Select All / Undo / Redo', '`Ctrl+A` / `Ctrl+Z` / `Ctrl+Y`', '`⌘+A` / `⌘+Z` / `⌘+Shift+Z`'],
+                ['**Chat (`/bot`)**', 'Send / New Line / Paste Image', '`Enter` / `Shift+Enter` / `Ctrl+V`', '`Return` / `Shift+Return` / `⌘+V`'],
+                ['**Navigation**', 'Mission Board / Bot / World', '`Ctrl+1` / `Ctrl+2` / `Ctrl+3`', '`⌘+1` / `⌘+2` / `⌘+3`'],
+                ['**Navigation**', 'Setup / Manual / Shortcuts', '`Ctrl+,` / `F1` / `Ctrl+Shift+/`', '`⌘+,` / `F1` / `⌘+Shift+/`'],
+                ['**View**', 'Reload / Force Reload', '`Ctrl+R` (`F5`) / `Ctrl+Shift+R`', '`⌘+R` / `⌘+Shift+R`'],
+                ['**View**', 'Zoom In / Out / Reset 100%', '`Ctrl+=` / `Ctrl+-` / `Ctrl+0`', '`⌘+=` / `⌘+-` / `⌘+0`'],
+                ['**Window**', 'Fullscreen / Minimize / Close / Quit', '`F11` / `Ctrl+M` / `Ctrl+W` / `Alt+F4`', '`Ctrl+⌘+F` / `⌘+M` / `⌘+W` / `⌘+Q`'],
+                ['**Safety**', 'LivePilot Emergency Stop', 'Double-tap `Esc`', 'Double-tap `Esc`'],
+              ],
+            },
+          ],
+        },
+        {
           id: 'releases',
           title: 'Release Notes',
           lead: 'Recent feature highlights across AgentsTown releases.',
@@ -313,6 +345,7 @@ window.DOCS_CONFIG = {
             {
               type: 'ul',
               items: [
+                '**v0.3.24** — Launched **Signed Windows x64 OTA Updates over Cloudflare R2** (`https://agentstown.enixera.com/ota/windows/x64/stable/manifest.signed.json`) with Ed25519 manifest verification, SHA-256 integrity checks, atomic A/B slot swap, automatic rollback protection, and fixed Windows PowerShell OTA ZIP extractor stdin handling (`-InputFormat None` + `stdin.end()`). Added **Full Windows & macOS Standard Keyboard Shortcuts** (`Copy/Paste/Cut/Undo/Redo/Select All`, Zoom, Reload, `Cmd/Ctrl+1/2/3` quick navigation, `Cmd/Ctrl+Shift+/` shortcuts cheat sheet) and **Right-Click Context Menu** across every desktop window. Verified native CircleCI packaging for **macOS Apple Silicon (`arm64`) & Intel (`x64`)** (`.dmg` / `.zip` offline installers; native macOS/Linux auto-OTA updater planned separately) and **Linux x64** (`AppImage` / `.tar.gz`).',
                 '**v0.3.23** — Added **OpenAI DOT Approval-Gated A2A Bridge** inside AgentsTown `/bot` (`เครื่องมือ ▾` → `✦ OpenAI DOT`) with strict room allowlisting, mandatory 2-step manual approval (`Draft` → `Approve & Send` / `Deny`), automatic reply polling, 1-click reply insertion into `/bot`, and JSONL audit logging, plus upgraded **Custom LLM Tool Calling** (`src/server/customLlmMiddleware.ts`) with a universal **XML + JSON `<tool_call>` parser** enabling live OpenAI `tool_calls` for local/Colab EvoBrain models (verified 4/4 live Tool Calling & GSM8K 84.0% on `EvoBrain v3`).',
                 '**v0.3.22** — **Remote Streamable HTTP MCP (`/mcp`) with OAuth 2.1 + PKCE (S256)** (RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata, RFC 7591 Dynamic Client Registration, RFC 7009 Revocation, owner-gated Consent UI with project scoping, SHA-256 hashed tokens & JSONL audit log; exposes 9 read-only tools + optional owner-approved 3 canonical PATCH v2 CAS write tools `agentstown_create_task`, `agentstown_update_task` with `sourceTag` provenance guard, and `agentstown_add_task_comment` — zero delete/shell/filesystem/`run_agent` remote exposure), **Browser-Native WebMCP Site Tools (`webmcp-p1-20261224-r2`)** on authenticated `/manage/` (`document.modelContext.registerTool` for `mission_board_summary`, `mission_board_list`, `mission_board_get_task` + `#atn-webmcp-diag` badge), **Custom LLM Context Size (`contextSize`, default 32768)** + automatic `</think>` reasoning tag stripping, and **EvoBrain Dataset v3 / Colab v3–v4 Tool-Calling API** pipeline.',
                 '**v0.3.21** — **Bot Continuity & Room-Switch Hardening** (Stop targets the active continuation, replies stay in the original conversation, bounded 4,000-codepoint prompt history, and non-wrapping message action buttons), **EvoBrain Micro-RL Phase 4** (redacted full prompt/reply storage up to 4k/8k chars, implicit RL auto-logging across all Harness turns, 315-pair enriched DPO dataset & EvoBrain Studio local JSONL/GGUF checker), and **Voice Pilot TH/EN Usability Upgrade** (100/100 natural TH/EN command benchmark across Computer, Browser, Office Word, YouTube Music, Scroll & UI with manual approval intact, blocked executable-extension domain spoofing like `cmd.exe`, and 601 ms median Paxa INT8 local Thai ASR benchmark).',

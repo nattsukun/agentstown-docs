@@ -1,6 +1,8 @@
 # AgentsTown Documentation (llms.txt)
-> AgentsTown v0.3.21 — Stop now targets the current continuation. Switch rooms while a reply is running and it stays in the original conversation. Long chats use bounded context, and action buttons wrap without splitting their labels.
+> AgentsTown v0.3.24 — Signed Windows x64 OTA updates over Cloudflare R2 (`https://agentstown.enixera.com/ota/windows/x64/stable/manifest.signed.json`), full Windows & macOS standard keyboard shortcuts + right-click context menu, native macOS (`arm64`/`x64`) & Linux x64 offline installers, OpenAI DOT `/bot` integration, and Remote Streamable HTTP MCP with OAuth 2.1 PKCE.
 > Docs URL: https://nattsukun.github.io/agentstown-docs/
+> Thai Manual: https://nattsukun.github.io/agentstown-docs/manual/
+> English Manual: https://nattsukun.github.io/agentstown-docs/manual/en.html
 
 ## Workspaces & Quick Controls
 - **🛡 Token Gate & ⚡ Eco Modal**: Available directly from the topbar/header across /manage/, /bot, /, and /?engine=legacy to toggle external token protection (External Only vs Strict Mode), copy ?token= links, test login lockouts, switch Desktop startup route (/manage/, /bot, /), and toggle Idle Eco Mode.
